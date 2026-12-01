@@ -43,7 +43,7 @@ const code = [
     <li class="agent" data-beat="3">
       <span class="who">OpenCode</span>
       <p data-stream>{answer}</p>
-      <div class="code" data-code>
+      <div class="code" data-code tabindex="0" role="region" aria-label="checkout.js, lines 2 to 4">
         <span class="file">checkout.js</span>
         <pre>{code.map((l) => <span class:list={['ln', { hit: l.hit }]}><b>{l.n}</b>{l.text}</span>)}</pre>
       </div>

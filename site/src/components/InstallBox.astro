@@ -22,7 +22,7 @@ const primary = installChannels.filter((c) => c.primary)
   </div>
 
   {primary.map((c, i) => (
-    <div class="panel" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
+    <div class="panel" role="group" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
       {c.commands && (
         <div class="install expressive-code">
           <pre tabindex="0">{c.commands.map((cmd) => <span class="line"><span class="p" aria-hidden="true">{c.id === 'windows' ? '>' : '$'}</span>{cmd}</span>)}</pre>

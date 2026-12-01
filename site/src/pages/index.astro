@@ -430,7 +430,8 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
 
 <script>
   import { initScrollMotion } from '../scripts/scroll-motion'
-  initScrollMotion()
+  // Attach on the first scroll: until then the page rests in its final layout.
+  addEventListener('scroll', initScrollMotion, { once: true, passive: true })
   const tree = document.querySelector<HTMLElement>('[data-tree]')
   tree?.querySelectorAll<HTMLButtonElement>('[data-where]').forEach((b, _, all) =>
     b.addEventListener('click', () => {
