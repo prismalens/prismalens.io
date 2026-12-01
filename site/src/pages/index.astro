@@ -114,7 +114,6 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
       </div>
     </div>
   </section>
-  <div class="progress" aria-hidden="true" data-progress></div>
 </BaseLayout>
 
 <style>
@@ -405,16 +404,6 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
   }
   .hero-run {
     min-width: 0;
-  }
-  .progress {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--primary);
-    transform-origin: left;
-    transform: scaleX(0);
-    z-index: 60;
-    pointer-events: none;
   }
   @media (max-width: 900px) {
     .hero-grid,

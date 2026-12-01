@@ -10,9 +10,6 @@ export function initScrollMotion(): void {
   const link = (el: Element, kf: Parameters<typeof animate>[1], target: Element = el, offset: Offset = enter) =>
     scroll(animate(el, kf, { ease: 'linear' }), { target, offset })
 
-  const bar = document.querySelector('[data-progress]')
-  if (bar) scroll(animate(bar, { scaleX: [0, 1] }, { ease: 'linear' }))
-
   const run = document.querySelector('[data-hero-run]')
   if (run && matchMedia('(min-width: 901px)').matches) link(run, { y: [0, 90], rotate: [0, -2], scale: [1, 0.94] }, run, ['start 0.3', 'end start'])
 
