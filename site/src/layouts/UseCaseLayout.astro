@@ -13,7 +13,6 @@ const docsHref = `${docsBase}${u.docsPath}`
 
 <BaseLayout title={u.h1} fullTitle={u.title} description={u.description} schema={useCaseSchema(u)}>
   <section class="hero" aria-labelledby="uc-title">
-    <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
         <h1 id="uc-title">{u.h1}</h1>
@@ -87,75 +86,53 @@ const docsHref = `${docsBase}${u.docsPath}`
 
 <style>
   .hero {
-    position: relative;
-    padding: 84px 0 70px;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .glow {
-    position: absolute;
-    z-index: -1;
-    left: 30%;
-    top: 0;
-    width: 900px;
-    height: 480px;
-    transform: translate(-50%, -35%);
-    background: radial-gradient(closest-side, color-mix(in oklch, var(--primary) 28%, transparent), transparent);
-    filter: blur(40px);
+    padding: clamp(40px, 7vw, 88px) 0 clamp(32px, 5vw, 56px);
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 5vw, 56px);
     align-items: center;
   }
   h1 {
-    font-size: clamp(36px, 4.8vw, 58px);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    margin: 0 0 20px;
-    font-weight: 650;
+    font-size: clamp(40px, 5.6vw, 68px);
+    line-height: 1;
+    margin: 0 0 18px;
   }
   .lede {
     font-size: 19px;
-    line-height: 1.5;
     color: var(--muted-foreground);
-    margin: 0 0 30px;
+    margin: 0 0 28px;
   }
   .more {
     display: inline-flex;
     margin-top: 18px;
-    font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
   }
   .visual {
     min-width: 0;
   }
   .narrow > * {
-    max-width: 760px;
+    max-width: 740px;
   }
   .answer {
-    padding: 10px 0 30px;
+    padding: 24px 0 32px;
   }
   .answer h2,
   .sec h2 {
-    font-size: clamp(26px, 3.2vw, 36px);
-    letter-spacing: -0.03em;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.05;
     margin: 0 0 18px;
-    font-weight: 640;
   }
   .answer p {
     margin: 0;
     font-size: 18px;
     line-height: 1.65;
-    color: oklch(0.88 0.005 286);
   }
   .sec {
-    padding: 50px 0;
+    padding: clamp(40px, 6vw, 64px) 0;
+    border-top: 1px solid var(--hairline);
     min-width: 0;
-  }
-  .faq {
-    padding-bottom: 120px;
   }
   .cards {
     list-style: none;
@@ -163,47 +140,35 @@ const docsHref = `${docsBase}${u.docsPath}`
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 0;
+    border-top: 1px solid var(--border);
   }
   .card {
-    border-radius: 16px;
-    border: 1px solid oklch(1 0 0 / 0.08);
-    background: linear-gradient(180deg, oklch(0.18 0.006 285.9), oklch(0.15 0.006 285.9));
-    padding: 22px 20px 24px;
-    transition: border-color 0.3s;
-  }
-  .card:hover {
-    border-color: oklch(1 0 0 / 0.16);
+    padding: 18px 20px 20px 0;
   }
   .step {
-    display: inline-grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    margin-bottom: 14px;
-    font: 600 12px/1 var(--font-mono);
-    background: var(--indigo-soft);
-    color: var(--foreground);
+    display: block;
+    margin-bottom: 10px;
+    font: 500 13px/1 var(--font-mono);
+    color: var(--primary);
   }
   h3 {
-    font-size: 18px;
+    font-size: 21px;
     margin: 0 0 6px;
-    letter-spacing: -0.015em;
-    font-weight: 620;
   }
   .card p,
   .qa p {
     margin: 0;
     color: var(--muted-foreground);
-    font-size: 15px;
+    font-size: 15.5px;
     line-height: 1.6;
   }
   .compare {
     max-width: 100%;
     overflow-x: auto;
-    border-radius: 16px;
-    border: 1px solid oklch(1 0 0 / 0.08);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
   }
   table {
     width: 100%;
@@ -221,16 +186,13 @@ const docsHref = `${docsBase}${u.docsPath}`
     border-bottom: 0;
   }
   thead th {
-    font-weight: 620;
-    background: oklch(1 0 0 / 0.03);
+    font-weight: 650;
+    background: var(--bg-deep);
   }
   tbody th {
     font-weight: 500;
     color: var(--muted-foreground);
     white-space: nowrap;
-  }
-  tbody td:last-child {
-    color: var(--foreground);
   }
   tbody td:first-of-type {
     color: var(--muted-foreground);

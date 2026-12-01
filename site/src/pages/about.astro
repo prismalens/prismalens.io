@@ -3,93 +3,70 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { githubUrl } from '../lib/links'
 
 const rules = [
-  { title: 'Evidence over scores', line: 'Ranked findings, each with its evidence. Never a percentage.' },
   { title: 'Your agent, your login', line: 'It never calls a model. No account, nothing to pay.' },
-  { title: 'Limits, said plainly', line: 'It adds no sandbox, and the docs say so.' },
+  { title: 'Limits, said plainly', line: 'It adds no sandbox of its own, and the docs say so.' },
+  { title: 'Evidence over scores', line: 'Findings are ranked with their evidence, never a percentage.' },
   { title: 'Yours to run', line: 'Open source under Apache-2.0, on your machine.' },
 ]
 ---
 
 <BaseLayout title="About" description="Why PrismaLens exists and the rules it is built on.">
   <section class="page">
-    <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 class="reveal">About PrismaLens</h1>
-      <p class="lede reveal" style="--d:.06s">Your agent already reads code. Point it at signals.</p>
-      <ul class="rules">
+      <h1>About PrismaLens</h1>
+      <p class="lede">One app for the coding agents you already run.</p>
+      <ol class="rules">
         {rules.map((r, i) => (
-          <li class="card reveal" style={`--d:${0.1 + i * 0.06}s`}>
+          <li class="reveal" style={`--d:${i * 0.06}s`}>
             <h2>{r.title}</h2>
             <p>{r.line}</p>
           </li>
         ))}
-      </ul>
-      <a class="btn btn-ghost reveal" href={`${githubUrl}/issues`}>Feedback on GitHub</a>
+      </ol>
+      <a class="btn btn-ghost" href={`${githubUrl}/issues`}>Feedback on GitHub</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .page {
-    position: relative;
-    padding: 96px 0 120px;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .glow {
-    position: absolute;
-    z-index: -1;
-    left: 50%;
-    top: 0;
-    width: 900px;
-    height: 420px;
-    transform: translate(-50%, -40%);
-    background: radial-gradient(closest-side, color-mix(in oklch, var(--primary) 28%, transparent), transparent);
-    filter: blur(40px);
+    padding: clamp(48px, 9vw, 112px) 0;
   }
   h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    margin: 0 0 16px;
-    font-weight: 650;
+    font-size: clamp(44px, 7vw, 84px);
+    line-height: 1;
+    margin: 0;
   }
   .lede {
+    margin: 16px 0 0;
     font-size: 19px;
-    line-height: 1.5;
     color: var(--muted-foreground);
-    margin: 0 0 48px;
   }
   .rules {
     list-style: none;
-    margin: 0 0 40px;
+    margin: 48px 0;
     padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .rules li {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .card {
-    border-radius: 16px;
-    border: 1px solid oklch(1 0 0 / 0.08);
-    background: linear-gradient(180deg, oklch(0.18 0.006 285.9), oklch(0.15 0.006 285.9));
-    padding: 22px 22px 24px;
-    transition: border-color 0.3s;
-  }
-  .card:hover {
-    border-color: oklch(1 0 0 / 0.16);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 8px 32px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--hairline);
   }
   h2 {
-    font-size: 19px;
-    margin: 0 0 4px;
-    letter-spacing: -0.02em;
-    font-weight: 620;
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 0;
   }
-  p {
+  .rules p {
     margin: 0;
     color: var(--muted-foreground);
+    font-size: 17px;
   }
-  @media (max-width: 720px) {
-    .rules {
+  @media (max-width: 640px) {
+    .rules li {
       grid-template-columns: 1fr;
     }
   }

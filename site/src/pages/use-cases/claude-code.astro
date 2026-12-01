@@ -4,10 +4,11 @@ import CodePanel from '../../components/usecase/CodePanel.astro'
 import { useCases } from '../../lib/use-cases'
 
 const useCase = useCases.find((u) => u.slug === 'claude-code')!
-// Copied from docs/src/content/docs/coding-agents.mdx ("Which one runs").
-const command = 'PRISMALENS_HARNESS=claude-code pl up'
+// Claude Code's sign-in is its loginHint in prismalens/prismalens (providers/src/agent/claude-code).
+const commands = `$ claude auth login
+$ pl up`
 ---
 
 <UseCaseLayout useCase={useCase}>
-  <CodePanel label="Start PrismaLens with Claude Code" code={`$ ${command}`} />
+  <CodePanel label="Sign in Claude Code, then start PrismaLens" code={commands} />
 </UseCaseLayout>

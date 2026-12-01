@@ -24,20 +24,20 @@ const breadcrumbs: BreadcrumbList = {
 
 <BaseLayout
   title="Use cases"
-  description="Where PrismaLens fits: AI incident investigation, Alertmanager alerts and Claude Code, all on your machine."
+  description="Where PrismaLens fits: coding agents in parallel threads and AI incident investigation, on your machine."
   schema={[list, breadcrumbs]}
 >
   <section class="page">
-    <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 class="reveal">Use cases</h1>
-      <p class="lede reveal" style="--d:.06s">Point the agent you already use at real signals.</p>
+      <h1>Use cases</h1>
+      <p class="lede">What people run PrismaLens for.</p>
       <ul class="list">
         {useCases.map((u, i) => (
           <li class="reveal" style={`--d:${0.1 + i * 0.06}s`}>
             <a class="card" href={useCaseUrl(u.slug)}>
               <h2>{u.label}</h2>
               <p>{u.line}</p>
+              <span class="go" aria-hidden="true">→</span>
             </a>
           </li>
         ))}
@@ -48,70 +48,63 @@ const breadcrumbs: BreadcrumbList = {
 
 <style>
   .page {
-    position: relative;
-    padding: 96px 0 120px;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .glow {
-    position: absolute;
-    z-index: -1;
-    left: 50%;
-    top: 0;
-    width: 900px;
-    height: 420px;
-    transform: translate(-50%, -40%);
-    background: radial-gradient(closest-side, color-mix(in oklch, var(--primary) 28%, transparent), transparent);
-    filter: blur(40px);
+    padding: clamp(48px, 9vw, 112px) 0;
   }
   h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    margin: 0 0 16px;
-    font-weight: 650;
+    font-size: clamp(44px, 7vw, 84px);
+    line-height: 1;
+    margin: 0;
   }
   .lede {
+    margin: 16px 0 40px;
     font-size: 19px;
-    line-height: 1.5;
     color: var(--muted-foreground);
-    margin: 0 0 48px;
   }
   .list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    border-top: 1px solid var(--border);
   }
   .card {
-    display: block;
-    height: 100%;
-    border-radius: 16px;
-    border: 1px solid oklch(1 0 0 / 0.08);
-    background: linear-gradient(180deg, oklch(0.18 0.006 285.9), oklch(0.15 0.006 285.9));
-    padding: 22px 22px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) auto;
+    gap: 8px 32px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
     color: inherit;
-    transition: border-color 0.3s;
   }
   .card:hover {
-    border-color: oklch(1 0 0 / 0.2);
     text-decoration: none;
   }
+  .card:hover h2 {
+    color: var(--primary);
+  }
   h2 {
-    font-size: 19px;
-    margin: 0 0 6px;
-    letter-spacing: -0.02em;
-    font-weight: 620;
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin: 0;
+    transition: color 160ms;
   }
   p {
     margin: 0;
     color: var(--muted-foreground);
+    font-size: 17px;
   }
-  @media (max-width: 900px) {
-    .list {
-      grid-template-columns: 1fr;
+  .go {
+    color: var(--primary);
+    font-size: 22px;
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .card:hover .go {
+    transform: translateX(4px);
+  }
+  @media (max-width: 700px) {
+    .card {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .card p {
+      grid-column: 1;
     }
   }
 </style>

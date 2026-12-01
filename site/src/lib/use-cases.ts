@@ -34,14 +34,14 @@ export const useCases: UseCase[] = [
     label: 'Agents in threads',
     title: 'Run Claude Code tasks in parallel git worktrees | PrismaLens',
     description:
-      'Run Claude Code, Codex and ten more coding agents in threads on your machine, each new thread in its own git worktree, with its pull request followed.',
+      'Run Claude Code, Codex and other coding agents in threads on your machine, each new thread in its own git worktree, with its pull request followed.',
     h1: 'Claude Code, one thread per task',
     line: 'Each new thread works in its own git worktree.',
     docsPath: '/quickstart/',
     docsLabel: 'Quick start',
     question: 'Can Claude Code run several tasks at once?',
     answer:
-      'Yes. In PrismaLens each task is a thread, and a new thread on a project works in its own git worktree, so threads never share a working copy. PrismaLens drives Claude Code over the Agent Client Protocol with its own sign-in. Codex, OpenCode, Gemini CLI and eight more agents work the same way.',
+      'Yes. In PrismaLens each task is a thread, and a new thread on a project works in its own git worktree, so threads never share a working copy. PrismaLens drives Claude Code over the Agent Client Protocol with its own sign-in. Codex, OpenCode, Gemini CLI and other agents work the same way.',
     stepsHeading: 'From install to threads',
     steps: [
       { title: 'Install PrismaLens', line: 'One command, then run pl up.' },
@@ -105,7 +105,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: 'Which coding agents can investigate?',
-        a: 'Antigravity, Claude Code, Codex, Cursor, deepagents, Gemini CLI, GitHub Copilot, goose, Grok Build, Kiro, OpenCode and Qwen Code. Another ACP agent can be added as a local command.',
+        a: 'Claude Code, Codex, OpenCode, Gemini CLI and the other agents the docs list run out of the box. Another ACP agent can be added as a local command.',
       },
       {
         q: 'Why is there no confidence score?',

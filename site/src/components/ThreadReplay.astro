@@ -1,0 +1,467 @@
+---
+// A replay of one real thread, recorded on a two-file sample repo with OpenCode (prismalens.io#115).
+// Every line below is verbatim from that run's transcript; the PR body cites it.
+const prompt = 'Why does checkout sometimes send the order twice? Cite the file and line. Do not edit files.'
+const answer =
+  'In checkout.js, submitCheckout always sends the order once, then sends the identical order a second time when the first response says HTTP 202.'
+const code = [
+  { n: 2, text: "const receipt = await client.post('/checkout', order);" },
+  { n: 3, text: 'if (receipt.status === 202) {' },
+  { n: 4, text: "  await client.post('/checkout', order);", hit: true },
+]
+---
+
+<figure class="replay" data-replay aria-label="A real thread, replayed">
+  <header class="bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="title"><strong>sample-checkout</strong><span>OpenCode · Ask always</span></span>
+    <button class="again" type="button" data-again>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"></path></svg>
+      Replay
+    </button>
+  </header>
+  <ol class="chat" aria-live="polite">
+    <li class="you" data-beat="0"><span class="who">You</span><p>{prompt}</p></li>
+    <li class="note" data-beat="1">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3.5" r="1.6"></circle><circle cx="4" cy="12.5" r="1.6"></circle><circle cx="12" cy="6" r="1.6"></circle><path d="M4 5.1v5.8M12 7.6c0 2.5-2 3.2-6.4 4.3"></path></svg>
+      Working in its own worktree
+    </li>
+    <li class="ask" data-beat="2">
+      <div class="ask-head">
+        <svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1 14 3.5v4.2c0 4.5-2.3 6.7-6 8.8C4.3 14.4 2 12.2 2 7.7V3.5L8 1Z"></path><path d="M8 5.5v3.5M8 11.5v.2"></path></svg>
+        <span>OpenCode asks to run <code>ls -la</code></span>
+      </div>
+      <div class="ask-actions">
+        <button class="allow" type="button" data-allow>Allow once <kbd>Alt Y</kbd></button>
+        <span class="allowed" data-allowed>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>
+          Allowed once
+        </span>
+      </div>
+    </li>
+    <li class="agent" data-beat="3">
+      <span class="who">OpenCode</span>
+      <p data-stream>{answer}</p>
+      <div class="code" data-code>
+        <span class="file">checkout.js</span>
+        <pre>{code.map((l) => <span class:list={['ln', { hit: l.hit }]}><b>{l.n}</b>{l.text}</span>)}</pre>
+      </div>
+      <p class="done">No files were changed.</p>
+    </li>
+  </ol>
+  <figcaption class="tag">Real run, replayed</figcaption>
+</figure>
+
+<style>
+  .replay {
+    margin: 0;
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 0 -2px var(--bg-deep);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-deep);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--raised);
+  }
+  .dots i:first-child {
+    background: var(--primary);
+  }
+  .title {
+    display: grid;
+    line-height: 1.25;
+    min-width: 0;
+  }
+  .title strong {
+    font: 600 13px/1.3 var(--font-mono);
+  }
+  .title span {
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .again {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--foreground);
+    font: 600 12px/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .again:hover {
+    background: var(--raised);
+  }
+  .again svg {
+    width: 14px;
+    height: 14px;
+  }
+  .chat {
+    list-style: none;
+    margin: 0;
+    padding: 18px clamp(14px, 2.4vw, 22px) 22px;
+    display: grid;
+    gap: 14px;
+    font-size: 14px;
+    align-content: start;
+  }
+  .chat li {
+    min-width: 0;
+  }
+  .who {
+    display: block;
+    font: 500 11px/1.4 var(--font-mono);
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .chat p {
+    margin: 0;
+  }
+  .you {
+    justify-self: end;
+    max-width: min(92%, 430px);
+    background: var(--raised);
+    border: 1px solid var(--border);
+    border-radius: 10px 10px 2px 10px;
+    padding: 10px 12px;
+  }
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-foreground);
+    font-size: 13px;
+  }
+  .note svg {
+    width: 16px;
+    height: 16px;
+    color: var(--live);
+    flex: none;
+  }
+  .ask {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid color-mix(in oklch, var(--primary) 55%, transparent);
+    border-radius: 8px;
+    background: color-mix(in oklch, var(--primary) 9%, transparent);
+  }
+  .ask-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .ask-head svg {
+    width: 15px;
+    height: 17px;
+    color: var(--primary);
+    flex: none;
+  }
+  .ask-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+  }
+  .allow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font: 650 13px/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .allow kbd {
+    font: 500 11px/1 var(--font-mono);
+    padding: 3px 5px;
+    border-radius: 3px;
+    background: color-mix(in oklch, var(--primary-foreground) 16%, transparent);
+  }
+  .allow:hover {
+    background: oklch(0.78 0.13 36);
+  }
+  .allow[data-waiting] {
+    animation: nudge 2.4s var(--ease-out-soft) infinite;
+  }
+  .allowed {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    color: var(--live);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .allowed svg {
+    width: 15px;
+    height: 15px;
+  }
+  .ask.is-allowed .allow {
+    display: none;
+  }
+  .ask.is-allowed .allowed {
+    display: inline-flex;
+    animation: pop 220ms var(--ease-out-soft);
+  }
+  .agent {
+    border-top: 1px solid var(--hairline);
+    padding-top: 14px;
+  }
+  .code {
+    margin-top: 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    background: var(--bg-deep);
+    padding: 8px 10px;
+    overflow-x: auto;
+  }
+  .file {
+    display: block;
+    font: 500 11px/1.4 var(--font-mono);
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .code pre {
+    margin: 0;
+    font: 12.5px/1.65 var(--font-mono);
+  }
+  .ln {
+    display: block;
+    padding: 0 6px;
+    white-space: pre;
+    border-radius: 3px;
+  }
+  .ln b {
+    display: inline-block;
+    width: 2.2ch;
+    color: var(--muted-foreground);
+    font-weight: 400;
+  }
+  .ln.hit {
+    background: var(--hit);
+    box-shadow: inset 2px 0 0 var(--primary);
+  }
+  .done {
+    margin-top: 10px !important;
+    color: var(--muted-foreground);
+    font-size: 13px;
+  }
+  .tag {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font: 500 11px/1 var(--font-mono);
+    color: var(--muted-foreground);
+  }
+
+  /* Replay states, set by the script; without it every beat shows. */
+  .playing [data-beat][data-hidden] {
+    display: none;
+  }
+  .playing [data-beat].enter {
+    animation: rise 320ms var(--ease-out-soft) both;
+  }
+  .playing .code.closed {
+    display: none;
+  }
+  .playing .code.open .hit {
+    animation: sweep 700ms var(--ease-out-soft) both;
+  }
+  .playing .done[data-hidden] {
+    visibility: hidden;
+  }
+  .cursor::after {
+    content: '';
+    display: inline-block;
+    width: 0.5ch;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--primary);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sweep {
+    from { background-size: 0 100%; box-shadow: inset 0 0 0 var(--primary); }
+    to { background-size: 100% 100%; box-shadow: inset 2px 0 0 var(--primary); }
+  }
+  @keyframes nudge {
+    0%, 70%, 100% { transform: none; }
+    80% { transform: translateY(-2px); }
+    90% { transform: translateY(1px); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @media (max-width: 560px) {
+    .chat {
+      font-size: 13.5px;
+    }
+    .code pre {
+      font-size: 11.5px;
+    }
+    .allow kbd {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .allow[data-waiting], .cursor::after {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Plays once when first seen; the visitor answers the ask, or it answers itself after a pause.
+  const root = document.querySelector<HTMLElement>('[data-replay]')
+  if (root) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    const beats = [...root.querySelectorAll<HTMLElement>('[data-beat]')]
+    const ask = root.querySelector<HTMLElement>('.ask')!
+    const allow = root.querySelector<HTMLButtonElement>('[data-allow]')!
+    const stream = root.querySelector<HTMLElement>('[data-stream]')!
+    const code = root.querySelector<HTMLElement>('[data-code]')!
+    const done = root.querySelector<HTMLElement>('.done')!
+    const full = stream.textContent ?? ''
+    // Hold the finished height so the page below never jumps while the replay grows.
+    const chat = root.querySelector<HTMLElement>('.chat')!
+    const hold = () => {
+      chat.style.minHeight = ''
+      chat.style.minHeight = `${chat.offsetHeight}px`
+    }
+    hold()
+    addEventListener('resize', () => !root.classList.contains('playing') && hold())
+    let timers: number[] = []
+    let waiting: ((v?: unknown) => void) | null = null
+    let run = 0
+
+    const later = (ms: number) => new Promise((r) => timers.push(window.setTimeout(r, ms)))
+    const show = (el: HTMLElement) => {
+      el.removeAttribute('data-hidden')
+      el.classList.remove('enter')
+      void el.offsetWidth
+      el.classList.add('enter')
+    }
+    const finish = () => {
+      run++
+      timers.forEach(clearTimeout)
+      timers = []
+      waiting = null
+      root.classList.remove('playing')
+      beats.forEach((b) => b.removeAttribute('data-hidden'))
+      ask.classList.add('is-allowed')
+      allow.removeAttribute('data-waiting')
+      stream.textContent = full
+      stream.classList.remove('cursor')
+      code.classList.remove('closed')
+      done.removeAttribute('data-hidden')
+    }
+    const approve = () => {
+      ask.classList.add('is-allowed')
+      allow.removeAttribute('data-waiting')
+      waiting?.()
+      waiting = null
+    }
+    allow.addEventListener('click', approve)
+    root.addEventListener('keydown', (e) => {
+      if (e.altKey && e.key.toLowerCase() === 'y' && waiting) approve()
+    })
+
+    const play = async () => {
+      if (reduce.matches) return finish()
+      const me = ++run
+      timers.forEach(clearTimeout)
+      timers = []
+      root.classList.add('playing')
+      beats.forEach((b) => b.setAttribute('data-hidden', ''))
+      ask.classList.remove('is-allowed')
+      code.classList.add('closed')
+      code.classList.remove('open')
+      done.setAttribute('data-hidden', '')
+      stream.textContent = ''
+      show(beats[0])
+      await later(900)
+      if (me !== run) return
+      show(beats[1])
+      await later(900)
+      if (me !== run) return
+      show(beats[2])
+      allow.setAttribute('data-waiting', '')
+      await Promise.race([new Promise((r) => (waiting = r)), later(6000)])
+      if (me !== run) return
+      approve()
+      await later(500)
+      if (me !== run) return
+      show(beats[3])
+      stream.classList.add('cursor')
+      const words = full.split(' ')
+      for (let i = 0; i < words.length; i++) {
+        stream.textContent = words.slice(0, i + 1).join(' ')
+        await later(38)
+        if (me !== run) return
+      }
+      stream.classList.remove('cursor')
+      code.classList.remove('closed')
+      code.classList.add('open')
+      await later(700)
+      if (me !== run) return
+      done.removeAttribute('data-hidden')
+      root.classList.remove('playing')
+    }
+
+    root.querySelector('[data-again]')!.addEventListener('click', () => play())
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && root.classList.contains('playing')) finish()
+    })
+    reduce.addEventListener('change', () => reduce.matches && finish())
+
+    let started = false
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting && !started) {
+            started = true
+            play()
+          } else if (!e.isIntersecting && root.classList.contains('playing')) {
+            finish()
+          }
+        }
+      },
+      { threshold: 0.35 },
+    )
+    io.observe(root)
+  }
+</script>
