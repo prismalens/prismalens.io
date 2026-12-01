@@ -31,7 +31,7 @@ export type Release = {
 }
 
 export const mirrorBase = 'https://downloads.prismalens.io'
-export const mirrorUrl = (tag: string, name: string) => `${mirrorBase}/${tag}/${name}`
+export const mirrorUrl = (tag: string, name: string) => `${mirrorBase}/${tag}/${encodeURIComponent(name)}`
 
 export type ApiAsset = { name: string; size: number; browser_download_url: string }
 export type ApiRelease = { tag_name: string; html_url: string; published_at: string; assets: ApiAsset[] }
@@ -79,7 +79,7 @@ export function formatSize(bytes: number): string {
 export function parseSums(text: string): Map<string, string> {
   const sums = new Map<string, string>()
   for (const line of text.split(/\r?\n/)) {
-    const m = /^([0-9a-f]{64})\s+\*?(\S+)\s*$/i.exec(line)
+    const m = /^([0-9a-f]{64})\s+\*?(\S(?:.*\S)?)\s*$/i.exec(line)
     if (m) sums.set(m[2], m[1].toLowerCase())
   }
   return sums
