@@ -23,23 +23,14 @@ PrismaLens · Use cases · Docs · GitHub · [Install] (→ /#install)
 Hero
   H1:   One home for your coding agents.
   Line: Threads, worktrees and pull requests, on your machine.
-  Install (#install), under the line:
-  Install box: a 3-way switch (macOS & Linux · Windows · npm), preselected by OS, each with [copy];
-  commands copied exactly from docs/src/content/docs/install.mdx:
-    macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh
-    Windows         irm https://prismalens.io/install.ps1 | iex                     [Preview badge]
-    npm             npm install -g prismalens
-  Under the box: "Then run `pl up`" · "Also: Homebrew · Scoop · Desktop app" (swap the box)
-    Homebrew        brew install prismalens/tap/prismalens
-    Scoop           scoop bucket add prismalens https://github.com/prismalens/scoop-bucket
-                    scoop install prismalens                                       [Preview badge]
-    Desktop app     [Download the app] → https://github.com/prismalens/prismalens/releases/latest  [Preview badge]
-  Download (shown for the visitor's OS when the release has a desktop build; read from the latest release at build time):
-    Button   Download for <OS>   <v-version> · <size> · <arch>   → the asset URL
-    Line     <release date> · Unsigned preview — <OS> may warn · SHA-256 <short hash> [Copy] · How to verify (→ docs install#verify-the-download)
-    Note     (Windows terminal panel) The download is about <size>.
-    Line     Also <OS> <arch> · <size> for the other OSes
-  Link: Then start a first thread → (docs /quickstart/)
+  Install (#install), under the line, and on each use case page:
+    Button   Download for <OS>   (the visitor's OS, when the latest release has a desktop build)
+    Switch   macOS & Linux · Windows · npm, preselected by OS, each with [Copy];
+             commands copied exactly from docs/src/content/docs/install.mdx:
+               macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh
+               Windows         irm https://prismalens.io/install.ps1 | iex
+               npm             npm install -g prismalens
+    Line     Then run `pl up` · Other ways to install (→ docs /install/)
   Visual: "Real run, replayed": a recorded OpenCode thread on a two-file sample repo. The
   prompt, the ls -la ask, the answer and checkout.js lines 2-4, all verbatim from the run's
   transcript. While the ask waits: "Your turn: allow it" beside [Allow once], whose bar
