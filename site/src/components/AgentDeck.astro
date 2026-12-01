@@ -1,26 +1,27 @@
 ---
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { agents } from '../lib/agents'
 
 const dir = createRequire(import.meta.url).resolve('@lobehub/icons-static-svg/package.json').replace(/package\.json$/, 'icons/')
-const mark = (icon: string) =>
-  readFileSync(`${dir}${icon}.svg`, 'utf8')
+const mark = (file: string) =>
+  readFileSync(`${dir}${file}.svg`, 'utf8')
     .replace(/<title>.*?<\/title>/, '')
     .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
+const color = (icon: string) => (existsSync(`${dir}${icon}-color.svg`) ? mark(`${icon}-color`) : mark(icon))
 ---
 
 <figure class="deck" data-deck aria-label="Supported agents and how each signs in">
   <div class="keys" role="group" aria-label="Pick an agent">
     {agents.map((a, i) => (
-      <button type="button" class="key" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i} aria-label={a.name}><span class="mk" set:html={mark(a.icon)} />{a.name}</button>
+      <button type="button" class="key" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i} aria-label={a.name}><span class="mk"><span class="mono" set:html={mark(a.icon)} /><span class="tint" set:html={color(a.icon)} /></span>{a.name}</button>
     ))}
     <button type="button" class="key any" aria-pressed="false" data-i={agents.length}>+ any ACP agent</button>
   </div>
   <div class="readout" aria-live="polite">
     {agents.map((a, i) => (
       <div class="out" data-out={i} hidden={i !== 0}>
-        <span class="label"><span class="mk big" set:html={mark(a.icon)} />{a.name} signs in with</span>
+        <span class="label"><span class="mk big" set:html={color(a.icon)} />{a.name} signs in with</span>
         <code class:list={['cmd', { plain: !a.command }]}>{a.command && <span class="p" aria-hidden="true">$ </span>}{a.signIn}</code>
         <span class="or">or <code>{a.or}</code></span>
       </div>
@@ -60,14 +61,17 @@ const mark = (icon: string) =>
     font: 600 14px/1 var(--font-sans);
     cursor: pointer;
     box-shadow: 0 3px 0 var(--bg-deep);
-    transition: transform 140ms var(--ease-out-soft), box-shadow 140ms var(--ease-out-soft), background 140ms;
+    transition: translate 140ms var(--ease-out-soft), box-shadow 140ms var(--ease-out-soft), background 140ms;
   }
-  .key:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 0 var(--bg-deep);
+  /* `translate`, not `transform`: the scroll entrance owns transform (scroll-motion.ts). */
+  @media (hover: hover) {
+    .key:hover {
+      translate: 0 -2px;
+      box-shadow: 0 5px 0 var(--bg-deep);
+    }
   }
   .key:active {
-    transform: translateY(2px);
+    translate: 0 2px;
     box-shadow: 0 1px 0 var(--bg-deep);
   }
   .key[aria-pressed='true'] {
@@ -91,7 +95,17 @@ const mark = (icon: string) =>
     width: 14px;
     height: 14px;
   }
-  .key:hover .mk,
+  .mk .mono,
+  .mk .tint {
+    display: contents;
+  }
+  .key .tint,
+  .key[aria-pressed='true'] .mono {
+    display: none;
+  }
+  .key[aria-pressed='true'] .tint {
+    display: contents;
+  }
   .key[aria-pressed='true'] .mk {
     transform: rotate(-8deg) scale(1.12);
   }

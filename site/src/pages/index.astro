@@ -245,7 +245,7 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     stroke-width: 2;
   }
   .chip > * {
-    transition: transform 600ms var(--ease-out-soft);
+    transition: transform 400ms var(--ease-out-soft);
   }
   .chip rect {
     fill: var(--primary);
@@ -420,6 +420,17 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     .hero-grid,
     .split {
       grid-template-columns: minmax(0, 1fr);
+    }
+    /* Phones see the run before the install controls. */
+    .pitch {
+      display: contents;
+    }
+    .hero-run {
+      order: 2;
+    }
+    .hero-install {
+      order: 3;
+      margin-top: 0;
     }
     .split.flip > :first-child {
       order: 0;

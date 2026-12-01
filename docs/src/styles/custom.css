@@ -154,14 +154,10 @@ site-search mark {
   background: var(--pl-surface);
 }
 .sidebar-content summary .large {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--sl-text-sm);
 }
 .sidebar-content .top-level > li > a.large {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--sl-text-sm);
   font-weight: 600;
   color: var(--sl-color-white);
 }
@@ -223,20 +219,9 @@ h1#_top {
   background: var(--card);
   border: 1px solid var(--pl-line);
   box-shadow: none;
-  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
 }
 .sl-steps > li::after {
   background: var(--sl-color-hairline);
-}
-.sl-steps > li.seen::before {
-  background: var(--primary);
-  color: var(--primary-foreground);
-  border-color: transparent;
-  box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 18%, transparent),
-    0 8px 24px -6px color-mix(in oklch, var(--primary) 60%, transparent);
-}
-.sl-steps > li.seen::after {
-  background: linear-gradient(var(--ring), var(--chart-2));
 }
 
 /* ── Asides and tabs ── */
@@ -257,7 +242,7 @@ starlight-tabs [role="tab"][aria-selected="true"] {
 .expressive-code .frame {
   --ec-frm-edBg: var(--pl-code-bg);
   --ec-frm-trmBg: var(--pl-code-bg);
-  box-shadow: 0 20px 40px -24px oklch(0 0 0 / 0.8);
+  box-shadow: none;
 }
 
 /* ── Cards and pagination ── */
@@ -267,12 +252,10 @@ starlight-tabs [role="tab"][aria-selected="true"] {
   border-color: var(--sl-color-hairline);
   background: color-mix(in oklch, var(--foreground) 2%, transparent);
   box-shadow: none;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s var(--pl-ease);
+  transition: border-color 0.2s;
 }
 .sl-link-card:hover {
   border-color: color-mix(in oklch, var(--ring) 50%, transparent);
-  background: color-mix(in oklch, var(--primary) 6%, transparent);
-  transform: translateY(-1px);
 }
 .pagination-links a {
   border-radius: 12px;

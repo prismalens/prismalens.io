@@ -16,7 +16,7 @@ one way and stick to it: every copy on a machine shares the workspace
 ## Install
 
 <Tabs syncKey="channel">
-<TabItem label="macOS and Linux">
+<TabItem label="macOS/Linux">
 
 ```bash
 curl -fsSL https://prismalens.io/install.sh | sh
@@ -26,9 +26,9 @@ It brings its own Node and, on a machine with a display, adds the desktop app.
 `--no-desktop` installs the CLI only.
 
 </TabItem>
-<TabItem label="Windows (preview)">
+<TabItem label="Windows">
 
-In PowerShell:
+In PowerShell (preview):
 
 ```powershell
 irm https://prismalens.io/install.ps1 | iex
@@ -54,7 +54,9 @@ brew install prismalens/tap/prismalens
 ```
 
 </TabItem>
-<TabItem label="Scoop (preview)">
+<TabItem label="Scoop">
+
+The Scoop bucket is in preview.
 
 ```powershell
 scoop bucket add prismalens https://github.com/prismalens/scoop-bucket
@@ -62,9 +64,9 @@ scoop install prismalens
 ```
 
 </TabItem>
-<TabItem label="Desktop app (preview)">
+<TabItem label="Desktop app">
 
-Unsigned preview: Windows SmartScreen may warn. Choose **More info**, then
+Preview, unsigned: Windows SmartScreen may warn. Choose **More info**, then
 **Run anyway**. Check the download against its checksum first
 ([verify](#verify-the-download)).
 
@@ -152,7 +154,7 @@ Uninstalling keeps your workspace. To delete it too, stop PrismaLens and run
       var key = 'starlight-synced-tabs__channel';
       if (!localStorage.getItem(key)) {
         var t = [].find.call(document.querySelectorAll('[role="tab"]'), function (e) { return e.textContent.trim().indexOf('Windows') === 0; });
-        if (t) t.click();
+        if (t) { t.click(); t.blur(); }
       }
     }
   } catch (e) {}

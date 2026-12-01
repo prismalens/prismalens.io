@@ -14,9 +14,11 @@ export function initScrollMotion(): void {
   if (bar) scroll(animate(bar, { scaleX: [0, 1] }, { ease: 'linear' }))
 
   const run = document.querySelector('[data-hero-run]')
-  if (run) link(run, { y: [0, 90], rotate: [0, -2], scale: [1, 0.94] }, run, ['start 0.3', 'end start'])
+  if (run && matchMedia('(min-width: 901px)').matches) link(run, { y: [0, 90], rotate: [0, -2], scale: [1, 0.94] }, run, ['start 0.3', 'end start'])
 
-  for (const copy of $('[data-rise]')) link(copy, { opacity: [0, 1], x: [-48, 0] })
+  // The last heading sits near the page end, so it must finish while still low in the viewport.
+  for (const copy of $('[data-rise]'))
+    link(copy, { opacity: [0, 1], x: [-48, 0] }, copy, copy.closest('.cta') ? ['start end', 'start 0.85'] : enter)
 
   const deck = document.querySelector('[data-deck-wrap]')
   if (deck) {

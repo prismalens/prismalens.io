@@ -34,7 +34,7 @@ const code = [
       <div class="ask-actions">
         <button class="allow" type="button" data-allow>Allow once <kbd>Alt Y</kbd><i class="fuse" aria-hidden="true"></i></button>
         <span class="hint" aria-hidden="true">Your turn: allow it</span>
-        <span class="allowed" data-allowed>
+        <span class="allowed" data-allowed tabindex="-1">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>
           Allowed once
         </span>
@@ -432,18 +432,25 @@ const code = [
       allow.removeAttribute('data-waiting')
       stream.textContent = full
       stream.classList.remove('cursor')
+      chat.removeAttribute('aria-busy')
       code.classList.remove('closed')
       done.removeAttribute('data-hidden')
     }
     const approve = () => {
+      const hadFocus = document.activeElement === allow
       ask.classList.add('is-allowed')
+      if (hadFocus) root.querySelector<HTMLElement>('[data-allowed]')!.focus()
       allow.removeAttribute('data-waiting')
       waiting?.()
       waiting = null
     }
     allow.addEventListener('click', approve)
-    root.addEventListener('keydown', (e) => {
-      if (e.altKey && e.key.toLowerCase() === 'y' && waiting) approve()
+    // e.code, not e.key: Option+Y types ¥ on macOS.
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.code === 'KeyY' && waiting) {
+        e.preventDefault()
+        approve()
+      }
     })
 
     const play = async () => {
@@ -472,6 +479,7 @@ const code = [
       await later(500)
       if (me !== run) return
       show(beats[3])
+      chat.setAttribute('aria-busy', 'true')
       stream.classList.add('cursor')
       const words = full.split(' ')
       for (let i = 0; i < words.length; i++) {
@@ -480,6 +488,7 @@ const code = [
         if (me !== run) return
       }
       stream.classList.remove('cursor')
+      chat.removeAttribute('aria-busy')
       code.classList.remove('closed')
       code.classList.add('open')
       await later(700)
