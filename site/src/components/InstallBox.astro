@@ -26,6 +26,7 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
         </a>
         <ul class="facts">
           <li>{releaseDate}</li>
+          <li>Unsigned preview — {d.osLabel} may warn</li>
           {d.sha256 && (
             <li class="sum">
               <span>SHA-256</span>
@@ -45,11 +46,6 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
           )}
           <li><a href={verifyUrl}><span class="wide">How to verify</span><span class="narrow">Verify</span></a></li>
         </ul>
-        {d.os === 'windows' ? (
-          <p class="trust">Preview: runs natively, with rough edges. Unsigned, so SmartScreen may warn: More info → Run anyway.</p>
-        ) : (
-          <p class="trust">Unsigned preview: {d.osLabel} may warn.</p>
-        )}
         {others.length > 0 && (
           <ul class="others" aria-label="Other desktop downloads">
             {others.map((o) => (
@@ -102,7 +98,7 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
     </p>
     <p class="more" role="group" aria-label="Other ways to install">
       <span>Also</span>
-      {desktopDownloads.length === 0 && <a class="pick link" href={downloadFallback}>Desktop app</a>}
+      {desktopDownloads.length === 0 && <a class="link" href={downloadFallback}>Desktop app</a>}
       {more.map((c) => (
         <button type="button" class="pick link" aria-pressed="false" aria-controls={`${name}-panel-${c.id}`} data-channel={c.id}>
           {c.label}
@@ -244,7 +240,7 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
   .facts a,
   .others a {
     color: var(--muted-foreground);
-    text-decoration-color: oklch(1 0 0 / 0.25);
+    text-decoration-color: color-mix(in oklch, var(--muted-foreground) 40%, transparent);
     text-underline-offset: 3px;
   }
   .facts a:hover,
@@ -265,17 +261,6 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
   .copy-btn.mini svg {
     width: 12px;
     height: 12px;
-  }
-  .trust {
-    margin: 6px 2px 0;
-    max-width: 52ch;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--muted-foreground);
-    text-wrap: pretty;
-  }
-  .center .trust {
-    margin-inline: auto;
   }
   .others {
     margin-top: 6px;

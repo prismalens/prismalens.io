@@ -88,23 +88,23 @@ Unsigned preview: Windows SmartScreen may warn. Choose **More info**, then
 
 ## Verify the download
 
-Every release lists a SHA-256 for each file in `SHA256SUMS`. Compare it with the
-hash of the file you downloaded.
+Every release lists a SHA-256 for each file in
+<a href={release?.sumsUrl ?? downloadFallback}>`SHA256SUMS`</a>. Compare it with
+the hash of the file you downloaded.
 
 ```powershell
-Get-FileHash .\PrismaLens-Windows-X64-unsigned.zip -Algorithm SHA256
+Get-FileHash .\<file> -Algorithm SHA256
 ```
 
 ```bash
-shasum -a 256 PrismaLens-macOS-ARM64-unsigned.zip
+shasum -a 256 <file>
 ```
 
 The two hashes must match exactly. On Linux, `sha256sum` does the same.
 
 ## Network hosts an install touches
 
-Allow these if your network filters outbound traffic. Once installed, the app
-talks only to localhost, plus the update check.
+Allow these if your network filters outbound traffic.
 
 <ul class="pl-hosts">
 {networkHosts.map((h) => (

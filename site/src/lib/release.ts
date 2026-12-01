@@ -16,9 +16,13 @@ async function load(): Promise<Release | null> {
     const sumsAsset = api.assets.find((a) => a.name === 'SHA256SUMS')
     let sums = new Map<string, string>()
     if (sumsAsset) {
-      const sumsRes = await fetch(sumsAsset.browser_download_url, { signal: AbortSignal.timeout(15_000) })
-      if (sumsRes.ok) sums = parseSums(await sumsRes.text())
-      else console.warn(`[release] SHA256SUMS answered ${sumsRes.status}; checksums are left out`)
+      try {
+        const sumsRes = await fetch(sumsAsset.browser_download_url, { signal: AbortSignal.timeout(15_000) })
+        if (!sumsRes.ok) throw new Error(`answered ${sumsRes.status}`)
+        sums = parseSums(await sumsRes.text())
+      } catch (err) {
+        console.warn(`[release] SHA256SUMS ${(err as Error).message}; checksums are left out`)
+      }
     }
     const release = buildRelease(api, sums)
     for (const d of Object.values(release.desktop)) {
