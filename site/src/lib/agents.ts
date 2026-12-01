@@ -22,7 +22,7 @@ export const agents: Agent[] = [
   { name: 'Antigravity', icon: 'antigravity', signIn: 'Google sign-in, in your browser', command: false, or: 'GEMINI_API_KEY' },
   { name: 'Kiro', icon: 'kiro', signIn: 'kiro-cli login', command: true, or: 'KIRO_API_KEY' },
   { name: 'Grok Build', icon: 'grok', signIn: 'grok login', command: true, or: 'XAI_API_KEY' },
-  { name: 'Qwen Code', icon: 'qwen', signIn: 'A model set in qwen', command: false, or: 'OPENAI_API_KEY' },
-  { name: 'goose', icon: 'goose', signIn: 'goose configure', command: true, or: 'GOOSE_PROVIDER' },
+  { name: 'Qwen Code', icon: 'qwen', signIn: 'A model set in qwen', command: false, or: 'OPENAI_API_KEY, OPENAI_MODEL and OPENAI_BASE_URL' },
+  { name: 'goose', icon: 'goose', signIn: 'goose configure', command: true, or: 'GOOSE_PROVIDER and its key' },
   { name: 'deepagents', icon: 'langchain', signIn: 'ANTHROPIC_API_KEY', command: false, or: 'OPENAI_API_KEY' },
 ]

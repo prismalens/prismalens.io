@@ -24,11 +24,10 @@ Hero
   H1:   One home for your coding agents.
   Line: Threads, worktrees and pull requests, on your machine.
   Install (#install), under the line, and on each use case page:
-    Button   Download for <OS>   (the visitor's OS, when the latest release has a desktop build)
     Switch   macOS & Linux · Windows · npm, preselected by OS, each with [Copy];
              commands copied exactly from docs/src/content/docs/install.mdx:
                macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh
-               Windows         irm https://prismalens.io/install.ps1 | iex
+               Windows       > irm https://prismalens.io/install.ps1 | iex
                npm             npm install -g prismalens
     Line     Then run `pl up` · Other ways to install (→ docs /install/)
   Visual: "Real run, replayed": a recorded OpenCode thread on a two-file sample repo. The

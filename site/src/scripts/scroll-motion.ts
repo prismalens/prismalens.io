@@ -19,7 +19,9 @@ export function initScrollMotion(): void {
 
   const deck = document.querySelector('[data-deck-wrap]')
   if (deck) {
+    const wide = matchMedia('(min-width: 761px)').matches
     $('.key', deck).forEach((k, i) => {
+      if (!wide) return link(k, { y: [16, 0], opacity: [0, 1] }, deck, ['start 0.95', 'start 0.55'])
       const a = (i * 137.5 * Math.PI) / 180
       const r = 60 + (i % 4) * 30
       link(k, { x: [Math.cos(a) * r, 0], y: [Math.sin(a) * r, 0], rotate: [(i % 2 ? 1 : -1) * 18, 0], opacity: [0, 1] }, deck, ['start end', 'start 0.45'])

@@ -12,7 +12,9 @@ description: What a coding agent can reach when PrismaLens runs it, what leaves 
   permission level decides which requests wait for you. For a real boundary,
   run PrismaLens as a user or in a VM that can read only what it should.
 - The agent gets your terminal's environment minus every `PRISMALENS_*`
-  variable. **Settings → Agents → Only pass named variables** limits it further.
+  variable and the `PROMETHEUS_TOKEN`, `ALERTMANAGER_TOKEN` and `LOKI_TOKEN`
+  that PrismaLens reads. **Settings → Agents → Only pass named variables**
+  limits it further.
 
 ## What leaves your machine
 

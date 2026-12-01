@@ -1,5 +1,5 @@
 ---
-import { desktopDownloads, installChannels, installUrl } from '../lib/links'
+import { installChannels, installUrl } from '../lib/links'
 
 interface Props {
   /** Prefixes element ids, so the box can appear more than once on a page. */
@@ -13,13 +13,6 @@ const primary = installChannels.filter((c) => c.primary)
 ---
 
 <div class:list={['installer', className, { center }]} data-installer>
-  {desktopDownloads.map((d) => (
-    <a class="btn btn-primary dlbtn get" data-dl={d.os} href={d.url} hidden>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M2.5 13.5h11"></path></svg>
-      Download for {d.osLabel}
-    </a>
-  ))}
-
   <div class="seg" role="group" aria-label="Install with">
     {primary.map((c, i) => (
       <button type="button" class="pick" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`${name}-panel-${c.id}`} data-channel={c.id} data-os={c.os}>
@@ -32,7 +25,7 @@ const primary = installChannels.filter((c) => c.primary)
     <div class="panel" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
       {c.commands && (
         <div class="install expressive-code">
-          <pre tabindex="0">{c.commands.map((cmd) => <span class="line"><span class="p" aria-hidden="true">$</span>{cmd}</span>)}</pre>
+          <pre tabindex="0">{c.commands.map((cmd) => <span class="line"><span class="p" aria-hidden="true">{c.id === 'windows' ? '>' : '$'}</span>{cmd}</span>)}</pre>
           <div class="copy">
             <button class="copy-btn" type="button" data-copy={c.commands.join('\n')} aria-label={`Copy the ${c.label} install command`}>
               <span class="idle">
@@ -98,11 +91,6 @@ const primary = installChannels.filter((c) => c.primary)
     picks.forEach((p) => p.addEventListener('click', () => select(p)))
     const preferred = os && picks.find((p) => p.dataset.os === os)
     if (preferred) select(preferred)
-    const get = desktopOs && box.querySelector<HTMLElement>(`[data-dl="${desktopOs}"]`)
-    if (get) {
-      get.hidden = false
-      get.classList.add('shown')
-    }
   })
 </script>
 
@@ -110,48 +98,6 @@ const primary = installChannels.filter((c) => c.primary)
   .installer {
     max-width: 560px;
     min-width: 0;
-  }
-  .get {
-    margin-bottom: 12px;
-  }
-  .get[hidden] {
-    display: none;
-  }
-  .get.shown {
-    animation: get-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  @keyframes get-in {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-  }
-  .dlbtn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 50px;
-    width: 100%;
-    box-sizing: border-box;
-    border-radius: 6px;
-    font-weight: 600;
-  }
-  .dlbtn:active {
-    transform: scale(0.985);
-  }
-  .dlbtn svg {
-    width: 16px;
-    height: 16px;
-    flex: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .get.shown {
-      animation: none;
-    }
-    .dlbtn:active {
-      transform: none;
-    }
   }
   .seg {
     display: grid;
