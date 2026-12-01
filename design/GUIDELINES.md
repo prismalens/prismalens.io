@@ -2,8 +2,7 @@
 
 The rules every change to `site/` and `docs/` follows. `docs/POLICY.md` decides
 *what* the docs cover; this file decides how the site and docs read, look and move.
-`design/COPY.md` holds the site's approved text, and `design/landing.html` and
-`design/docs.html` are the reference designs.
+`design/COPY.md` holds the site's approved text.
 
 Enforced with standard tools; a rule marked [CI] fails the build:
 - **[Vale](https://vale.sh)** lints the docs' MDX and the site's built HTML
@@ -35,21 +34,24 @@ into this file either way.
 2. **An app on your machine, never "self-hosted"** [CI].
 3. **No numeric confidence** [CI]: findings are ranked and backed by evidence,
    never scored. A strength bar has no numbers.
-4. **The site stays generic** [CI for the nouns]. The product's direction is
-   open, so the site speaks in what holds across every direction: signal, your
-   agent, run, finding, evidence, your code, your machine. It never names
-   incidents, investigations, hypotheses, SRE or on-call, and never names
-   settings, flags or permission levels. The docs describe today's product and
-   may use its real nouns.
+4. **The site speaks the product's nouns, not its settings** [CI]. PrismaLens is
+   a local app for the coding agents a developer already runs: the site says
+   agents, threads, worktrees, pull requests, alerts, incidents and evidence.
+   Incident investigation is one feature, never the headline. The site never
+   names settings, flags, permission levels or report internals such as
+   hypotheses; the docs and the use-case pages may.
    **Exception:** use-case pages (`site/src/pages/use-cases/**`) answer search
-   intent and may use the product's real nouns, settings and flags. They follow
-   every other rule here: no versions, no "self-hosted", no numeric confidence,
-   no unchecked claims, the text budget as rule 6 narrows it, and shown rather
-   than told. They may be added or retired as the direction changes;
-   `design/SEO.md` says which and why.
-5. **No unchecked claims.** A sentence nobody traced to the release is deleted,
-   not softened. No invented stats, users, logos, testimonials or pricing.
-6. **Text budget (site)** [CI]: a hero gets a headline of 6 words or fewer and one
+   intent and may use settings and flags. They follow every other rule here: no
+   versions, no "self-hosted", no numeric confidence, no unchecked claims, the
+   text budget as rule 6 narrows it, and shown rather than told. `design/SEO.md`
+   says which exist and why.
+5. **No unchecked claims.** A sentence nobody traced to the code or the release
+   is deleted, not softened. No invented stats, users, logos, testimonials or
+   pricing. A demo replays a real run, word for word, and says so.
+   Prefer claims that hold for many releases: name what the product does, not
+   how many of something it has.
+6. **Text budget (site)** [CI]: text inside a `<figure>` (a demo or a
+   diagram) is skipped; everything else counts. A hero gets a headline of 6 words or fewer and one
    line of 10 words or fewer. Every other section gets a heading of 5 words or
    fewer and at most one line of 10. No paragraphs, captions, disclaimers,
    explainer tooltips or footnotes: the visual carries the meaning. New site
@@ -65,11 +67,13 @@ into this file either way.
 
 ## Look
 
-8. **Tokens only.** Colours, radii and fonts come from `design-tokens/`, which
-   is synced from the app (`pnpm tokens:sync`). Never hard-code a new colour;
-   add a token in the app first.
-9. **Dark first:** layered surfaces, one soft glow behind the active area, and a
-   translucent sticky header.
+8. **Tokens only.** Fonts and the light theme come from `design-tokens/`, synced
+   from the app (`pnpm tokens:sync`). The site's dark palette (deep green, warm
+   ink, one coral accent) is defined once in `site/src/styles/global.css`, and
+   the docs' dark theme reuses it in `docs/src/styles/custom.css`. Never
+   hard-code a colour anywhere else.
+9. **Dark first:** layered green surfaces, a serif display face over a plain
+   sans, square-ish corners (6px or less on controls), and a sticky header.
 10. **One idea per section, shown, not told:** a live visual beats a screenshot,
    and a screenshot beats a sentence.
 

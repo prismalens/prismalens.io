@@ -191,7 +191,7 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
     height: auto;
     min-height: 52px;
     padding: 10px 18px;
-    border-radius: 12px;
+    border-radius: 6px;
     white-space: normal;
     width: 100%;
     box-sizing: border-box;
@@ -290,14 +290,14 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
     gap: 2px;
     padding: 3px;
     margin-bottom: 8px;
-    border-radius: 10px;
-    border: 1px solid oklch(1 0 0 / 0.08);
-    background: oklch(1 0 0 / 0.03);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-deep);
   }
   .seg .pick {
     height: 30px;
     padding: 0 8px;
-    border-radius: 7px;
+    border-radius: 4px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted-foreground);
@@ -313,7 +313,7 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
   }
   .seg .pick[aria-pressed='true'] {
     color: var(--foreground);
-    background: var(--indigo-soft);
+    background: var(--raised);
     border-color: color-mix(in oklch, var(--primary) 40%, transparent);
   }
   .badge {
@@ -353,7 +353,7 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
     color: var(--muted-foreground);
     font: inherit;
     text-decoration: underline;
-    text-decoration-color: oklch(1 0 0 / 0.2);
+    text-decoration-color: var(--border);
     text-underline-offset: 3px;
     cursor: pointer;
   }
@@ -368,10 +368,10 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
     gap: 10px;
     min-height: 48px;
     padding: 7px 7px 7px 16px;
-    border-radius: 12px;
-    border: 1px solid oklch(1 0 0 / 0.12);
-    background: color-mix(in oklch, var(--bg-deep) 85%, transparent);
-    box-shadow: 0 20px 50px -28px oklch(0 0 0 / 0.9), 0 0 0 1px oklch(0 0 0 / 0.4);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-deep);
+    box-shadow: none;
     text-align: left;
   }
   pre {
@@ -408,9 +408,9 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
     align-items: center;
     height: 32px;
     padding: 0 11px;
-    border-radius: 8px;
-    border: 1px solid oklch(1 0 0 / 0.12);
-    background: oklch(1 0 0 / 0.05);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--card);
     color: var(--muted-foreground);
     font: 500 12px/1 var(--font-sans);
     cursor: pointer;
@@ -418,7 +418,7 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
   }
   .copy-btn:hover {
     color: var(--foreground);
-    background: oklch(1 0 0 / 0.09);
+    background: var(--raised);
   }
   .copy-btn svg {
     width: 14px;
@@ -457,8 +457,8 @@ const short = (h: string) => `${h.slice(0, 6)}…${h.slice(-6)}`
     border-radius: 5px;
     font-size: 12.5px;
     color: var(--foreground);
-    background: oklch(1 0 0 / 0.07);
-    border: 1px solid oklch(1 0 0 / 0.06);
+    background: var(--raised);
+    border: 1px solid var(--hairline);
   }
   .center {
     margin: 0 auto;
