@@ -19,18 +19,6 @@
 @import "../../../design-tokens/tokens.css";
 @import "../../../design-tokens/tailwind-preset.css";
 
-/* Dark theme in the site's palette (site/src/styles/global.css); light keeps the app's tokens. */
-.dark {
-  --background: oklch(0.24 0.031 184.6);
-  --foreground: oklch(0.964 0.052 92.9);
-  --muted: oklch(0.324 0.043 176.1);
-  --muted-foreground: oklch(0.83 0.038 123.8);
-  --primary: oklch(0.725 0.148 33.4);
-  --primary-foreground: oklch(0.24 0.045 35);
-  --ring: oklch(0.8 0.12 40);
-  --border: oklch(0.488 0.044 168.1 / 0.7);
-}
-
 /* The head script in astro.config.mjs mirrors Starlight's data-theme onto a `.dark` class */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -76,20 +64,20 @@
   --pl-code-bar: color-mix(in oklch, var(--foreground) 5%, var(--background));
 }
 
-/* Dark-first, in the site palette. */
+/* Dark-first tints from the approved mockup (design/docs.html). */
 :root[data-theme="dark"] {
-  --sl-color-bg: oklch(0.24 0.031 184.6);
-  --sl-color-bg-sidebar: oklch(0.24 0.031 184.6);
-  --sl-color-black: oklch(0.24 0.031 184.6);
-  --sl-color-bg-nav: oklch(0.213 0.027 187.1 / 0.85);
-  --sl-color-text: oklch(0.92 0.045 95);
-  --sl-color-text-accent: oklch(0.82 0.11 42);
+  --sl-color-bg: oklch(0.115 0.006 285.8);
+  --sl-color-bg-sidebar: oklch(0.115 0.006 285.8);
+  --sl-color-black: oklch(0.115 0.006 285.8);
+  --sl-color-bg-nav: oklch(0.115 0.006 285.8 / 0.78);
+  --sl-color-text: oklch(0.86 0.006 286);
+  --sl-color-text-accent: oklch(0.8 0.11 277);
   --sl-color-hairline: oklch(1 0 0 / 0.08);
   --sl-color-hairline-light: oklch(1 0 0 / 0.08);
   --sl-color-hairline-shade: oklch(1 0 0 / 0.08);
   --pl-soft: color-mix(in oklch, var(--primary) 16%, transparent);
-  --pl-code-bg: oklch(0.213 0.027 187.1);
-  --pl-code-bar: oklch(0.24 0.031 184.6);
+  --pl-code-bg: oklch(0.135 0.006 285.9);
+  --pl-code-bar: oklch(0.155 0.006 285.9);
 }
 
 :root[data-theme="light"] {

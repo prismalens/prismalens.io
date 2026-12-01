@@ -1,18 +1,26 @@
 ---
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { agents } from '../lib/agents'
+
+const dir = createRequire(import.meta.url).resolve('@lobehub/icons-static-svg/package.json').replace(/package\.json$/, 'icons/')
+const mark = (icon: string) =>
+  readFileSync(`${dir}${icon}.svg`, 'utf8')
+    .replace(/<title>.*?<\/title>/, '')
+    .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
 ---
 
 <figure class="deck" data-deck aria-label="Supported agents and how each signs in">
   <div class="keys" role="group" aria-label="Pick an agent">
     {agents.map((a, i) => (
-      <button type="button" class="key" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i}>{a.name}</button>
+      <button type="button" class="key" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i} aria-label={a.name}><span class="mk" set:html={mark(a.icon)} />{a.name}</button>
     ))}
     <button type="button" class="key any" aria-pressed="false" data-i={agents.length}>+ any ACP agent</button>
   </div>
   <div class="readout" aria-live="polite">
     {agents.map((a, i) => (
       <div class="out" data-out={i} hidden={i !== 0}>
-        <span class="label">{a.name} signs in with</span>
+        <span class="label"><span class="mk big" set:html={mark(a.icon)} />{a.name} signs in with</span>
         <code class:list={['cmd', { plain: !a.command }]}>{a.command && <span class="p" aria-hidden="true">$ </span>}{a.signIn}</code>
         <span class="or">or <code>{a.or}</code></span>
       </div>
@@ -40,8 +48,11 @@ import { agents } from '../lib/agents'
     align-content: flex-start;
   }
   .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     min-height: 40px;
-    padding: 0 13px;
+    padding: 0 13px 0 10px;
     border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--card);
@@ -63,6 +74,37 @@ import { agents } from '../lib/agents'
     background: var(--primary);
     color: var(--primary-foreground);
     border-color: var(--primary);
+  }
+  .mk {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 4px;
+    background: var(--foreground);
+    color: oklch(0.2 0.02 180);
+    font-size: 14px;
+    transition: transform 220ms var(--ease-out-soft);
+  }
+  .mk :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+  .key:hover .mk,
+  .key[aria-pressed='true'] .mk {
+    transform: rotate(-8deg) scale(1.12);
+  }
+  .mk.big {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .mk.big :global(svg) {
+    width: 21px;
+    height: 21px;
   }
   .key.any {
     border-style: dashed;
@@ -91,6 +133,8 @@ import { agents } from '../lib/agents'
     display: none;
   }
   .label {
+    display: flex;
+    align-items: center;
     font-size: 13px;
     color: var(--muted-foreground);
   }

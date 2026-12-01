@@ -67,13 +67,13 @@ into this file either way.
 
 ## Look
 
-8. **Tokens only.** Fonts and the light theme come from `design-tokens/`, synced
-   from the app (`pnpm tokens:sync`). The site's dark palette (deep green, warm
-   ink, one coral accent) is defined once in `site/src/styles/global.css`, and
-   the docs' dark theme reuses it in `docs/src/styles/custom.css`. Never
-   hard-code a colour anywhere else.
-9. **Dark first:** layered green surfaces, a serif display face over a plain
-   sans, square-ish corners (6px or less on controls), and a sticky header.
+8. **Tokens only.** Fonts and the docs' neutral light and dark themes come from
+   `design-tokens/`, synced from the app (`pnpm tokens:sync`). The site's
+   palette (deep green, warm ink, one coral accent) is defined once in
+   `site/src/styles/global.css`. Never hard-code a colour anywhere else.
+9. **The site is dark only:** layered green surfaces, a serif display face over
+   a plain sans, square-ish corners (6px or less on controls), and a sticky
+   header. Agent logos sit on light tiles so every mark reads on green.
 10. **One idea per section, shown, not told:** a live visual beats a screenshot,
    and a screenshot beats a sentence.
 

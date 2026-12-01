@@ -32,7 +32,8 @@ const code = [
         <span>OpenCode asks to run <code>ls -la</code></span>
       </div>
       <div class="ask-actions">
-        <button class="allow" type="button" data-allow>Allow once <kbd>Alt Y</kbd></button>
+        <button class="allow" type="button" data-allow>Allow once <kbd>Alt Y</kbd><i class="fuse" aria-hidden="true"></i></button>
+        <span class="hint" aria-hidden="true">Your turn: allow it</span>
         <span class="allowed" data-allowed>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>
           Allowed once
@@ -206,8 +207,44 @@ const code = [
   .allow:hover {
     background: oklch(0.78 0.13 36);
   }
+  .allow {
+    position: relative;
+    overflow: hidden;
+  }
   .allow[data-waiting] {
-    animation: nudge 2.4s var(--ease-out-soft) infinite;
+    animation: ring 1.4s var(--ease-out-soft) infinite;
+  }
+  .fuse {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--primary-foreground);
+    opacity: 0.45;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .allow[data-waiting] .fuse {
+    animation: fuse 6s linear both;
+  }
+  .hint {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font: 600 13px/1 var(--font-sans);
+    color: var(--primary);
+  }
+  .hint::before {
+    content: '←';
+    display: inline-block;
+    animation: poke 1s var(--ease-out-soft) infinite;
+  }
+  .ask:has(.allow[data-waiting]) .hint {
+    display: inline-flex;
+  }
+  .ask:has(.allow[data-waiting]) {
+    animation: glow 1.4s var(--ease-out-soft) infinite;
   }
   .allowed {
     display: none;
@@ -318,10 +355,19 @@ const code = [
     from { background-size: 0 100%; box-shadow: inset 0 0 0 var(--primary); }
     to { background-size: 100% 100%; box-shadow: inset 2px 0 0 var(--primary); }
   }
-  @keyframes nudge {
-    0%, 70%, 100% { transform: none; }
-    80% { transform: translateY(-2px); }
-    90% { transform: translateY(1px); }
+  @keyframes ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 70%, transparent); }
+    100% { box-shadow: 0 0 0 12px transparent; }
+  }
+  @keyframes glow {
+    50% { border-color: var(--primary); }
+  }
+  @keyframes fuse {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  @keyframes poke {
+    50% { transform: translateX(-4px); }
   }
   @keyframes blink {
     50% { opacity: 0; }
@@ -338,7 +384,7 @@ const code = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .allow[data-waiting], .cursor::after {
+    .allow[data-waiting], .cursor::after, .hint::before, .ask {
       animation: none;
     }
   }

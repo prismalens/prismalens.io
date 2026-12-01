@@ -23,15 +23,33 @@ PrismaLens · Use cases · Docs · GitHub · [Install] (→ /#install)
 Hero
   H1:   One home for your coding agents.
   Line: Threads, worktrees and pull requests, on your machine.
-  Buttons: [Install PrismaLens] (→ #install) · [Quick start] (→ docs /quickstart/)
+  Install (#install), under the line:
+  Install box: a 3-way switch (macOS & Linux · Windows · npm), preselected by OS, each with [copy];
+  commands copied exactly from docs/src/content/docs/install.mdx:
+    macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh
+    Windows         irm https://prismalens.io/install.ps1 | iex                     [Preview badge]
+    npm             npm install -g prismalens
+  Under the box: "Then run `pl up`" · "Also: Homebrew · Scoop · Desktop app" (swap the box)
+    Homebrew        brew install prismalens/tap/prismalens
+    Scoop           scoop bucket add prismalens https://github.com/prismalens/scoop-bucket
+                    scoop install prismalens                                       [Preview badge]
+    Desktop app     [Download the app] → https://github.com/prismalens/prismalens/releases/latest  [Preview badge]
+  Download (shown for the visitor's OS when the release has a desktop build; read from the latest release at build time):
+    Button   Download for <OS>   <v-version> · <size> · <arch>   → the asset URL
+    Line     <release date> · Unsigned preview — <OS> may warn · SHA-256 <short hash> [Copy] · How to verify (→ docs install#verify-the-download)
+    Note     (Windows terminal panel) The download is about <size>.
+    Line     Also <OS> <arch> · <size> for the other OSes
+  Link: Then start a first thread → (docs /quickstart/)
   Visual: "Real run, replayed": a recorded OpenCode thread on a two-file sample repo. The
-  prompt, the ls -la ask (the visitor clicks Allow once), the answer and checkout.js lines
-  2-4, all verbatim from the run's transcript.
+  prompt, the ls -la ask, the answer and checkout.js lines 2-4, all verbatim from the run's
+  transcript. While the ask waits: "Your turn: allow it" beside [Allow once], whose bar
+  runs down until the replay allows it itself.
 
 Agents
   H2:   Bring the agents you have.
   Line: Each one keeps its own sign-in.
-  Visual: one key per agent in site/src/lib/agents.ts; the selected one shows how it signs
+  Visual: one key per agent in site/src/lib/agents.ts, with the agent's own logo
+  (@lobehub/icons-static-svg) on a light tile; the selected one shows how it signs
   in (its loginHint in providers/src/agent/<agent>/). "+ any ACP agent" → Settings → Agents
   → Add agent, as a local command.
 
@@ -56,23 +74,9 @@ Facts strip
   Open source (→ GitHub) · Runs on your machine (→ docs/trust) · No account ·
   Never calls a model (→ docs/trust)
 
-Install
-  H2:   Start in one command.
-  Install box: a 3-way switch (macOS & Linux · Windows · npm), preselected by OS, each with [copy];
-  commands copied exactly from docs/src/content/docs/install.mdx:
-    macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh
-    Windows         irm https://prismalens.io/install.ps1 | iex                     [Preview badge]
-    npm             npm install -g prismalens
-  Under the box: "Then run `pl up`" · "Also: Homebrew · Scoop · Desktop app" (swap the box)
-    Homebrew        brew install prismalens/tap/prismalens
-    Scoop           scoop bucket add prismalens https://github.com/prismalens/scoop-bucket
-                    scoop install prismalens                                       [Preview badge]
-    Desktop app     [Download the app] → https://github.com/prismalens/prismalens/releases/latest  [Preview badge]
-  Download (shown for the visitor's OS when the release has a desktop build; read from the latest release at build time):
-    Button   Download for <OS>   <v-version> · <size> · <arch>   → the asset URL
-    Line     <release date> · Unsigned preview — <OS> may warn · SHA-256 <short hash> [Copy] · How to verify (→ docs install#verify-the-download)
-    Note     (Windows terminal panel) The download is about <size>.
-    Line     Also <OS> <arch> · <size> for the other OSes
+Closing
+  H2:   Your agents are waiting.
+  Buttons: [Install PrismaLens] (→ #install, the hero) · [Quick start] (→ docs /quickstart/)
 
 ## Footer
 logo · Docs · Quick start · Use cases · About · Privacy (→ docs/trust) · Release notes · GitHub · Apache-2.0

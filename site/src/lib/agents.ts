@@ -3,6 +3,8 @@
 // the PR that changes this list cites the file and line for every entry.
 export type Agent = {
   name: string
+  /** The agent's own mark: a file in @lobehub/icons-static-svg/icons (MIT). */
+  icon: string
   /** A command to run, or plain words when the agent signs in another way. */
   signIn: string
   command: boolean
@@ -11,16 +13,16 @@ export type Agent = {
 }
 
 export const agents: Agent[] = [
-  { name: 'Claude Code', signIn: 'claude auth login', command: true, or: 'ANTHROPIC_API_KEY' },
-  { name: 'Codex', signIn: 'codex login', command: true, or: 'OPENAI_API_KEY' },
-  { name: 'OpenCode', signIn: 'opencode auth login', command: true, or: 'a provider key' },
-  { name: 'Gemini CLI', signIn: 'gemini', command: true, or: 'GEMINI_API_KEY' },
-  { name: 'Cursor', signIn: 'cursor-agent login', command: true, or: 'CURSOR_API_KEY' },
-  { name: 'GitHub Copilot', signIn: 'copilot login', command: true, or: 'COPILOT_GITHUB_TOKEN' },
-  { name: 'Antigravity', signIn: 'Google sign-in, in your browser', command: false, or: 'GEMINI_API_KEY' },
-  { name: 'Kiro', signIn: 'kiro-cli login', command: true, or: 'KIRO_API_KEY' },
-  { name: 'Grok Build', signIn: 'grok login', command: true, or: 'XAI_API_KEY' },
-  { name: 'Qwen Code', signIn: 'A model set in qwen', command: false, or: 'OPENAI_API_KEY' },
-  { name: 'goose', signIn: 'goose configure', command: true, or: 'GOOSE_PROVIDER' },
-  { name: 'deepagents', signIn: 'ANTHROPIC_API_KEY', command: false, or: 'OPENAI_API_KEY' },
+  { name: 'Claude Code', icon: 'claudecode-color', signIn: 'claude auth login', command: true, or: 'ANTHROPIC_API_KEY' },
+  { name: 'Codex', icon: 'codex-color', signIn: 'codex login', command: true, or: 'OPENAI_API_KEY' },
+  { name: 'OpenCode', icon: 'opencode', signIn: 'opencode auth login', command: true, or: 'a provider key' },
+  { name: 'Gemini CLI', icon: 'geminicli-color', signIn: 'gemini', command: true, or: 'GEMINI_API_KEY' },
+  { name: 'Cursor', icon: 'cursor', signIn: 'cursor-agent login', command: true, or: 'CURSOR_API_KEY' },
+  { name: 'GitHub Copilot', icon: 'githubcopilot', signIn: 'copilot login', command: true, or: 'COPILOT_GITHUB_TOKEN' },
+  { name: 'Antigravity', icon: 'antigravity-color', signIn: 'Google sign-in, in your browser', command: false, or: 'GEMINI_API_KEY' },
+  { name: 'Kiro', icon: 'kiro-color', signIn: 'kiro-cli login', command: true, or: 'KIRO_API_KEY' },
+  { name: 'Grok Build', icon: 'grok', signIn: 'grok login', command: true, or: 'XAI_API_KEY' },
+  { name: 'Qwen Code', icon: 'qwen-color', signIn: 'A model set in qwen', command: false, or: 'OPENAI_API_KEY' },
+  { name: 'goose', icon: 'goose', signIn: 'goose configure', command: true, or: 'GOOSE_PROVIDER' },
+  { name: 'deepagents', icon: 'langchain-color', signIn: 'ANTHROPIC_API_KEY', command: false, or: 'OPENAI_API_KEY' },
 ]

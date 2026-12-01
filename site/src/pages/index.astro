@@ -14,32 +14,32 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
       <div class="pitch">
         <h1 id="hero-title">One home for your coding agents.</h1>
         <p class="lede">Threads, worktrees and pull requests, on your machine.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="#install">Install PrismaLens</a>
-          <a class="btn btn-ghost" href={quickstartUrl}>Quick start</a>
+        <div class="hero-install" id="install">
+          <InstallBox name="hero" />
+          <a class="more" href={quickstartUrl}>Then start a first thread →</a>
         </div>
       </div>
-      <ThreadReplay />
+      <div class="hero-run" data-hero-run><ThreadReplay /></div>
     </div>
   </section>
 
   <section class="band agents" aria-labelledby="agents-title">
     <div class="wrap split">
-      <div class="copy reveal">
+      <div class="copy" data-rise>
         <h2 id="agents-title">Bring the agents you have.</h2>
         <p>Each one keeps its own sign-in.</p>
       </div>
-      <div class="reveal" style="--d:.08s"><AgentDeck /></div>
+      <div data-deck-wrap><AgentDeck /></div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="tree-title">
     <div class="wrap split flip">
-      <div class="copy reveal">
+      <div class="copy" data-rise>
         <h2 id="tree-title">A worktree per thread.</h2>
         <p>Or your own checkout, when you choose it.</p>
       </div>
-      <figure class="tree reveal" data-tree aria-label="Where a thread works">
+      <figure class="tree" data-tree aria-label="Where a thread works">
         <div class="seg" role="group" aria-label="Thread works in">
           <button type="button" aria-pressed="true" data-where="tree">New worktree</button>
           <button type="button" aria-pressed="false" data-where="checkout">Your checkout</button>
@@ -62,11 +62,11 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
 
   <section class="band" aria-labelledby="pr-title">
     <div class="wrap split">
-      <div class="copy reveal">
+      <div class="copy" data-rise>
         <h2 id="pr-title">It follows the pull request.</h2>
         <p>Reviews, checks and pushes reach the thread's agent.</p>
       </div>
-      <figure class="pr reveal" data-pr aria-label="Pull request events reaching a thread">
+      <figure class="pr" data-pr aria-label="Pull request events reaching a thread">
         <div class="thread-head">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3.5" r="1.6"></circle><circle cx="4" cy="12.5" r="1.6"></circle><circle cx="12" cy="12.5" r="1.6"></circle><path d="M4 5.1v5.8M12 10.9V7a2.5 2.5 0 0 0-2.5-2.5H7"></path></svg>
           <span>pull request</span>
@@ -82,12 +82,12 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
 
   <section class="band" aria-labelledby="alert-title">
     <div class="wrap split flip">
-      <div class="copy reveal">
+      <div class="copy" data-rise>
         <h2 id="alert-title">When an alert fires.</h2>
         <p>Your agent investigates and ranks what it finds.</p>
         <a class="more" href="/use-cases/incident-investigation/">Incident investigation →</a>
       </div>
-      <figure class="ranks reveal" aria-label="A report's hypotheses, ranked with a status each">
+      <figure class="ranks" data-ranks aria-label="A report's hypotheses, ranked with a status each">
         <ol>
           <li><span class="n">1</span><span class="bar"><i style="--w:86%"></i></span><span class="st ok">confirmed</span></li>
           <li><span class="n">2</span><span class="bar"><i style="--w:62%"></i></span><span class="st">supported</span></li>
@@ -106,12 +106,16 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     </ul>
   </section>
 
-  <section class="cta" id="install" aria-labelledby="cta-title">
+  <section class="cta" aria-labelledby="cta-title">
     <div class="wrap">
-      <h2 id="cta-title" class="reveal">Start in one command.</h2>
-      <InstallBox name="closing" class="reveal" />
+      <h2 id="cta-title" data-rise>Your agents are waiting.</h2>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#install">Install PrismaLens</a>
+        <a class="btn btn-ghost" href={quickstartUrl}>Quick start</a>
+      </div>
     </div>
   </section>
+  <div class="progress" aria-hidden="true" data-progress></div>
 </BaseLayout>
 
 <style>
@@ -145,6 +149,11 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     margin-top: 28px;
   }
 
+  .hero,
+  .band,
+  .cta {
+    overflow-x: clip;
+  }
   .band {
     padding: clamp(48px, 8vw, 96px) 0;
     border-top: 1px solid var(--hairline);
@@ -229,16 +238,14 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     stroke: var(--live);
     stroke-width: 3;
     fill: none;
-    stroke-dasharray: 360;
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 600ms var(--ease-out-soft), opacity 300ms;
+    transition: opacity 300ms;
   }
   .dot {
     fill: var(--card);
     stroke: var(--foreground);
     stroke-width: 2;
   }
-  .chip {
+  .chip > * {
     transition: transform 600ms var(--ease-out-soft);
   }
   .chip rect {
@@ -252,13 +259,12 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     transition: opacity 300ms;
   }
   .tree.checkout .branch {
-    stroke-dashoffset: 360;
-    opacity: 0.2;
+    opacity: 0.15;
   }
   .tree.checkout .btext {
     opacity: 0;
   }
-  .tree.checkout .chip {
+  .tree.checkout .chip > * {
     transform: translate(-60px, 68px);
   }
 
@@ -303,10 +309,6 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     border-color: color-mix(in oklch, var(--live) 60%, transparent);
     color: var(--live);
   }
-  .pr.in .ev {
-    animation: drop 420ms var(--ease-out-soft) both;
-    animation-delay: calc(var(--i) * 520ms);
-  }
 
   .ranks ol {
     list-style: none;
@@ -343,9 +345,6 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     width: var(--w);
     background: var(--muted-foreground);
     transform-origin: left;
-  }
-  .ranks.in .bar i {
-    animation: grow 700ms var(--ease-out-soft) both;
   }
   .st {
     font: 500 12px/1 var(--font-mono);
@@ -389,17 +388,34 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     padding: clamp(56px, 9vw, 112px) 0;
     border-top: 1px solid var(--hairline);
   }
-  .cta h2 {
-    margin-bottom: 28px;
+  .cta {
+    text-align: center;
+  }
+  .cta .ctas {
+    justify-content: center;
   }
 
-  @keyframes drop {
-    from { opacity: 0; transform: translateY(-12px) scale(0.96); }
-    to { opacity: 1; transform: none; }
+  .hero-install {
+    margin-top: 28px;
+    display: grid;
+    gap: 14px;
+    justify-items: start;
   }
-  @keyframes grow {
-    from { transform: scaleX(0); }
-    to { transform: none; }
+  .hero-install > :global(.installer) {
+    width: 100%;
+  }
+  .hero-run {
+    min-width: 0;
+  }
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--primary);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 60;
+    pointer-events: none;
   }
   @media (max-width: 900px) {
     .hero-grid,
@@ -413,6 +429,8 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
 </style>
 
 <script>
+  import { initScrollMotion } from '../scripts/scroll-motion'
+  initScrollMotion()
   const tree = document.querySelector<HTMLElement>('[data-tree]')
   tree?.querySelectorAll<HTMLButtonElement>('[data-where]').forEach((b, _, all) =>
     b.addEventListener('click', () => {

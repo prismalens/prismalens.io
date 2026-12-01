@@ -12,7 +12,7 @@
         "http://localhost/install/index.html",
         "http://localhost/coding-agents/index.html",
         "http://localhost/incidents/index.html",
-        "http://localhost/trust/index.html",
+        "http://localhost/trust/index.html"
       ]
     },
     "assert": {
