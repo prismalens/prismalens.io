@@ -87,6 +87,10 @@ export function installTarget(href: string): "npm" | "desktop" | "github" | null
       }
     }
 
+    if (host === "downloads.prismalens.io") {
+      return "desktop";
+    }
+
     if (host === "github.com" || host === "www.github.com") {
       if (
         path === "/prismalens/prismalens/releases" ||
