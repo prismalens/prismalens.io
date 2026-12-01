@@ -1,65 +1,41 @@
 ---
 title: Coding agents
-description: Which coding agents PrismaLens drives, such as Claude Code, Codex, OpenCode and Gemini CLI, how one signs in, and what it may do during a run.
+description: Which coding agents PrismaLens runs, such as Claude Code, Codex, OpenCode and Gemini CLI, how each signs in, and what it may do.
 ---
 
-PrismaLens doesn't include a model or an agent. It drives a coding agent on
-your machine over the [Agent Client Protocol](https://agentclientprotocol.com)
-(ACP), the way an editor does, and that agent does the reading and the
-reasoning.
+PrismaLens includes no model. It drives a coding agent on your machine over the
+[Agent Client Protocol](https://agentclientprotocol.com) (ACP), and the agent
+signs in with its own account or key, as it does in your terminal.
 
 ## Supported agents
 
-These work once they're installed, each with the sign-ins its own CLI offers.
-On a sign-in marked *runs you start*, PrismaLens refuses a run an alert or a
-schedule starts, because its vendor's terms allow only a person's use.
-
-| Agent | Sign-ins |
+| Agent | Signs in with |
 | --- | --- |
-| OpenCode | `opencode auth login`; a provider key in the environment; an Alibaba Coding Plan key, *runs you start* |
-| Claude Code | Claude account; `ANTHROPIC_API_KEY`; an Alibaba Coding Plan key, *runs you start* |
-| Codex | ChatGPT account; `OPENAI_API_KEY`; an Alibaba Coding Plan key, *runs you start* |
-| Gemini CLI | Google account; `GEMINI_API_KEY` |
-| Cursor | Cursor account; `CURSOR_API_KEY` or `CURSOR_AUTH_TOKEN` |
-| Antigravity | Google account; `GEMINI_API_KEY` |
-| GitHub Copilot | GitHub account; `COPILOT_GITHUB_TOKEN` |
-| Kiro | Kiro account; `KIRO_API_KEY` |
-| Grok Build | Grok account; `XAI_API_KEY` |
-| Qwen Code | Qwen account, *runs you start*; `OPENAI_API_KEY` with `OPENAI_MODEL` and `OPENAI_BASE_URL`; an Alibaba Coding Plan key, *runs you start* |
-| goose | `goose configure`; `GOOSE_PROVIDER` and that provider's key; an Alibaba Coding Plan key, *runs you start* |
-| deepagents | `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`; an Alibaba Coding Plan key, *runs you start* |
+| Claude Code | `claude auth login`, or `ANTHROPIC_API_KEY` |
+| Codex | `codex login`, or `OPENAI_API_KEY` |
+| OpenCode | `opencode auth login`, or a provider key |
+| Gemini CLI | its Google sign-in, or `GEMINI_API_KEY` |
+| Cursor | `cursor-agent login`, or `CURSOR_API_KEY` |
+| GitHub Copilot | `copilot login`, or `COPILOT_GITHUB_TOKEN` |
+| Antigravity | Google sign-in in your browser, or `GEMINI_API_KEY` |
+| Kiro | `kiro-cli login`, or `KIRO_API_KEY` |
+| Grok Build | `grok login`, or `XAI_API_KEY` |
+| Qwen Code | `OPENAI_API_KEY`, `OPENAI_MODEL` and `OPENAI_BASE_URL`, or a model set in `qwen` |
+| goose | `goose configure`, or `GOOSE_PROVIDER` and its key |
+| deepagents | `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` |
 
-Other ACP agents can be added from the ACP registry, or as a local command, in
-**Settings → Agent → Add agent**.
+A sign-in whose terms allow only a person's use, such as a Qwen account, runs
+only what you start: PrismaLens refuses a run an alert or a schedule starts on
+it.
 
-## Which one runs
-
-1. `PRISMALENS_HARNESS`, if set when `pl up` starts, pins one, for example `PRISMALENS_HARNESS=claude-code pl up`.
-2. Otherwise, the agent chosen in **Settings → Agent**.
-3. Otherwise, an installed agent that isn't turned off and passed its check, in the order listed above.
-
-## Signing in
-
-The agent uses its own sign-in, as it does in your terminal. When an agent
-needs one, **Sign in** puts its login command in a new terminal tab; press
-Enter to run it. You can also enter an API
-key in **Add agent**. PrismaLens stores that key encrypted and never shows it
-again. It never reads or stores the agent's own login.
+**Settings → Agents** shows which agents can run, and **Add agent** sets one
+up, including any other ACP agent as a local command. Each new thread picks its
+agent.
 
 ## What the agent may do
 
-You pick one of four permission levels. Each selects the agent's own mode and
-decides which of its requests wait for you:
-
-| Level | What it means |
-| --- | --- |
-| **Ask always** (default) | Reads and searches run; every other request waits for your approval. |
-| **Auto-accept edits** | Reads and file changes are approved; every other request waits for you. |
-| **Auto** | Runs the agent's own review mode where it has one; requests are approved. |
-| **Full access** | Every request is approved. The agent can do anything your user can. |
-
-A run you start uses Ask always unless Settings or the agent's own
-configuration sets another level, so check both before you rely on approvals.
-A run started by an alert has nobody to ask. It runs at **Auto** and refuses
-anything the agent asks. PrismaLens adds no sandbox. See
-[What PrismaLens reads](/trust/).
+Each agent runs at one of four permission levels: **Ask always** (the default),
+**Auto-accept edits**, **Auto** or **Full access**. At Ask always, reads and
+searches run and every other request waits for you to allow or deny it. A run
+an alert starts refuses every request the agent would ask about. PrismaLens
+adds no sandbox of its own; see [What PrismaLens reads](/trust/).
