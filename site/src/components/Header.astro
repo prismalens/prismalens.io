@@ -10,6 +10,7 @@ import { docsBase, githubUrl } from '../lib/links'
       PrismaLens
     </a>
     <nav class="nav-right" aria-label="Primary">
+      <a class="uc-link" href="/use-cases/">Use cases</a>
       <a href={`${docsBase}/`}>Docs</a>
       <a class="gh-link" href={githubUrl}>GitHub</a>
       <a class="btn btn-primary" href="/#install">Install</a>
@@ -25,7 +26,7 @@ import { docsBase, githubUrl } from '../lib/links'
     backdrop-filter: saturate(1.4) blur(14px);
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
     background: color-mix(in oklch, var(--bg-deep) 72%, transparent);
-    border-bottom: 1px solid oklch(1 0 0 / 0.06);
+    border-bottom: 1px solid var(--hairline);
   }
   .wrap {
     display: flex;
@@ -58,20 +59,20 @@ import { docsBase, githubUrl } from '../lib/links'
     color: var(--foreground);
     text-decoration: none;
   }
-  @media (max-width: 420px) {
-    .nav-right {
-      gap: 16px;
-    }
-  }
-  /* Brand, Docs and Install fill 320px; GitHub stays one tap away in the footer. */
-  @media (max-width: 360px) {
+  /* Below 520px GitHub moves to the footer; below 380px Use cases does too. */
+  @media (max-width: 520px) {
     .wrap {
       gap: 12px;
     }
     .nav-right {
-      gap: 12px;
+      gap: 14px;
     }
     .gh-link {
+      display: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .uc-link {
       display: none;
     }
   }

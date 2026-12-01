@@ -31,6 +31,7 @@ export const installChannels: InstallChannel[] = [
 ]
 
 export const verifyUrl = `${docsBase}/install/#verify-the-download`
+export const installUrl = `${docsBase}/install/`
 
 /** Direct desktop downloads in the order the picker offers them; empty when the release was unreachable at build time. */
 export const desktopDownloads: DesktopAsset[] = (['windows', 'macos', 'linux'] as OsId[]).flatMap((os) => release?.desktop[os] ?? [])

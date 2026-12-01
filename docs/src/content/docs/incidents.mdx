@@ -1,0 +1,52 @@
+---
+title: Incidents
+description: Point a Prometheus Alertmanager webhook at PrismaLens so alerts start an investigation by your coding agent, and read the report it writes.
+---
+
+An alert from Prometheus Alertmanager opens an incident, and your coding agent
+investigates it in a git worktree. You can also write an incident yourself.
+
+## The alert webhook
+
+Alertmanager posts to `/api/webhooks/prometheus` with the token the first
+`pl up` writes to `~/.prismalens/PRISMALENS_WEBHOOK_SECRET_FILE`:
+
+```yaml
+receivers:
+  - name: prismalens
+    webhook_configs:
+      - url: http://127.0.0.1:6473/api/webhooks/prometheus
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /home/you/.prismalens/PRISMALENS_WEBHOOK_SECRET_FILE
+```
+
+- The alert's `service` label must equal the name of a service or project.
+- By default, a critical or high alert starts an investigation. Each service
+  can change that to always, critical only or never.
+- An investigation an alert starts has nobody to ask, so it refuses every
+  request the agent would ask about.
+- PrismaLens listens on this machine only. `pl up --lan` serves plain HTTP to
+  your local network; use it only on a network you trust.
+
+A webhook needs PrismaLens running when the alert fires. Write the incident
+yourself for anything it missed.
+
+## The report
+
+The report never gives a confidence score. It contains:
+
+- **Summary** and the **root cause**, or a plain statement that none was found.
+- **Hypotheses**, most plausible first. Each is **confirmed**, **supported**,
+  **speculative** or **refuted**.
+- **Evidence** for each hypothesis: what was observed, where it came from,
+  whether it supports or contradicts it, and whether a tool showed it
+  (**verified**) or the agent reasoned it (**inferred**).
+- **Ruled out**: causes the agent dropped, with the reason.
+- **Coverage**: what the agent checked and what it didn't.
+- **Next steps**.
+
+Treat it as a lead, not a verdict: run the first piece of evidence yourself
+before you act on it.

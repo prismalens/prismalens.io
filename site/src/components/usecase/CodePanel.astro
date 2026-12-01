@@ -16,31 +16,33 @@ const { label, code } = Astro.props
   .panel {
     margin: 0;
     min-width: 0;
-    border-radius: 14px;
-    background: linear-gradient(180deg, oklch(0.19 0.007 285.9), oklch(0.155 0.006 285.9));
-    border: 1px solid oklch(1 0 0 / 0.09);
-    box-shadow: 0 0 0 1px oklch(0 0 0 / 0.5), 0 40px 80px -30px oklch(0 0 0 / 0.8),
-      0 0 120px -40px color-mix(in oklch, var(--primary) 55%, transparent);
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 0 -2px var(--bg-deep);
     overflow: hidden;
   }
   .bar {
     display: flex;
     gap: 6px;
-    padding: 13px 14px;
-    border-bottom: 1px solid var(--hairline);
-    background: oklch(0 0 0 / 0.18);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-deep);
   }
   .bar i {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: oklch(1 0 0 / 0.12);
+    background: var(--raised);
+  }
+  .bar i:first-child {
+    background: var(--primary);
   }
   pre {
     margin: 0;
-    padding: 22px 22px 26px;
+    padding: 20px 20px 24px;
     overflow-x: auto;
     font: 400 14px/1.7 var(--font-mono);
-    color: oklch(0.92 0.005 286);
+    color: var(--foreground);
   }
 </style>

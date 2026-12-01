@@ -30,126 +30,90 @@ const docs = 'https://docs.prismalens.io'
 
 export const useCases: UseCase[] = [
   {
-    slug: 'incident-investigation',
-    label: 'Incident investigation',
-    title: 'AI incident investigation with your own coding agent | PrismaLens',
+    slug: 'claude-code',
+    label: 'Agents in threads',
+    title: 'Run Claude Code tasks in parallel git worktrees | PrismaLens',
     description:
-      'Open-source AI incident investigation on your machine: your coding agent reads the code, then ranks hypotheses with evidence for and against.',
-    h1: 'AI incident investigation on your machine',
-    line: 'Your coding agent reads the code. You check the evidence.',
-    docsPath: '/',
-    docsLabel: 'How it works',
-    question: 'What is AI incident investigation?',
+      'Run Claude Code, Codex and other coding agents in threads on your machine, each new thread in its own git worktree, with its pull request followed.',
+    h1: 'Claude Code, one thread per task',
+    line: 'Each new thread works in its own git worktree.',
+    docsPath: '/quickstart/',
+    docsLabel: 'Quick start',
+    question: 'Can Claude Code run several tasks at once?',
     answer:
-      "AI incident investigation hands something that broke to an AI agent that reads the service's code and works out what went wrong. With PrismaLens, the coding agent you already use does that on your machine, in a fresh git worktree. Its report ranks the hypotheses, each with the evidence for and against it.",
-    stepsHeading: 'How a run goes',
+      'Yes. In PrismaLens each task is a thread, and a new thread on a project works in its own git worktree, so threads never share a working copy. PrismaLens drives Claude Code over the Agent Client Protocol with its own sign-in. Codex, OpenCode, Gemini CLI and other agents work the same way.',
+    stepsHeading: 'From install to threads',
     steps: [
-      { title: 'A signal arrives', line: 'An Alertmanager alert, or an incident you write.' },
-      { title: 'Your agent digs in', line: 'It works in a fresh worktree of the last commit.' },
-      { title: 'You stay in charge', line: 'Watch it work. Approve or deny what it asks.' },
-      { title: 'Read ranked findings', line: 'Hypotheses in order, with evidence for and against.' },
+      { title: 'Install PrismaLens', line: 'One command, then run pl up.' },
+      { title: 'Sign in Claude Code', line: 'Run claude auth login, as in your terminal.' },
+      { title: 'Add a project', line: 'A folder on this machine or a repository URL.' },
+      { title: 'Start threads', line: 'Each new thread works in its own worktree.' },
     ],
     compare: {
-      heading: 'Direct, or through PrismaLens?',
-      columns: ['Your agent, asked directly', 'Your agent, through PrismaLens'],
+      heading: 'A terminal, or PrismaLens?',
+      columns: ['Your agent in a terminal', 'Your agent in PrismaLens'],
       rows: [
-        { label: 'Starts from', cells: ['A prompt you write', 'An Alertmanager alert, or an incident you write'] },
-        { label: 'Works in', cells: ['Wherever you run it', 'A fresh git worktree, never your checkout'] },
-        { label: 'Answer', cells: ["The agent's reply", 'Ranked hypotheses, each with evidence'] },
-        { label: 'Kept', cells: ['What the agent keeps', 'The whole run: steps, findings, what was ruled out'] },
+        { label: 'Works in', cells: ['The folder you start it in', 'A new git worktree per thread, or your checkout'] },
+        { label: 'Many tasks', cells: ['One terminal each', 'One thread each, in one app'] },
+        { label: 'Pull requests', cells: ['You go and look', "Their events reach the thread's agent"] },
         { label: 'Model and login', cells: ["The agent's own", "The agent's own; PrismaLens never calls a model"] },
       ],
     },
     faq: [
       {
-        q: 'Which coding agents does it drive?',
-        a: 'OpenCode, Claude Code, Codex, Gemini CLI and deepagents work out of the box. Other agents that speak the Agent Client Protocol can be added.',
+        q: 'Does PrismaLens use my Claude Code login?',
+        a: 'Claude Code keeps its own sign-in, from claude auth login or ANTHROPIC_API_KEY, as in your terminal. PrismaLens never calls a model itself.',
       },
       {
-        q: 'Does PrismaLens call a model?',
-        a: 'No. Your coding agent does, with its own sign-in, and sends what it reads to its own model provider, as it would if you used it directly.',
+        q: 'Can a thread work in my own checkout?',
+        a: 'Yes, for a project on a local git repository. A new thread works in its own worktree unless you choose your checkout.',
+      },
+      {
+        q: 'What may Claude Code do in a thread?',
+        a: 'By default, reads and searches run and every other request waits for you to allow or deny it. PrismaLens adds no sandbox of its own.',
+      },
+      {
+        q: 'Can a thread follow its pull request?',
+        a: "Yes. Comments, reviews, checks, pushes and the merge or close of a pull request the thread follows reach the thread's agent.",
+      },
+    ],
+  },
+  {
+    slug: 'incident-investigation',
+    label: 'Incident investigation',
+    title: 'AI incident investigation with your own coding agent | PrismaLens',
+    description:
+      'Open-source AI incident investigation on your machine: an Alertmanager alert goes to your coding agent, which ranks hypotheses with evidence for and against.',
+    h1: 'AI incident investigation on your machine',
+    line: 'Your coding agent reads the code. You check the evidence.',
+    docsPath: '/incidents/',
+    docsLabel: 'Incidents docs',
+    question: 'What is AI incident investigation?',
+    answer:
+      "AI incident investigation hands something that broke to an AI agent that reads the service's code and works out what went wrong. With PrismaLens, the coding agent you already use does that on your machine, in its own worktree. Its report ranks the hypotheses, each with the evidence for and against it.",
+    stepsHeading: 'How an investigation goes',
+    steps: [
+      { title: 'An alert arrives', line: 'From Alertmanager, or an incident you write yourself.' },
+      { title: 'Your agent digs in', line: "It works in a worktree of the service's code." },
+      { title: 'Follow the run', line: 'Watch each command it runs, as it runs.' },
+      { title: 'Read ranked findings', line: 'Hypotheses in order, with evidence for and against.' },
+    ],
+    faq: [
+      {
+        q: 'How do Alertmanager alerts reach my agent?',
+        a: "A webhook receiver posts to /api/webhooks/prometheus with the token the first pl up writes. The alert's service label picks the service. By default, critical and high alerts start an investigation.",
+      },
+      {
+        q: 'Which coding agents can investigate?',
+        a: 'Claude Code, Codex, OpenCode, Gemini CLI and the other agents the docs list run out of the box. Another ACP agent can be added as a local command.',
       },
       {
         q: 'Why is there no confidence score?',
-        a: 'A model has no calibrated way to produce one. The report ranks hypotheses instead, each marked confirmed, supported, speculative or refuted, with the evidence for and against it.',
+        a: 'A model has no calibrated way to produce one. The report ranks hypotheses instead, each confirmed, supported, speculative or refuted, with the evidence for and against it.',
       },
       {
         q: 'What does it cost?',
-        a: 'PrismaLens is free and Apache-2.0 licensed, with no account and no subscription. Your agent uses its own plan or API key.',
-      },
-    ],
-  },
-  {
-    slug: 'alertmanager',
-    label: 'Alertmanager alerts',
-    title: 'Alertmanager webhook to your AI coding agent | PrismaLens',
-    description:
-      'Point a Prometheus Alertmanager webhook at PrismaLens, and by default each critical or high alert starts an investigation by the coding agent you already use.',
-    h1: 'Alertmanager alerts, investigated by your agent',
-    line: 'One webhook in. Ranked causes and evidence out.',
-    docsPath: '/guides/alerts/',
-    docsLabel: 'Set up the webhook',
-    question: 'How do Alertmanager alerts reach your agent?',
-    answer:
-      'Add a webhook receiver to Alertmanager that points at PrismaLens, with the token from your first pl up as a bearer credential. An alert reaches a service through its service label. By default, critical and high alerts on a service then start an investigation by your coding agent.',
-    stepsHeading: 'Wired in four steps',
-    steps: [
-      { title: 'Start PrismaLens', line: 'The first pl up writes the webhook token.' },
-      { title: 'Add the receiver', line: 'Point a webhook receiver at it, with the token.' },
-      { title: 'Match the service', line: "The alert's service label equals a service name." },
-      { title: 'Let it run', line: 'By default, critical and high alerts start an investigation.' },
-    ],
-    faq: [
-      {
-        q: 'Which alerts start an investigation?',
-        a: 'By default, a critical or high alert on a service. Each service can change that, from always to never. An alert with no matching service starts no investigation.',
-      },
-      {
-        q: 'Can Alertmanager run on another machine?',
-        a: 'Yes. Start PrismaLens with pl up --host 0.0.0.0. Over plain HTTP the traffic crosses the network in clear, so do this only on a network you trust.',
-      },
-      {
-        q: 'What if my machine is off?',
-        a: 'The webhook needs PrismaLens running when the alert fires. Alertmanager sends again only with the next group notification, so write the incident yourself for anything you missed.',
-      },
-      {
-        q: 'Can I test it without Alertmanager?',
-        a: 'Yes. Post a sample alert with curl and the token. The alerts guide has the exact command.',
-      },
-    ],
-  },
-  {
-    slug: 'claude-code',
-    label: 'Claude Code',
-    title: 'Claude Code incident investigation | PrismaLens',
-    description:
-      'Hand an incident to Claude Code, Codex, OpenCode or Gemini CLI: PrismaLens runs your agent with its own sign-in and keeps every step and finding.',
-    h1: 'Investigate incidents with Claude Code',
-    line: 'Codex, OpenCode and Gemini CLI work the same way.',
-    docsPath: '/coding-agents/',
-    docsLabel: 'Agent setup',
-    question: 'Can Claude Code investigate incidents?',
-    answer:
-      "Yes. PrismaLens drives Claude Code on your machine over the Agent Client Protocol, the way an editor does. Claude Code reads the service's code and writes a report that ranks its hypotheses with evidence, using its own sign-in. Codex, OpenCode, Gemini CLI and deepagents work the same way.",
-    stepsHeading: 'From alert to findings',
-    steps: [
-      { title: 'Install PrismaLens', line: 'One command, then run pl up.' },
-      { title: 'Sign in your agent', line: "It uses the agent's own sign-in, as in your terminal." },
-      { title: 'Pin Claude Code', line: 'Start with PRISMALENS_HARNESS=claude-code, or choose it in settings.' },
-      { title: 'Hand it an incident', line: 'Send an alert, or write the incident yourself.' },
-    ],
-    faq: [
-      {
-        q: 'Does PrismaLens see my Claude Code login?',
-        a: "No. It never reads or stores the agent's own login. If you enter an API key instead, PrismaLens stores it encrypted and never shows it again.",
-      },
-      {
-        q: 'What may Claude Code do during a run?',
-        a: 'You pick one of four permission levels. The default asks before anything beyond reading and searching. A run started by an alert runs at Auto and refuses anything the agent asks. PrismaLens adds no sandbox.',
-      },
-      {
-        q: 'How is Claude Code picked over other agents?',
-        a: 'PRISMALENS_HARNESS=claude-code pins it. Otherwise the agent chosen in Settings → Agent runs, and failing that, the first agent that can run.',
+        a: 'PrismaLens is free and Apache-2.0 licensed, with no account. Your agent uses its own plan or API key.',
       },
     ],
   },

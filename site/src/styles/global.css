@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/fraunces";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/ibm-plex-mono/600.css";
@@ -11,13 +12,30 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Site-only tints from the approved mockup (design/landing.html); brand colours stay in the tokens. */
+/* The site's own palette (design/GUIDELINES.md rule 8): deep green, warm ink, one coral accent.
+   It maps onto the app's token names so shared components follow it. */
 .dark {
-  --bg-deep: oklch(0.115 0.006 285.8);
-  --link: oklch(0.8 0.11 277);
-  --indigo-soft: color-mix(in oklch, var(--primary) 16%, transparent);
-  --hairline: oklch(1 0 0 / 0.07);
-  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bg-deep: oklch(0.213 0.027 187.1);
+  --background: oklch(0.281 0.036 186.6);
+  --card: oklch(0.24 0.031 184.6);
+  --raised: oklch(0.324 0.043 176.1);
+  --foreground: oklch(0.964 0.052 92.9);
+  --card-foreground: var(--foreground);
+  --muted-foreground: oklch(0.83 0.038 123.8);
+  --primary: oklch(0.725 0.148 33.4);
+  --primary-foreground: oklch(0.24 0.045 35);
+  --ring: oklch(0.8 0.12 40);
+  --link: oklch(0.82 0.11 42);
+  --border: oklch(0.488 0.044 168.1);
+  --hairline: oklch(0.488 0.044 168.1 / 0.7);
+  --ticket: oklch(0.905 0.064 91.5);
+  --ticket-ink: oklch(0.3 0.04 70);
+  --ticket-shadow: oklch(0.6 0.1 35);
+  --hit: oklch(0.36 0.03 80);
+  --live: oklch(0.8 0.12 160);
+  --run-done: oklch(0.8 0.12 160);
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
 
@@ -26,14 +44,24 @@ html {
 }
 
 body {
-  background-color: var(--bg-deep);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
   font-feature-settings: "calt" 1;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 a {
@@ -42,7 +70,7 @@ a {
 }
 a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
 code, pre, kbd {
@@ -51,14 +79,14 @@ code, pre, kbd {
 
 :focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .wrap {
-  max-width: 1180px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 4vw, 36px);
 }
 
 .skip {
@@ -69,7 +97,7 @@ code, pre, kbd {
   background: var(--primary);
   color: var(--primary-foreground);
   padding: 8px 12px;
-  border-radius: var(--radius);
+  border-radius: 3px;
 }
 .skip:focus {
   top: 12px;
@@ -79,47 +107,46 @@ code, pre, kbd {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
+  min-height: 40px;
   padding: 0 16px;
-  border-radius: 999px;
-  font: 500 14px/1 var(--font-sans);
+  border-radius: 4px;
+  font: 650 14px/1 var(--font-sans);
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.2s var(--ease-out-soft), background 0.2s, border-color 0.2s;
+  transition: transform 160ms var(--ease-out-soft), background 160ms, border-color 160ms;
 }
 .btn:hover {
   text-decoration: none;
+}
+.btn:active {
+  transform: translateY(1px);
 }
 .btn svg {
   width: 16px;
   height: 16px;
 }
 .btn-primary {
-  /* The raw primary is 4.38:1 against its foreground; AA needs 4.5:1. */
-  background: color-mix(in oklch, var(--primary) 86%, black);
+  background: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.12) inset, 0 8px 24px -8px color-mix(in oklch, var(--primary) 70%, transparent);
 }
 .btn-primary:hover {
-  background: color-mix(in oklch, var(--primary) 78%, black);
-  transform: translateY(-1px);
+  background: oklch(0.78 0.13 36);
 }
 .btn-ghost {
-  background: oklch(1 0 0 / 0.04);
+  background: transparent;
   color: var(--foreground);
-  border-color: oklch(1 0 0 / 0.1);
+  border-color: var(--border);
 }
 .btn-ghost:hover {
-  background: oklch(1 0 0 / 0.08);
-  border-color: oklch(1 0 0 / 0.18);
+  background: var(--raised);
 }
 
-/* Scroll reveals hide content only once JS has run, so no-JS readers still see everything. */
+/* Reveals enhance what is already visible: content stays readable when JS or the observer never runs. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft);
+  transform: translateY(14px);
+  transition: opacity 0.4s var(--ease-out-soft), transform 0.4s var(--ease-out-soft);
   transition-delay: var(--d, 0s);
 }
 .js .reveal.in {

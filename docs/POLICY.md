@@ -1,8 +1,8 @@
 # What docs.prismalens.io documents
 
 PrismaLens is alpha and changes every release. The docs cover the few things a
-user needs to install it, run it, trust it and read its output. Everything else
-is described by the app itself, `pl <command> --help` and the
+user needs to install it, start a first thread, trust it and wire up incidents.
+Everything else is described by the app itself, `pl <command> --help` and the
 [release notes](https://github.com/prismalens/prismalens/releases).
 
 ## Leave it out rather than guess
@@ -19,14 +19,15 @@ Nothing else does.
 
 | Item | Page |
 | --- | --- |
-| What PrismaLens is: an app on your machine, your own coding agent, no account | `index` |
+| What PrismaLens is: an app on your machine that runs your own coding agents in threads, no account | `index` |
 | Install, upgrade and uninstall: one command per channel | `install` |
-| First run to first report: `pl up`, pairing, add a service, investigate | `quickstart` |
-| Which coding agents work and how one signs in | `coding-agents` |
-| The alert webhook: URL, token, the `service` label | `guides/alerts` |
-| The report's sections and the ranked, unscored hypotheses | `guides/reports` |
+| First run to a first thread: `pl up`, an agent, a project, a thread | `quickstart` |
+| Which coding agents work and how each signs in | `coding-agents` |
+| Incidents: the alert webhook (URL, token, the `service` label) and the report's sections | `incidents` |
 | What the agent can reach, what leaves the machine, where data lives | `trust` |
-| Top-level `pl` commands, one line each, and common fixes | `reference` |
+
+Every other command, flag and screen is covered by `pl <command> --help`, the
+app and the release notes.
 
 ## Keep out
 

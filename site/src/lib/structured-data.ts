@@ -7,7 +7,7 @@ const docs = 'https://docs.prismalens.io';
 const orgId = `${origin}/#organization`;
 
 export const siteDescription =
-  'An open-source app on your machine that sends alerts to the coding agent you already use and returns ranked causes with evidence.';
+  'An open-source app on your machine that runs the coding agents you already use in threads, each in its own git worktree, and follows their pull requests.';
 
 const organization: Organization = {
   '@type': 'Organization',
