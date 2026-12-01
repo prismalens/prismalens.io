@@ -128,8 +128,8 @@ describe('buildRelease', () => {
     assert.equal(release.date, 'Nov 22, 2026')
     assert.equal(release.sumsUrl, null)
     assert.equal(release.cliWindowsSize, null)
-    assert.equal(release.desktop.windows?.name, 'PrismaLens-0.5.9-x64.exe')
-    assert.equal(release.desktop.windows?.url, 'https://downloads.prismalens.io/v0.5.9/PrismaLens-0.5.9-x64.exe')
+    assert.equal(release.desktop.windows?.name, 'PrismaLens-Windows-x64.zip')
+    assert.equal(release.desktop.windows?.url, 'https://downloads.prismalens.io/v0.5.9/PrismaLens-Windows-x64.zip')
     assert.equal(release.desktop.windows?.sha256, null)
     assert.equal(release.desktop.macos?.name, 'PrismaLens-0.5.9-arm64.dmg')
     assert.equal(release.desktop.linux?.name, 'PrismaLens-0.5.9-x64.AppImage')
@@ -160,8 +160,8 @@ describe('buildRelease', () => {
         html_url: 'https://github.com/prismalens/prismalens/releases/tag/v0.5.9',
         published_at: '2026-11-22T01:00:00Z',
         assets: [
-          { name: 'PrismaLens-Windows-x64.zip', size: 100 * 1024 ** 2, browser_download_url: 'https://example.test/win.zip' },
-          { name: 'PrismaLens-0.5.9-arm64.msi', size: 110 * 1024 ** 2, browser_download_url: 'https://example.test/win-arm64.msi' },
+          { name: 'PrismaLens-Windows-arm64.zip', size: 100 * 1024 ** 2, browser_download_url: 'https://example.test/win-arm64.zip' },
+          { name: 'PrismaLens-0.5.9-x64.exe', size: 130 * 1024 ** 2, browser_download_url: 'https://example.test/win-x64.exe' },
           { name: 'PrismaLens-macOS-arm64.zip', size: 100 * 1024 ** 2, browser_download_url: 'https://example.test/mac.zip' },
           { name: 'PrismaLens-0.5.9-x64.dmg', size: 140 * 1024 ** 2, browser_download_url: 'https://example.test/mac-x64.dmg' },
           { name: 'PrismaLens-Linux-x64.zip', size: 100 * 1024 ** 2, browser_download_url: 'https://example.test/linux.zip' },
@@ -170,9 +170,24 @@ describe('buildRelease', () => {
       },
       new Map(),
     )
-    assert.equal(kindBeatsArch.desktop.windows?.kind, 'msi')
+    assert.equal(kindBeatsArch.desktop.windows?.kind, 'zip')
     assert.equal(kindBeatsArch.desktop.macos?.kind, 'dmg')
     assert.equal(kindBeatsArch.desktop.linux?.kind, 'deb')
+
+    const windowsExeOverMsi = buildRelease(
+      {
+        tag_name: 'v0.5.9',
+        html_url: 'https://github.com/prismalens/prismalens/releases/tag/v0.5.9',
+        published_at: '2026-11-22T01:00:00Z',
+        assets: [
+          { name: 'PrismaLens-0.5.9-x64.msi', size: 110 * 1024 ** 2, browser_download_url: 'https://example.test/win.msi' },
+          { name: 'PrismaLens-0.5.9-arm64.exe', size: 120 * 1024 ** 2, browser_download_url: 'https://example.test/win-arm64.exe' },
+        ],
+      },
+      new Map(),
+    )
+    assert.equal(windowsExeOverMsi.desktop.windows?.kind, 'exe')
+    assert.equal(windowsExeOverMsi.desktop.windows?.name, 'PrismaLens-0.5.9-arm64.exe')
   })
 
   it('fixture (a): real v0.5.6 asset list picks each OS zip and reads CLI size', () => {
@@ -265,7 +280,7 @@ describe('buildRelease', () => {
     { name: 'SHA256SUMS', size: 2048, browser_download_url: 'https://example.test/SHA256SUMS' },
   ]
 
-  it('fixture (b): native-asset release with zips and electron-builder artifacts picks natives', () => {
+  it('fixture (b): native-asset release with zips and electron-builder artifacts picks Windows zip and macOS/Linux natives', () => {
     const sums = parseSums([
       `${hashA}  PrismaLens-Windows-X64-unsigned.zip`,
       `${hashB}  PrismaLens-macOS-ARM64-unsigned.zip`,
@@ -290,13 +305,13 @@ describe('buildRelease', () => {
       os: 'windows',
       osLabel: 'Windows',
       arch: 'x64',
-      kind: 'exe',
-      name: 'PrismaLens Setup 0.5.8.exe',
-      url: 'https://downloads.prismalens.io/v0.5.8/PrismaLens%20Setup%200.5.8.exe',
-      githubUrl: 'https://example.test/setup.exe',
-      bytes: 150 * 1024 ** 2,
-      size: '150 MB',
-      sha256: hashD,
+      kind: 'zip',
+      name: 'PrismaLens-Windows-X64-unsigned.zip',
+      url: 'https://downloads.prismalens.io/v0.5.8/PrismaLens-Windows-X64-unsigned.zip',
+      githubUrl: 'https://example.test/win.zip',
+      bytes: 205691281,
+      size: '196 MB',
+      sha256: hashA,
     })
     assert.deepEqual(release.desktop.macos, {
       os: 'macos',

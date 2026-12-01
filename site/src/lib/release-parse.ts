@@ -39,9 +39,12 @@ export type ApiRelease = { tag_name: string; html_url: string; published_at: str
 const OS_LABELS: Record<OsId, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux' }
 /** The architecture most visitors of each OS have, picked when a release offers several. */
 const PREFERRED_ARCH: Record<OsId, string> = { windows: 'x64', macos: 'arm64', linux: 'x64' }
-/** Per OS, best first: a native installer beats the portable zip. */
+/**
+ * Per OS, best first: a native installer beats the portable zip, except on Windows, where an
+ * unsigned .exe is blocked by Smart App Control and stays behind the zip until it is signed (prismalens/prismalens#697).
+ */
 const KIND_RANK: Record<OsId, AssetKind[]> = {
-  windows: ['exe', 'msi', 'zip'],
+  windows: ['zip', 'exe', 'msi'],
   macos: ['dmg', 'zip'],
   linux: ['appimage', 'deb', 'zip'],
 }
