@@ -10,8 +10,25 @@ reasoning.
 
 ## Supported agents
 
-OpenCode, Claude Code, Codex, Gemini CLI, Cursor, Antigravity, GitHub Copilot,
-Kiro, Grok Build, Qwen Code, goose and deepagents work once they're installed.
+These work once they're installed, each with the sign-ins its own CLI offers.
+On a sign-in marked *runs you start*, PrismaLens refuses a run an alert or a
+schedule starts, because its vendor's terms allow only a person's use.
+
+| Agent | Sign-ins |
+| --- | --- |
+| OpenCode | `opencode auth login`; a provider key in the environment; an Alibaba Coding Plan key, *runs you start* |
+| Claude Code | Claude account; `ANTHROPIC_API_KEY`; an Alibaba Coding Plan key, *runs you start* |
+| Codex | ChatGPT account; `OPENAI_API_KEY`; an Alibaba Coding Plan key, *runs you start* |
+| Gemini CLI | Google account; `GEMINI_API_KEY` |
+| Cursor | Cursor account; `CURSOR_API_KEY` or `CURSOR_AUTH_TOKEN` |
+| Antigravity | Google account; `GEMINI_API_KEY` |
+| GitHub Copilot | GitHub account; `COPILOT_GITHUB_TOKEN` |
+| Kiro | Kiro account; `KIRO_API_KEY` |
+| Grok Build | Grok account; `XAI_API_KEY` |
+| Qwen Code | Qwen account, *runs you start*; `OPENAI_API_KEY` with `OPENAI_MODEL` and `OPENAI_BASE_URL`; an Alibaba Coding Plan key, *runs you start* |
+| goose | `goose configure`; `GOOSE_PROVIDER` and that provider's key; an Alibaba Coding Plan key, *runs you start* |
+| deepagents | `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`; an Alibaba Coding Plan key, *runs you start* |
+
 Other ACP agents can be added from the ACP registry, or as a local command, in
 **Settings → Agent → Add agent**.
 
