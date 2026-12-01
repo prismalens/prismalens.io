@@ -10,9 +10,8 @@ import { networkHosts } from '../../../../site/src/lib/network-hosts';
 export const desktop = release ? Object.values(release.desktop).filter(Boolean) : [];
 
 PrismaLens is one command under two names, `pl` and `prismalens`. Install it
-one way and stick to that: every copy on a machine shares the workspace
-`~/.prismalens`, and an older copy refuses a database a newer one has
-upgraded.
+one way and stick to it: every copy on a machine shares the workspace
+`~/.prismalens`.
 
 ## Install
 
@@ -23,11 +22,20 @@ upgraded.
 curl -fsSL https://prismalens.io/install.sh | sh
 ```
 
-No Node needed: the installer brings its own and checks the download against
-the release's `SHA256SUMS`. With a display, it also adds the desktop app: in
-`~/Applications` on a Mac with Apple silicon, where Launchpad and Spotlight
-find it, and in your app menu on Linux (x64). `--no-desktop` installs the CLI
-only, as on a server.
+It brings its own Node and, on a machine with a display, adds the desktop app.
+`--no-desktop` installs the CLI only.
+
+</TabItem>
+<TabItem label="Windows (preview)">
+
+In PowerShell:
+
+```powershell
+irm https://prismalens.io/install.ps1 | iex
+```
+
+It adds the desktop app too; `-NoDesktop` installs the CLI only. WSL2 with the
+macOS and Linux installer also works.
 
 </TabItem>
 <TabItem label="npm">
@@ -45,37 +53,13 @@ npm install -g prismalens
 brew install prismalens/tap/prismalens
 ```
 
-The desktop app is a separate cask (Apple silicon). It isn't notarized yet, so
-open it once from **System Settings → Privacy & Security → Open Anyway**.
-
-```bash
-brew install --cask prismalens/tap/prismalens-app
-```
-
 </TabItem>
-<TabItem label="Windows (preview)">
-
-WSL2 with the macOS and Linux installer is the supported path. Native Windows
-installs and runs, with rough edges. In PowerShell:
-
-```powershell
-irm https://prismalens.io/install.ps1 | iex
-```
-
-It adds the desktop app and a **PrismaLens** Start menu shortcut too; pass
-`-NoDesktop` for the CLI only.
-
-Scoop (preview) works too:
+<TabItem label="Scoop (preview)">
 
 ```powershell
 scoop bucket add prismalens https://github.com/prismalens/scoop-bucket
 scoop install prismalens
-scoop install prismalens/prismalens-app   # the desktop app, with a Start menu shortcut
 ```
-
-{release?.desktop.windows ? (
-<p>Prefer an app? <a href={release.desktop.windows.url}>Download the desktop app</a> ({release.desktop.windows.size}, {release.desktop.windows.arch}) and <a href="#verify-the-download">verify it</a>.</p>
-) : null}
 
 </TabItem>
 <TabItem label="Desktop app (preview)">
@@ -126,11 +110,12 @@ Allow these if your network filters outbound traffic.
 ))}
 </ul>
 
+
 ## Keep it running
 
 `pl up` runs until you stop it. On Linux and macOS, `pl service install` runs
-it in the background for your user and starts it when you log in. On Windows,
-turn on **Start at login** in the desktop app.
+it in the background and starts it when you log in. On Windows, turn on
+**Start at login** in the desktop app.
 
 ## Upgrade
 
@@ -138,39 +123,26 @@ turn on **Start at login** in the desktop app.
 pl upgrade
 ```
 
-It upgrades the way you installed, and the desktop app with it when the
-installer, Homebrew or Scoop put it there. Your database upgrades itself on the next start
-and is backed up first, as `prismalens.db.bak-<time>` in the workspace.
+It upgrades the way you installed. Your database is backed up and upgraded on
+the next start.
 
-### Stable and nightly
-
-PrismaLens follows the **stable** channel unless you choose otherwise. **Nightly**
-is a build of `main` from each night whose checks pass. It comes from npm only:
-
-```bash
-npm install -g prismalens@nightly
-pl upgrade --channel nightly
-```
-
-`pl upgrade --channel stable` (or **Release channel** in Settings → About) goes back
-to stable. It doesn't downgrade, because a nightly may already have migrated your
-database past the last stable release. It stays on the nightly you run until a
-newer stable release ships, then upgrades to it.
+**Nightly** builds come from npm only. `pl upgrade --channel nightly` switches
+an npm install to them and `pl upgrade --channel stable` switches back.
 
 ## Uninstall
 
-Uninstalling leaves your workspace (`~/.prismalens`). To delete it as well,
-stop PrismaLens and run `pl reset` first. If you installed the background service, run
-`pl service uninstall` too.
+Uninstalling keeps your workspace. To delete it too, stop PrismaLens and run
+`pl reset` first. If you installed the background service, run
+`pl service uninstall`.
 
 | Installed with | Uninstall |
 | --- | --- |
-| The installer (macOS, Linux), with its desktop app | `curl -fsSL https://prismalens.io/install.sh \| sh -s -- --uninstall` |
-| The installer (Windows), with its desktop app | `& ([scriptblock]::Create((irm https://prismalens.io/install.ps1))) -Uninstall` |
+| The installer (macOS, Linux) | `curl -fsSL https://prismalens.io/install.sh \| sh -s -- --uninstall` |
+| The installer (Windows) | `& ([scriptblock]::Create((irm https://prismalens.io/install.ps1))) -Uninstall` |
 | npm | `npm uninstall -g prismalens` |
-| Homebrew | `brew uninstall prismalens`, and `brew uninstall --cask prismalens-app` |
-| Scoop | `scoop uninstall prismalens`, and `scoop uninstall prismalens-app` |
-| The desktop app | delete the app |
+| Homebrew | `brew uninstall prismalens` |
+| Scoop | `scoop uninstall prismalens` |
+| The desktop app zip | delete the app |
 
 <script is:inline>
   {`
