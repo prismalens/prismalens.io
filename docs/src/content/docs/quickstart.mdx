@@ -1,18 +1,11 @@
 ---
 title: Quick start
-description: Install PrismaLens, start it, point a service at its code and run one investigation.
+description: Install PrismaLens, start it, set up a coding agent and start a first thread on a project.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-This takes about ten minutes and needs no alert source.
-
-## Before you start
-
-- **macOS, Linux or WSL2.** Native Windows is a preview.
-- **git.**
-- **A coding agent** you can sign in to, such as OpenCode, Claude Code or Codex. See [Coding agents](/coding-agents/).
-- **A git repository** on this machine, or a git URL you can clone.
+You need git and a coding agent you can sign in to. See [Coding agents](/coding-agents/).
 
 <Steps>
 
@@ -22,9 +15,7 @@ This takes about ten minutes and needs no alert source.
    curl -fsSL https://prismalens.io/install.sh | sh
    ```
 
-   Or `npm install -g prismalens` if you have Node.js. Other ways are on
-   [Install, upgrade and uninstall](/install/). You get one command under two
-   names, `pl` and `prismalens`.
+   Windows, npm and the other ways are on [Install](/install/).
 
 2. **Start it**
 
@@ -32,38 +23,20 @@ This takes about ten minutes and needs no alert source.
    pl up
    ```
 
-   The first start creates your workspace in `~/.prismalens` and opens your
-   browser on a one-time link. That link signs the browser in; there is no
-   account. If no browser opens, open the link `pl up` printed. It works once,
-   for 15 minutes. Leave `pl up` running.
-
-   If something is wrong with the machine, `pl doctor` says what.
+   It opens your browser on a one-time link that signs it in. The link works
+   once, for 15 minutes. Leave `pl up` running. If it won't start, run
+   `pl doctor`.
 
 3. **Set up an agent**
 
-   Open **Settings → Agent**. It lists the agents that can run here. If none
-   can, **Add agent** sets one up. Until an agent can run, **Investigate** stays
-   off.
+   Open **Settings → Agents** and click **Add agent** if none can run yet.
 
-4. **Add a service**
+4. **Start a thread**
 
-   Open **Services → New service**. Give it a name, and set **Code** to a
-   folder such as `~/code/payments` or a git URL. A run reads its last commit.
+   Click **New thread**. In the subject menu, choose **Add project**: a folder
+   on this machine or a repository URL. Then ask for what you want and send it.
 
-5. **Write an incident and investigate**
-
-   Click **New incident**, describe the problem the way you would to a
-   colleague, pick your service, and click **Investigate**.
-
-   The run streams on the incident. A run you start uses **Ask always** unless
-   Settings or the agent's own configuration sets another level: reads and
-   searches run, and you approve or deny each other request as it comes.
-   When it finishes, the incident shows the report. See
-   [Reading the report](/guides/reports/).
+   A new thread works in its own git worktree. Each request beyond reading and
+   searching waits for you to allow or deny it.
 
 </Steps>
-
-## Next
-
-- [Send alerts from Alertmanager](/guides/alerts/) so incidents open on their own.
-- [What PrismaLens reads](/trust/) before you point it at anything sensitive.

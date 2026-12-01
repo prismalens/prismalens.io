@@ -1,34 +1,23 @@
 ---
 title: What PrismaLens is
-description: Open-source AI incident investigation on your machine, run by the coding agent you already use, with the evidence kept.
+description: An open-source app on your machine that runs the coding agents you already use in threads, each with its own worktree, and follows their pull requests.
 ---
 
-PrismaLens is an open-source app that runs on your machine. Start it with
-`pl up`, or open the desktop app (preview). When something breaks, it opens an
-incident and hands it to a coding agent you already use, such as OpenCode,
-Claude Code or Codex. The agent reads the service's code, works out what went
-wrong and writes a report. PrismaLens keeps the whole run: what the agent did,
-what it found and what it ruled out.
+PrismaLens is an open-source app that runs on your machine. It runs the coding
+agents you already use, such as Claude Code, Codex or OpenCode, in threads on
+your projects. A thread works in its own git worktree or in your checkout, and
+can follow its pull request. An alert can also start an investigation by your
+agent.
 
-There is no PrismaLens account, no subscription and no model bill from us.
-PrismaLens never calls a model. Your agent does, with its own sign-in.
+PrismaLens never calls a model. Your agent does, with its own sign-in. There is
+no PrismaLens account.
 
-PrismaLens is alpha and changes often, so read the
+- [Quick start](/quickstart/): install it and start a first thread.
+- [Install, upgrade and uninstall](/install/)
+- [Coding agents](/coding-agents/): which agents run and how each signs in.
+- [Incidents](/incidents/): the alert webhook and the report.
+- [What PrismaLens reads](/trust/): what the agent can reach and where your data lives.
+
+PrismaLens is alpha. Read the
 [release notes](https://github.com/prismalens/prismalens/releases) before you
 upgrade.
-
-## What a run looks like
-
-1. An alert arrives from Prometheus Alertmanager, or you write the incident yourself.
-2. The agent works in a fresh git worktree of the service's last commit, never in your checkout.
-3. You watch it work on the incident and approve or deny what it asks to do.
-4. The report ranks its hypotheses, each with the evidence for and against it, and says what it ruled out and what to check next.
-
-## Where to go next
-
-- [Quick start](/quickstart/): install it and run one investigation, in about ten minutes.
-- [Coding agents](/coding-agents/): which agents work, and what they're allowed to do.
-- [Reading the report](/guides/reports/): why hypotheses are ranked, never scored.
-- [What PrismaLens reads](/trust/): what the agent can reach, what leaves your machine and where your data lives.
-
-PrismaLens is [Apache-2.0 licensed](https://github.com/prismalens/prismalens/blob/main/LICENSE).
