@@ -1,5 +1,5 @@
 ---
-import { allDownloadsUrl, commandLeadIn, installChannels, installUrl, primaryDownloads, unsignedNote } from '../lib/links'
+import { allDownloadsUrl, blockedHelp, commandLeadIn, installChannels, installUrl, primaryDownloads, unsignedNote } from '../lib/links'
 
 interface Props {
   /** Prefixes element ids, so the box can appear more than once on a page. */
@@ -33,7 +33,7 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
           <div class="dl" data-dl-os={d.os}>
             <a class="btn btn-primary" href={d.url} data-download={d.name} aria-describedby={[`${name}-size-${d.os}`, note && `${name}-note-${d.os}`].filter(Boolean).join(' ')}>{d.label}</a>
             <span class="dl-size" id={`${name}-size-${d.os}`}>{d.size}</span>
-            {note && <p class="dl-note" id={`${name}-note-${d.os}`}>{note}</p>}
+            {note && <p class="dl-note" id={`${name}-note-${d.os}`}>{note}{d.os === 'windows' && <> <a href={blockedHelp.href}>{blockedHelp.label}</a></>}</p>}
           </div>
         )
       })}
@@ -188,6 +188,15 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
     text-decoration: underline;
     text-decoration-color: var(--border);
     text-underline-offset: 3px;
+  }
+  .dl-note a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+  }
+  .dl-note a:hover {
+    text-decoration-color: currentColor;
   }
   .dl-all:hover {
     color: var(--foreground);

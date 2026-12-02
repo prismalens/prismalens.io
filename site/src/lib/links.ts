@@ -51,12 +51,14 @@ export const unsignedNote: Record<OsId, string | null> = {
   macos: 'Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.',
   linux: null,
 }
+/** Under the Windows note: Smart App Control removes Run anyway, and the CLI-only install is the way past it (#697). */
+export const blockedHelp = { label: 'No “Run anyway”? Install the CLI instead.', href: `${docsBase}/install/` }
 /** The lead-in to the command, aimed at whoever the installer doesn't fit. */
 export const commandLeadIn: Record<OsId | 'any', string> = {
   any: 'Or with a command:',
   windows: 'Or use PowerShell:',
   macos: 'Intel Mac? Get the CLI with this command:',
-  linux: 'Not Debian, Ubuntu or x64? Use the command:',
+  linux: 'Other Linux? Use the command; arm64 gets the CLI.',
 }
 
 export { downloadFallback }

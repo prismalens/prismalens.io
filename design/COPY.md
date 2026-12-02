@@ -38,11 +38,12 @@ Hero
              (the warning the visitor will see; macOS 15+ has no right-click → Open):
                Windows         Unsigned for now. “Windows protected your PC”: More info → Run anyway.
                macOS           Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.
+             After the Windows line, a link to docs /install/: No “Run anyway”? Install the CLI instead.
              The lead-in to the command, with All downloads (→ the release page) at its right,
              for a visitor the box guessed wrong; when the visitor's OS is known:
                Windows         Or use PowerShell:   (Smart App Control blocks the app either way, #697)
                macOS           Intel Mac? Get the CLI with this command:   (install.sh has no Intel desktop app)
-               Linux           Not Debian, Ubuntu or x64? Use the command:
+               Linux           Other Linux? Use the command; arm64 gets the CLI.
                unknown OS      Or with a command:
              No manifest: the commands alone, as above.
     Line     Then run `pl up` · Other ways to install (→ docs /install/)
