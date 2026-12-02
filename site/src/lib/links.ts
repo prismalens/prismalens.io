@@ -51,8 +51,8 @@ export const unsignedNote: Record<OsId, string | null> = {
   macos: 'Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.',
   linux: null,
 }
-/** Under the Windows note: Smart App Control removes Run anyway, and the CLI-only install is the way past it (#697). */
-export const blockedHelp = { label: 'No “Run anyway”? Install the CLI instead.', href: `${docsBase}/install/` }
+/** Under the Windows note: Smart App Control blocks unsigned apps with no override, CLI included, until signing lands (#697). */
+export const blockedHelp = { label: 'Smart App Control on? It blocks PrismaLens until it’s signed.', href: `${docsBase}/install/` }
 /** The lead-in to the command, aimed at whoever the installer doesn't fit. */
 export const commandLeadIn: Record<OsId | 'any', string> = {
   any: 'Or with a command:',

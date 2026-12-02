@@ -38,7 +38,8 @@ Hero
              (the warning the visitor will see; macOS 15+ has no right-click → Open):
                Windows         Unsigned for now. “Windows protected your PC”: More info → Run anyway.
                macOS           Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.
-             After the Windows line, a link to docs /install/: No “Run anyway”? Install the CLI instead.
+             After the Windows line, a link to docs /install/: Smart App Control on? It blocks PrismaLens until it’s signed.
+             (No claim the CLI gets past it: its unsigned native modules are blocked too, #697.)
              The lead-in to the command, with All downloads (→ the release page) at its right,
              for a visitor the box guessed wrong; when the visitor's OS is known:
                Windows         Or use PowerShell:   (Smart App Control blocks the app either way, #697)
