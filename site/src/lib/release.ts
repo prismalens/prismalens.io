@@ -2,7 +2,7 @@
 // import it, so a link, size or checksum is never copied by hand. Falls back to the releases page.
 import { buildRelease, parseSums, type ApiRelease, type Release } from './release-parse'
 
-export type { DesktopAsset, OsId, Release } from './release-parse'
+export type { DesktopAsset, OsId, PrimaryDownload, Release } from './release-parse'
 export const repo = 'prismalens/prismalens'
 export const releasesPage = `https://github.com/${repo}/releases`
 
@@ -24,7 +24,19 @@ async function load(): Promise<Release | null> {
         console.warn(`[release] SHA256SUMS ${(err as Error).message}; checksums are left out`)
       }
     }
-    const release = buildRelease(api, sums)
+    // Releases before the native installers have no manifest; the install command leads there.
+    let manifest: unknown = null
+    const manifestAsset = api.assets.find((a) => a.name === 'release-artifacts.json')
+    if (manifestAsset) {
+      try {
+        const manifestRes = await fetch(manifestAsset.browser_download_url, { signal: AbortSignal.timeout(15_000) })
+        if (!manifestRes.ok) throw new Error(`answered ${manifestRes.status}`)
+        manifest = await manifestRes.json()
+      } catch (err) {
+        console.warn(`[release] release-artifacts.json ${(err as Error).message}; the install command leads`)
+      }
+    }
+    const release = buildRelease(api, sums, manifest)
     for (const d of Object.values(release.desktop)) {
       if (!d) continue
       const ok = await fetch(d.url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15_000) }).then((r) => r.ok, () => false)

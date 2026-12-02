@@ -29,6 +29,13 @@ Hero
                macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh
                Windows       > irm https://prismalens.io/install.ps1 | iex
                npm             npm install -g prismalens
+    Download Where the latest release's release-artifacts.json marks a primary installer
+             (prismalens/prismalens#1239), its panel leads with it, then "Or with a command:":
+               Windows         [Download for Windows] <size>
+               macOS & Linux   [Download for Mac (Apple silicon)] or [Download .deb (Debian, Ubuntu)],
+                               the one matching the visitor's OS when known
+             Under each, the manifest's one-line note on an unsigned build's warning.
+             No manifest: the commands alone, as above.
     Line     Then run `pl up` · Other ways to install (→ docs /install/)
   Visual: "Real run, replayed": a recorded OpenCode thread on a two-file sample repo. The
   prompt, the ls -la ask, the answer and checkout.js lines 2-4, all verbatim from the run's

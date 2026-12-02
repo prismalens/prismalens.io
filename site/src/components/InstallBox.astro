@@ -1,5 +1,5 @@
 ---
-import { installChannels, installUrl } from '../lib/links'
+import { installChannels, installUrl, primaryDownloads } from '../lib/links'
 
 interface Props {
   /** Prefixes element ids, so the box can appear more than once on a page. */
@@ -9,6 +9,9 @@ interface Props {
 }
 const { name, class: className, center = false } = Astro.props
 const primary = installChannels.filter((c) => c.primary)
+// The release's native installers lead their OS's panel; the command follows as the other way in.
+const downloadsFor = (os?: string) =>
+  (os === 'windows' ? [primaryDownloads.windows] : os === 'unix' ? [primaryDownloads.macos, primaryDownloads.linux] : []).filter((d) => d !== null)
 // analytics.ts counts copies on `.expressive-code .copy button` and reads the command from that box's <pre>.
 ---
 
@@ -23,6 +26,14 @@ const primary = installChannels.filter((c) => c.primary)
 
   {primary.map((c, i) => (
     <div class="panel" role="group" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
+      {downloadsFor(c.os).map((d) => (
+        <div class="dl" data-dl-os={d.os}>
+          <a class="btn btn-primary" href={d.url} data-download={d.name}>{d.label}</a>
+          <span class="dl-size">{d.size}</span>
+          {d.note && <p class="dl-note">{d.note}</p>}
+        </div>
+      ))}
+      {downloadsFor(c.os).length > 0 && <p class="or">Or with a command:</p>}
       {c.commands && (
         <div class="install expressive-code">
           <pre tabindex="0">{c.commands.map((cmd) => <span class="line"><span class="p" aria-hidden="true">{c.id === 'windows' ? '>' : '$'}</span>{cmd}</span>)}</pre>
@@ -89,6 +100,11 @@ const primary = installChannels.filter((c) => c.primary)
         box.querySelector<HTMLElement>(`#${p.getAttribute('aria-controls')}`)!.hidden = !on
       })
     picks.forEach((p) => p.addEventListener('click', () => select(p)))
+    // macOS and Linux share a panel: a known OS sees only its own installer.
+    if (desktopOs === 'macos' || desktopOs === 'linux')
+      box.querySelectorAll<HTMLElement>('[data-dl-os]').forEach((d) => {
+        if (d.dataset.dlOs !== 'windows' && d.dataset.dlOs !== desktopOs) d.hidden = true
+      })
     const preferred = os && picks.find((p) => p.dataset.os === os)
     if (preferred) select(preferred)
   })
@@ -130,6 +146,31 @@ const primary = installChannels.filter((c) => c.primary)
     color: var(--foreground);
     background: var(--raised);
     border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+  .dl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+  }
+  .dl[hidden] {
+    display: none;
+  }
+  .dl-size {
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .dl-note {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .or {
+    margin: 4px 2px 6px;
+    font-size: 12.5px;
+    color: var(--muted-foreground);
   }
   .install {
     display: flex;

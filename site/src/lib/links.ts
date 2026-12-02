@@ -38,5 +38,7 @@ export const desktopDownloads: DesktopAsset[] = (['windows', 'macos', 'linux'] a
 export const releaseDate = release?.date ?? null
 export const cliWindowsSize = release?.cliWindowsSize ?? null
 export const releaseVersion = release?.version ?? null
+/** Per OS, the native installer the install box leads with; all null when the latest release has no manifest. */
+export const primaryDownloads = release?.primary ?? { windows: null, macos: null, linux: null }
 
 export { downloadFallback }
