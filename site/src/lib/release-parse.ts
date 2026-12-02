@@ -133,7 +133,7 @@ export function parseSums(text: string): Map<string, string> {
 
 /**
  * The one download per OS: the best kind first, then the OS's usual arch. When the release
- * ships SHA256SUMS, a file it doesn't list is never picked, so a link always has a checksum.
+ * ships SHA256SUMS, a file it doesn't list is never picked, desktop or primary, so a link always has a checksum.
  */
 export function buildRelease(api: ApiRelease, sums: Map<string, string>, manifest: unknown = null): Release {
   const desktop: Release['desktop'] = { windows: null, macos: null, linux: null }
@@ -164,6 +164,6 @@ export function buildRelease(api: ApiRelease, sums: Map<string, string>, manifes
     sumsUrl: sumsAsset?.browser_download_url ?? null,
     desktop,
     cliWindowsSize: cliWin ? formatSize(cliWin.size) : null,
-    primary: primaryDownloads(manifest, api.assets),
+    primary: primaryDownloads(manifest, api.assets.filter((a) => verified(a.name))),
   }
 }

@@ -39,7 +39,7 @@ Hero
                Windows         Unsigned for now. “Windows protected your PC”: More info → Run anyway.
                macOS           Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.
              After the Windows line, a link to docs /install/#smart-app-control-on-windows: Smart App Control on? It blocks PrismaLens until it’s signed.
-             (No claim the CLI gets past it: its unsigned native modules are blocked too, #697.)
+             (No claim either way about the CLI under Smart App Control: unverified, #697.)
              The lead-in to the command, with All downloads (→ the release page) at its right,
              for a visitor the box guessed wrong; when the visitor's OS is known:
                Windows         Or use PowerShell:   (Smart App Control blocks the app either way, #697)
