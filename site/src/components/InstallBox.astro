@@ -1,5 +1,5 @@
 ---
-import { commandLeadIn, installChannels, installUrl, primaryDownloads, unsignedNote } from '../lib/links'
+import { allDownloadsUrl, commandLeadIn, installChannels, installUrl, primaryDownloads, unsignedNote } from '../lib/links'
 
 interface Props {
   /** Prefixes element ids, so the box can appear more than once on a page. */
@@ -12,6 +12,7 @@ const primary = installChannels.filter((c) => c.primary)
 // The release's native installers lead their OS's panel; the command follows as the other way in.
 const downloadsFor = (os?: string) =>
   (os === 'windows' ? [primaryDownloads.windows] : os === 'unix' ? [primaryDownloads.macos, primaryDownloads.linux] : []).filter((d) => d !== null)
+const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
 // analytics.ts counts copies on `.expressive-code .copy button` and reads the command from that box's <pre>.
 ---
 
@@ -30,17 +31,24 @@ const downloadsFor = (os?: string) =>
         const note = d.note ? unsignedNote[d.os] : null
         return (
           <div class="dl" data-dl-os={d.os}>
-            <a class="btn btn-primary" href={d.url} data-download={d.name} aria-describedby={note ? `${name}-note-${d.os}` : undefined}>{d.label}</a>
-            <span class="dl-size">{d.size}</span>
+            <a class="btn btn-primary" href={d.url} data-download={d.name} aria-describedby={[`${name}-size-${d.os}`, note && `${name}-note-${d.os}`].filter(Boolean).join(' ')}>{d.label}</a>
+            <span class="dl-size" id={`${name}-size-${d.os}`}>{d.size}</span>
             {note && <p class="dl-note" id={`${name}-note-${d.os}`}>{note}</p>}
           </div>
         )
       })}
       {downloadsFor(c.os).length > 0 && (
-        <>
-          <p class="or" data-or="any">{commandLeadIn.any}</p>
-          {downloadsFor(c.os).map((d) => <p class="or" data-or={d.os} hidden>{commandLeadIn[d.os]}</p>)}
-        </>
+        <div class="or-row">
+          {downloadsFor(c.os).length === 1 ? (
+            <p class="or">{commandLeadIn[downloadsFor(c.os)[0].os]}</p>
+          ) : (
+            <>
+              <p class="or" data-or="any">{commandLeadIn.any}</p>
+              {downloadsFor(c.os).map((d) => <p class="or" data-or={d.os} hidden>{commandLeadIn[d.os]}</p>)}
+            </>
+          )}
+          <a class="dl-all" href={allDownloadsUrl}>All downloads</a>
+        </div>
       )}
       {c.commands && (
         <div class="install expressive-code">
@@ -63,7 +71,7 @@ const downloadsFor = (os?: string) =>
     </div>
   ))}
 
-  <p class="next">Then run <code>pl up</code> · <a href={installUrl}>Other ways to install</a></p>
+  <p class="next">{hasDownloads ? 'After the command, run' : 'Then run'} <code>pl up</code> · <a href={installUrl}>Other ways to install</a></p>
 </div>
 
 <script>
@@ -96,7 +104,7 @@ const downloadsFor = (os?: string) =>
 
   const ua = navigator.userAgent
   const mobile = /Android|iPhone|iPad/i.test(ua)
-  const desktopOs = mobile ? null : /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux|CrOS/i.test(ua) ? 'linux' : null
+  const desktopOs = mobile ? null : /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux/i.test(ua) && !/CrOS/i.test(ua) ? 'linux' : null
   const os = desktopOs === 'windows' ? 'windows' : desktopOs ? 'unix' : null
 
   document.querySelectorAll<HTMLElement>('[data-installer]').forEach((box) => {
@@ -175,14 +183,34 @@ const downloadsFor = (os?: string) =>
     font-size: 12.5px;
     color: var(--muted-foreground);
   }
+  .dl-all {
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+  }
+  .dl-all:hover {
+    color: var(--foreground);
+    text-decoration-color: currentColor;
+  }
   .dl-note {
     flex-basis: 100%;
+    text-wrap: pretty;
     margin: 0;
     font-size: 12.5px;
     color: var(--muted-foreground);
   }
+  .or-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin: 12px 2px 6px;
+  }
   .or {
-    margin: 4px 2px 6px;
+    margin: 0;
     font-size: 12.5px;
     color: var(--muted-foreground);
   }

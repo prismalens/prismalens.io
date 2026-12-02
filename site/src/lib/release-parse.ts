@@ -88,7 +88,7 @@ const MANIFEST_OS: Record<string, OsId> = { win32: 'windows', darwin: 'macos', l
 const PRIMARY_LABEL: Record<OsId, string> = {
   windows: 'Download for Windows',
   macos: 'Download for Mac (Apple silicon)',
-  linux: 'Download .deb (Debian, Ubuntu)',
+  linux: 'Download .deb (Debian, Ubuntu x64)',
 }
 
 /**

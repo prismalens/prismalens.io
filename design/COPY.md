@@ -32,11 +32,21 @@ Hero
     Download Where the latest release's release-artifacts.json marks a primary installer
              (prismalens/prismalens#1239), its panel leads with it, then "Or with a command:":
                Windows         [Download for Windows] <size>
-               macOS & Linux   [Download for Mac (Apple silicon)] or [Download .deb (Debian, Ubuntu)],
+               macOS & Linux   [Download for Mac (Apple silicon)] or [Download .deb (Debian, Ubuntu x64)],
                                the one matching the visitor's OS when known
-             Under each, the manifest's one-line note on an unsigned build's warning.
+             Under an installer the manifest gives an unsigned note, the site's own line
+             (the warning the visitor will see; macOS 15+ has no right-click → Open):
+               Windows         Unsigned for now. “Windows protected your PC”: More info → Run anyway.
+               macOS           Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.
+             The lead-in to the command, with All downloads (→ the release page) at its right,
+             for a visitor the box guessed wrong; when the visitor's OS is known:
+               Windows         No “Run anyway” button? Use the command:
+               macOS           Intel Mac? Use the command:
+               Linux           Not Debian, Ubuntu or x64? Use the command:
+               unknown OS      Or with a command:
              No manifest: the commands alone, as above.
     Line     Then run `pl up` · Other ways to install (→ docs /install/)
+             With an installer on show, "After the command, run `pl up`" instead.
   Visual: "Real run, replayed": a recorded OpenCode thread on a two-file sample repo. The
   prompt, the ls -la ask, the answer and checkout.js lines 2-4, all verbatim from the run's
   transcript. While the ask waits: "Your turn: allow it" beside [Allow once], whose bar
