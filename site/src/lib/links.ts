@@ -40,5 +40,21 @@ export const cliWindowsSize = release?.cliWindowsSize ?? null
 export const releaseVersion = release?.version ?? null
 /** Per OS, the native installer the install box leads with; all null when the latest release has no manifest. */
 export const primaryDownloads = release?.primary ?? { windows: null, macos: null, linux: null }
+/**
+ * The site's own line under an unsigned installer, naming the warning the visitor will see (design/COPY.md).
+ * The manifest only attaches a note to unsigned installers, so its presence is the signal; its words go to the release notes.
+ */
+export const unsignedNote: Record<OsId, string | null> = {
+  windows: 'Unsigned for now. “Windows protected your PC”: More info → Run anyway.',
+  macos: 'Unsigned for now. Blocked? System Settings → Privacy & Security → Open Anyway.',
+  linux: null,
+}
+/** The lead-in to the command, aimed at whoever the installer doesn't fit. */
+export const commandLeadIn: Record<OsId | 'any', string> = {
+  any: 'Or with a command:',
+  windows: 'Or with a command:',
+  macos: 'Intel Mac? Use the command:',
+  linux: 'Not Debian, Ubuntu or x64? Use the command:',
+}
 
 export { downloadFallback }

@@ -1,5 +1,5 @@
 ---
-import { installChannels, installUrl, primaryDownloads } from '../lib/links'
+import { commandLeadIn, installChannels, installUrl, primaryDownloads, unsignedNote } from '../lib/links'
 
 interface Props {
   /** Prefixes element ids, so the box can appear more than once on a page. */
@@ -26,14 +26,22 @@ const downloadsFor = (os?: string) =>
 
   {primary.map((c, i) => (
     <div class="panel" role="group" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
-      {downloadsFor(c.os).map((d) => (
-        <div class="dl" data-dl-os={d.os}>
-          <a class="btn btn-primary" href={d.url} data-download={d.name}>{d.label}</a>
-          <span class="dl-size">{d.size}</span>
-          {d.note && <p class="dl-note">{d.note}</p>}
-        </div>
-      ))}
-      {downloadsFor(c.os).length > 0 && <p class="or">Or with a command:</p>}
+      {downloadsFor(c.os).map((d) => {
+        const note = d.note ? unsignedNote[d.os] : null
+        return (
+          <div class="dl" data-dl-os={d.os}>
+            <a class="btn btn-primary" href={d.url} data-download={d.name} aria-describedby={note ? `${name}-note-${d.os}` : undefined}>{d.label}</a>
+            <span class="dl-size">{d.size}</span>
+            {note && <p class="dl-note" id={`${name}-note-${d.os}`}>{note}</p>}
+          </div>
+        )
+      })}
+      {downloadsFor(c.os).length > 0 && (
+        <>
+          <p class="or" data-or="any">{commandLeadIn.any}</p>
+          {downloadsFor(c.os).map((d) => <p class="or" data-or={d.os} hidden>{commandLeadIn[d.os]}</p>)}
+        </>
+      )}
       {c.commands && (
         <div class="install expressive-code">
           <pre tabindex="0">{c.commands.map((cmd) => <span class="line"><span class="p" aria-hidden="true">{c.id === 'windows' ? '>' : '$'}</span>{cmd}</span>)}</pre>
@@ -88,7 +96,7 @@ const downloadsFor = (os?: string) =>
 
   const ua = navigator.userAgent
   const mobile = /Android|iPhone|iPad/i.test(ua)
-  const desktopOs = mobile ? null : /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux|X11|CrOS/i.test(ua) ? 'linux' : null
+  const desktopOs = mobile ? null : /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux|CrOS/i.test(ua) ? 'linux' : null
   const os = desktopOs === 'windows' ? 'windows' : desktopOs ? 'unix' : null
 
   document.querySelectorAll<HTMLElement>('[data-installer]').forEach((box) => {
@@ -101,9 +109,14 @@ const downloadsFor = (os?: string) =>
       })
     picks.forEach((p) => p.addEventListener('click', () => select(p)))
     // macOS and Linux share a panel: a known OS sees only its own installer.
+    // The lead-in then speaks to whoever that installer doesn't fit (Intel Mac, other Linux).
     if (desktopOs === 'macos' || desktopOs === 'linux')
-      box.querySelectorAll<HTMLElement>('[data-dl-os]').forEach((d) => {
-        if (d.dataset.dlOs !== 'windows' && d.dataset.dlOs !== desktopOs) d.hidden = true
+      box.querySelectorAll<HTMLElement>('.panel').forEach((panel) => {
+        const dls = [...panel.querySelectorAll<HTMLElement>('[data-dl-os]')].filter((d) => d.dataset.dlOs !== 'windows')
+        if (!dls.length) return
+        dls.forEach((d) => (d.hidden = d.dataset.dlOs !== desktopOs))
+        const mine = dls.some((d) => !d.hidden)
+        panel.querySelectorAll<HTMLElement>('[data-or]').forEach((o) => (o.hidden = !mine || o.dataset.or !== desktopOs))
       })
     const preferred = os && picks.find((p) => p.dataset.os === os)
     if (preferred) select(preferred)
@@ -154,7 +167,8 @@ const downloadsFor = (os?: string) =>
     gap: 6px 12px;
     margin-bottom: 8px;
   }
-  .dl[hidden] {
+  .dl[hidden],
+  .or[hidden] {
     display: none;
   }
   .dl-size {

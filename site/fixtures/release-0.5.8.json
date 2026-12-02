@@ -1,0 +1,232 @@
+{
+  "release": {
+    "tag_name": "v0.5.8",
+    "html_url": "https://github.com/prismalens/prismalens/releases/tag/v0.5.8",
+    "published_at": "2026-12-03T12:00:00Z",
+    "assets": [
+      {
+        "name": "prismalens-0.5.8-darwin-arm64.tar.gz",
+        "size": 88756510,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/prismalens-0.5.8-darwin-arm64.tar.gz"
+      },
+      {
+        "name": "prismalens-0.5.8-darwin-x64.tar.gz",
+        "size": 90245402,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/prismalens-0.5.8-darwin-x64.tar.gz"
+      },
+      {
+        "name": "prismalens-0.5.8-linux-arm64.tar.gz",
+        "size": 95298277,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/prismalens-0.5.8-linux-arm64.tar.gz"
+      },
+      {
+        "name": "prismalens-0.5.8-linux-x64.tar.gz",
+        "size": 95679043,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/prismalens-0.5.8-linux-x64.tar.gz"
+      },
+      {
+        "name": "prismalens-0.5.8-win32-x64.zip",
+        "size": 88936327,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/prismalens-0.5.8-win32-x64.zip"
+      },
+      {
+        "name": "PrismaLens-Windows-X64-unsigned.zip",
+        "size": 205995859,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/PrismaLens-Windows-X64-unsigned.zip"
+      },
+      {
+        "name": "PrismaLens-macOS-ARM64-unsigned.zip",
+        "size": 173585372,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/PrismaLens-macOS-ARM64-unsigned.zip"
+      },
+      {
+        "name": "PrismaLens-Linux-X64-unsigned.zip",
+        "size": 178254606,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/PrismaLens-Linux-X64-unsigned.zip"
+      },
+      {
+        "name": "PrismaLens-Setup-0.5.8-win-x64-unsigned.exe",
+        "size": 151000000,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/PrismaLens-Setup-0.5.8-win-x64-unsigned.exe"
+      },
+      {
+        "name": "PrismaLens-0.5.8-mac-arm64-unsigned.dmg",
+        "size": 176000000,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/PrismaLens-0.5.8-mac-arm64-unsigned.dmg"
+      },
+      {
+        "name": "prismalens-app_0.5.8_amd64-unsigned.deb",
+        "size": 128000000,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/prismalens-app_0.5.8_amd64-unsigned.deb"
+      },
+      {
+        "name": "install.sh",
+        "size": 40956,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/install.sh"
+      },
+      {
+        "name": "install.ps1",
+        "size": 38644,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/install.ps1"
+      },
+      {
+        "name": "prismalens-0.5.8.cdx.json",
+        "size": 214501,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/prismalens-0.5.8.cdx.json"
+      },
+      {
+        "name": "release-artifacts.json",
+        "size": 4000,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/release-artifacts.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 1054,
+        "browser_download_url": "https://github.com/prismalens/prismalens/releases/download/v0.5.8/SHA256SUMS"
+      }
+    ]
+  },
+  "manifest": {
+    "schema": 1,
+    "version": "0.5.8",
+    "channel": "release",
+    "installCommands": {
+      "unix": "curl -fsSL https://prismalens.io/install.sh | sh",
+      "win32": "irm https://prismalens.io/install.ps1 | iex"
+    },
+    "artifacts": [
+      {
+        "name": "prismalens-0.5.8-darwin-arm64.tar.gz",
+        "os": "darwin",
+        "arch": "arm64",
+        "kind": "cli-archive",
+        "signed": false,
+        "primary": false,
+        "size": 88756510
+      },
+      {
+        "name": "prismalens-0.5.8-darwin-x64.tar.gz",
+        "os": "darwin",
+        "arch": "x64",
+        "kind": "cli-archive",
+        "signed": false,
+        "primary": false,
+        "size": 90245402
+      },
+      {
+        "name": "prismalens-0.5.8-linux-arm64.tar.gz",
+        "os": "linux",
+        "arch": "arm64",
+        "kind": "cli-archive",
+        "signed": false,
+        "primary": false,
+        "size": 95298277
+      },
+      {
+        "name": "prismalens-0.5.8-linux-x64.tar.gz",
+        "os": "linux",
+        "arch": "x64",
+        "kind": "cli-archive",
+        "signed": false,
+        "primary": false,
+        "size": 95679043
+      },
+      {
+        "name": "prismalens-0.5.8-win32-x64.zip",
+        "os": "win32",
+        "arch": "x64",
+        "kind": "cli-archive",
+        "signed": false,
+        "primary": false,
+        "size": 88936327
+      },
+      {
+        "name": "PrismaLens-Windows-X64-unsigned.zip",
+        "os": "win32",
+        "arch": "x64",
+        "kind": "app-zip",
+        "signed": false,
+        "primary": false,
+        "size": 205995859
+      },
+      {
+        "name": "PrismaLens-macOS-ARM64-unsigned.zip",
+        "os": "darwin",
+        "arch": "arm64",
+        "kind": "app-zip",
+        "signed": false,
+        "primary": false,
+        "size": 173585372
+      },
+      {
+        "name": "PrismaLens-Linux-X64-unsigned.zip",
+        "os": "linux",
+        "arch": "x64",
+        "kind": "app-zip",
+        "signed": false,
+        "primary": false,
+        "size": 178254606
+      },
+      {
+        "name": "PrismaLens-Setup-0.5.8-win-x64-unsigned.exe",
+        "os": "win32",
+        "arch": "x64",
+        "kind": "installer",
+        "format": "exe",
+        "signed": false,
+        "primary": true,
+        "size": 151000000,
+        "note": "Not code-signed yet. If Windows protects your PC, choose More info → Run anyway."
+      },
+      {
+        "name": "PrismaLens-0.5.8-mac-arm64-unsigned.dmg",
+        "os": "darwin",
+        "arch": "arm64",
+        "kind": "installer",
+        "format": "dmg",
+        "signed": false,
+        "primary": true,
+        "size": 176000000,
+        "note": "Not code-signed yet. If macOS blocks it, right-click → Open, or System Settings → Privacy & Security → Open Anyway."
+      },
+      {
+        "name": "prismalens-app_0.5.8_amd64-unsigned.deb",
+        "os": "linux",
+        "arch": "x64",
+        "kind": "installer",
+        "format": "deb",
+        "distro": "debian",
+        "signed": false,
+        "primary": true,
+        "size": 128000000
+      },
+      {
+        "name": "install.sh",
+        "os": null,
+        "arch": null,
+        "kind": "script",
+        "signed": false,
+        "primary": false,
+        "size": 40956
+      },
+      {
+        "name": "install.ps1",
+        "os": null,
+        "arch": null,
+        "kind": "script",
+        "signed": false,
+        "primary": false,
+        "size": 38644
+      },
+      {
+        "name": "prismalens-0.5.8.cdx.json",
+        "os": null,
+        "arch": null,
+        "kind": "sbom",
+        "signed": false,
+        "primary": false,
+        "size": 214501
+      }
+    ]
+  }
+}
