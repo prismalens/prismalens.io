@@ -52,7 +52,7 @@ export const unsignedNote: Record<OsId, string | null> = {
   linux: null,
 }
 /** Under the Windows note: Smart App Control blocks unsigned apps with no override, CLI included, until signing lands (#697). */
-export const blockedHelp = { label: 'Smart App Control on? It blocks PrismaLens until it’s signed.', href: `${docsBase}/install/` }
+export const blockedHelp = { label: 'Smart App Control on? It blocks PrismaLens until it’s signed.', href: `${docsBase}/install/#smart-app-control-on-windows` }
 /** The lead-in to the command, aimed at whoever the installer doesn't fit. */
 export const commandLeadIn: Record<OsId | 'any', string> = {
   any: 'Or with a command:',
