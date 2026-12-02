@@ -538,6 +538,17 @@ describe('buildRelease primary', () => {
     const release = buildRelease({ ...v060Api, assets }, new Map(), v060Manifest)
     assert.deepEqual(release.primary, { windows: winPrimary, macos: null, linux: linuxPrimary })
   })
+
+  it('never picks a primary installer missing from a non-empty SHA256SUMS and keeps the other OSes', () => {
+    const sums = new Map([[dmgName, 'b'.repeat(64)], [debName, 'c'.repeat(64)]])
+    const release = buildRelease(v060Api, sums, v060Manifest)
+    assert.deepEqual(release.primary, { windows: null, macos: macPrimary, linux: linuxPrimary })
+  })
+
+  it('picks every primary without the checksum check when SHA256SUMS is empty', () => {
+    const release = buildRelease(v060Api, new Map(), v060Manifest)
+    assert.deepEqual(release.primary, { windows: winPrimary, macos: macPrimary, linux: linuxPrimary })
+  })
 })
 
 // release.ts reads RELEASE_FIXTURE at import time (top-level await), so each case runs in a fresh child process.
