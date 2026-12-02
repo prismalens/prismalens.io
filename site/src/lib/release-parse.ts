@@ -19,6 +19,17 @@ export type DesktopAsset = {
   sha256: string | null
 }
 
+/** A release's native installer for one OS, the button the install box leads with. */
+export type PrimaryDownload = {
+  os: OsId
+  label: string
+  name: string
+  url: string
+  size: string
+  /** One line on getting past the OS's warning for an unsigned build. */
+  note: string | null
+}
+
 export type Release = {
   version: string
   /** "Nov 21, 2026", in UTC so the build host's zone never shifts the day. */
@@ -28,6 +39,8 @@ export type Release = {
   desktop: Record<OsId, DesktopAsset | null>
   /** Size of the Windows installer-script archive, for the "about N MB" note. */
   cliWindowsSize: string | null
+  /** Per OS, the release's primary download from its release-artifacts.json; null where the install command leads. */
+  primary: Record<OsId, PrimaryDownload | null>
 }
 
 export const mirrorBase = 'https://downloads.prismalens.io'
@@ -39,12 +52,9 @@ export type ApiRelease = { tag_name: string; html_url: string; published_at: str
 const OS_LABELS: Record<OsId, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux' }
 /** The architecture most visitors of each OS have, picked when a release offers several. */
 const PREFERRED_ARCH: Record<OsId, string> = { windows: 'x64', macos: 'arm64', linux: 'x64' }
-/**
- * Per OS, best first: a native installer beats the portable zip, except on Windows, where an
- * unsigned .exe is blocked by Smart App Control and stays behind the zip until it is signed (prismalens/prismalens#697).
- */
+/** Per OS, best first: a native installer beats the portable zip, unsigned or not (prismalens/prismalens#1239). */
 const KIND_RANK: Record<OsId, AssetKind[]> = {
-  windows: ['zip', 'exe', 'msi'],
+  windows: ['exe', 'msi', 'zip'],
   macos: ['dmg', 'zip'],
   linux: ['appimage', 'deb', 'zip'],
 }
@@ -74,6 +84,39 @@ export function classifyAsset(name: string): { os: OsId; arch: string; kind: Ass
   return { os, arch: archOf(name) ?? PREFERRED_ARCH[os], kind: ext }
 }
 
+const MANIFEST_OS: Record<string, OsId> = { win32: 'windows', darwin: 'macos', linux: 'linux' }
+const PRIMARY_LABEL: Record<OsId, string> = {
+  windows: 'Download for Windows',
+  macos: 'Download for Mac (Apple silicon)',
+  linux: 'Download .deb (Debian, Ubuntu x64)',
+}
+
+/**
+ * The primary download per OS from a release's release-artifacts.json (prismalens/prismalens#1239).
+ * Only a row the manifest marks primary and the release actually carries counts; anything else,
+ * or no manifest at all, leaves that OS to the install command.
+ */
+export function primaryDownloads(manifest: unknown, assets: ApiAsset[]): Record<OsId, PrimaryDownload | null> {
+  const out: Record<OsId, PrimaryDownload | null> = { windows: null, macos: null, linux: null }
+  const rows = (manifest as { artifacts?: unknown } | null)?.artifacts
+  if (!Array.isArray(rows)) return out
+  for (const row of rows as Array<Record<string, unknown>>) {
+    const os = MANIFEST_OS[String(row?.os)]
+    if (!os || row.primary !== true || out[os]) continue
+    const asset = assets.find((a) => a.name === row.name)
+    if (!asset) continue
+    out[os] = {
+      os,
+      label: PRIMARY_LABEL[os],
+      name: asset.name,
+      url: asset.browser_download_url,
+      size: formatSize(asset.size),
+      note: typeof row.note === 'string' ? row.note : null,
+    }
+  }
+  return out
+}
+
 export function formatSize(bytes: number): string {
   const mb = bytes / 1024 / 1024
   return mb >= 1000 ? `${(mb / 1024).toFixed(1)} GB` : `${Math.round(mb)} MB`
@@ -90,9 +133,9 @@ export function parseSums(text: string): Map<string, string> {
 
 /**
  * The one download per OS: the best kind first, then the OS's usual arch. When the release
- * ships SHA256SUMS, a file it doesn't list is never picked, so a link always has a checksum.
+ * ships SHA256SUMS, a file it doesn't list is never picked, desktop or primary, so a link always has a checksum.
  */
-export function buildRelease(api: ApiRelease, sums: Map<string, string>): Release {
+export function buildRelease(api: ApiRelease, sums: Map<string, string>, manifest: unknown = null): Release {
   const desktop: Release['desktop'] = { windows: null, macos: null, linux: null }
   const verified = (name: string) => sums.size === 0 || sums.has(name)
   const score = (d: DesktopAsset) => KIND_RANK[d.os].indexOf(d.kind) * 4 + (d.arch === PREFERRED_ARCH[d.os] ? 0 : d.arch === 'universal' ? 1 : 2)
@@ -121,5 +164,6 @@ export function buildRelease(api: ApiRelease, sums: Map<string, string>): Releas
     sumsUrl: sumsAsset?.browser_download_url ?? null,
     desktop,
     cliWindowsSize: cliWin ? formatSize(cliWin.size) : null,
+    primary: primaryDownloads(manifest, api.assets.filter((a) => verified(a.name))),
   }
 }

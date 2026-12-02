@@ -1,5 +1,5 @@
 ---
-import { installChannels, installUrl } from '../lib/links'
+import { allDownloadsUrl, blockedHelp, commandLeadIn, installChannels, installUrl, primaryDownloads, unsignedNote } from '../lib/links'
 
 interface Props {
   /** Prefixes element ids, so the box can appear more than once on a page. */
@@ -9,6 +9,10 @@ interface Props {
 }
 const { name, class: className, center = false } = Astro.props
 const primary = installChannels.filter((c) => c.primary)
+// The release's native installers lead their OS's panel; the command follows as the other way in.
+const downloadsFor = (os?: string) =>
+  (os === 'windows' ? [primaryDownloads.windows] : os === 'unix' ? [primaryDownloads.macos, primaryDownloads.linux] : []).filter((d) => d !== null)
+const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
 // analytics.ts counts copies on `.expressive-code .copy button` and reads the command from that box's <pre>.
 ---
 
@@ -23,6 +27,26 @@ const primary = installChannels.filter((c) => c.primary)
 
   {primary.map((c, i) => (
     <div class="panel" role="group" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
+      {downloadsFor(c.os).map((d) => {
+        const note = d.note ? unsignedNote[d.os] : null
+        return (
+          <div class="dl" data-dl-os={d.os}>
+            <a class="btn btn-primary" href={d.url} data-download={d.name} aria-describedby={[`${name}-size-${d.os}`, note && `${name}-note-${d.os}`].filter(Boolean).join(' ')}>{d.label}</a>
+            <span class="dl-size" id={`${name}-size-${d.os}`}>{d.size}</span>
+            {note && <p class="dl-note" id={`${name}-note-${d.os}`}>{note}{d.os === 'windows' && <> <a href={blockedHelp.href}>{blockedHelp.label}</a></>}</p>}
+          </div>
+        )
+      })}
+      {downloadsFor(c.os).length > 0 && (
+        <div class="or-row">
+          {(() => {
+            const dls = downloadsFor(c.os)
+            const shown = dls.length === 1 ? dls[0].os : 'any'
+            return (['any', ...dls.map((d) => d.os)] as const).map((k) => <p class="or" data-or={k} hidden={k !== shown}>{commandLeadIn[k]}</p>)
+          })()}
+          <a class="dl-all" href={allDownloadsUrl}>All downloads</a>
+        </div>
+      )}
       {c.commands && (
         <div class="install expressive-code">
           <pre tabindex="0">{c.commands.map((cmd) => <span class="line"><span class="p" aria-hidden="true">{c.id === 'windows' ? '>' : '$'}</span>{cmd}</span>)}</pre>
@@ -44,7 +68,7 @@ const primary = installChannels.filter((c) => c.primary)
     </div>
   ))}
 
-  <p class="next">Then run <code>pl up</code> · <a href={installUrl}>Other ways to install</a></p>
+  <p class="next">{hasDownloads ? 'After the command, run' : 'Then run'} <code>pl up</code> · <a href={installUrl}>Other ways to install</a></p>
 </div>
 
 <script>
@@ -76,8 +100,9 @@ const primary = installChannels.filter((c) => c.primary)
   )
 
   const ua = navigator.userAgent
-  const mobile = /Android|iPhone|iPad/i.test(ua)
-  const desktopOs = mobile ? null : /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux|X11|CrOS/i.test(ua) ? 'linux' : null
+  // iPadOS Safari sends a Mac user agent; touch gives it away.
+  const mobile = /Android|iPhone|iPad/i.test(ua) || (/Mac/i.test(ua) && navigator.maxTouchPoints > 1)
+  const desktopOs = mobile ? null : /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux/i.test(ua) && !/CrOS/i.test(ua) ? 'linux' : null
   const os = desktopOs === 'windows' ? 'windows' : desktopOs ? 'unix' : null
 
   document.querySelectorAll<HTMLElement>('[data-installer]').forEach((box) => {
@@ -89,6 +114,16 @@ const primary = installChannels.filter((c) => c.primary)
         box.querySelector<HTMLElement>(`#${p.getAttribute('aria-controls')}`)!.hidden = !on
       })
     picks.forEach((p) => p.addEventListener('click', () => select(p)))
+    // macOS and Linux share a panel: a known OS sees only its own installer.
+    // The lead-in then speaks to whoever that installer doesn't fit (Intel Mac, other Linux).
+    if (desktopOs === 'macos' || desktopOs === 'linux')
+      box.querySelectorAll<HTMLElement>('.panel').forEach((panel) => {
+        const dls = [...panel.querySelectorAll<HTMLElement>('[data-dl-os]')].filter((d) => d.dataset.dlOs !== 'windows')
+        if (!dls.length) return
+        dls.forEach((d) => (d.hidden = d.dataset.dlOs !== desktopOs))
+        const lead = dls.some((d) => !d.hidden) ? desktopOs : 'any'
+        panel.querySelectorAll<HTMLElement>('[data-or]').forEach((o) => (o.hidden = o.dataset.or !== lead))
+      })
     const preferred = os && picks.find((p) => p.dataset.os === os)
     if (preferred) select(preferred)
   })
@@ -130,6 +165,62 @@ const primary = installChannels.filter((c) => c.primary)
     color: var(--foreground);
     background: var(--raised);
     border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+  .dl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+  }
+  .dl[hidden],
+  .or[hidden] {
+    display: none;
+  }
+  .dl-size {
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .dl-all {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+  }
+  .dl-note a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+  }
+  .dl-note a:hover {
+    text-decoration-color: currentColor;
+  }
+  .dl-all:hover {
+    color: var(--foreground);
+    text-decoration-color: currentColor;
+  }
+  .dl-note {
+    flex-basis: 100%;
+    text-wrap: pretty;
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .or-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin: 12px 2px 6px;
+  }
+  .or {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted-foreground);
   }
   .install {
     display: flex;
