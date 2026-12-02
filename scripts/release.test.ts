@@ -403,7 +403,7 @@ const v060Api = {
 
 const winPrimary = { os: 'windows', label: 'Download for Windows', name: exeName, url: 'https://github.test/dl/win.exe', size: '150 MB', note: WIN_NOTE }
 const macPrimary = { os: 'macos', label: 'Download for Mac (Apple silicon)', name: dmgName, url: 'https://github.test/dl/mac.dmg', size: '158 MB', note: MAC_NOTE }
-const linuxPrimary = { os: 'linux', label: 'Download .deb (Debian, Ubuntu)', name: debName, url: 'https://github.test/dl/linux.deb', size: '140 MB', note: null }
+const linuxPrimary = { os: 'linux', label: 'Download .deb (Debian, Ubuntu x64)', name: debName, url: 'https://github.test/dl/linux.deb', size: '140 MB', note: null }
 
 describe('primaryDownloads', () => {
   it('maps the three primary installers to labelled downloads with the GitHub url, formatted size and note', () => {
@@ -537,5 +537,47 @@ describe('buildRelease primary', () => {
     const assets = v060Assets.filter((a) => a.name !== dmgName)
     const release = buildRelease({ ...v060Api, assets }, new Map(), v060Manifest)
     assert.deepEqual(release.primary, { windows: winPrimary, macos: null, linux: linuxPrimary })
+  })
+})
+
+// release.ts reads RELEASE_FIXTURE at import time (top-level await), so each case runs in a fresh child process.
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import path from 'node:path'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const releaseUrl = pathToFileURL(path.join(root, 'site/src/lib/release.ts')).href
+const probe = `
+let fetches = 0
+globalThis.fetch = () => { fetches++; throw new Error('network touched') }
+const { release } = await import(${JSON.stringify(releaseUrl)})
+process.stdout.write('@@' + JSON.stringify({ version: release?.version, primary: release?.primary, fetches }))
+`
+function loadFixture(name: string) {
+  const out = execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', probe], {
+    cwd: root,
+    env: { ...process.env, RELEASE_FIXTURE: path.join(root, 'site/fixtures', name) },
+    encoding: 'utf8',
+  })
+  return JSON.parse(out.slice(out.indexOf('@@') + 2)) as { fetches: number; version: string; primary: Record<'windows' | 'macos' | 'linux', { name: string; note: string | null } | null> }
+}
+
+describe('release.ts with RELEASE_FIXTURE', () => {
+  it('builds 0.5.8 from the fixture with no network request', () => {
+    const r = loadFixture('release-0.5.8.json')
+    assert.equal(r.fetches, 0)
+    assert.equal(r.version, '0.5.8')
+    assert.equal(r.primary.windows?.name, 'PrismaLens-Setup-0.5.8-win-x64-unsigned.exe')
+    assert.equal(r.primary.macos?.name, 'PrismaLens-0.5.8-mac-arm64-unsigned.dmg')
+    assert.equal(r.primary.linux?.name, 'prismalens-app_0.5.8_amd64-unsigned.deb')
+    assert.notEqual(r.primary.windows?.note ?? null, null)
+    assert.notEqual(r.primary.macos?.note ?? null, null)
+    assert.equal(r.primary.linux?.note, null)
+  })
+  it('builds 0.5.7 (no manifest) with every primary null', () => {
+    const r = loadFixture('release-0.5.7.json')
+    assert.equal(r.version, '0.5.7')
+    assert.ok(Object.keys(r.primary).length > 0)
+    for (const v of Object.values(r.primary)) assert.equal(v, null)
   })
 })
