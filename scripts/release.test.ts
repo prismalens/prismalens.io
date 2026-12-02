@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildRelease, classifyAsset, formatSize, parseSums } from '../site/src/lib/release-parse'
+import { buildRelease, classifyAsset, formatSize, parseSums, primaryDownloads } from '../site/src/lib/release-parse'
 
 const hashA = 'a'.repeat(64)
 const hashB = 'b'.repeat(64)
@@ -128,8 +128,8 @@ describe('buildRelease', () => {
     assert.equal(release.date, 'Nov 22, 2026')
     assert.equal(release.sumsUrl, null)
     assert.equal(release.cliWindowsSize, null)
-    assert.equal(release.desktop.windows?.name, 'PrismaLens-Windows-x64.zip')
-    assert.equal(release.desktop.windows?.url, 'https://downloads.prismalens.io/v0.5.9/PrismaLens-Windows-x64.zip')
+    assert.equal(release.desktop.windows?.name, 'PrismaLens-0.5.9-x64.exe')
+    assert.equal(release.desktop.windows?.url, 'https://downloads.prismalens.io/v0.5.9/PrismaLens-0.5.9-x64.exe')
     assert.equal(release.desktop.windows?.sha256, null)
     assert.equal(release.desktop.macos?.name, 'PrismaLens-0.5.9-arm64.dmg')
     assert.equal(release.desktop.linux?.name, 'PrismaLens-0.5.9-x64.AppImage')
@@ -170,7 +170,8 @@ describe('buildRelease', () => {
       },
       new Map(),
     )
-    assert.equal(kindBeatsArch.desktop.windows?.kind, 'zip')
+    assert.equal(kindBeatsArch.desktop.windows?.kind, 'exe')
+    assert.equal(kindBeatsArch.desktop.windows?.name, 'PrismaLens-0.5.9-x64.exe')
     assert.equal(kindBeatsArch.desktop.macos?.kind, 'dmg')
     assert.equal(kindBeatsArch.desktop.linux?.kind, 'deb')
 
@@ -280,7 +281,7 @@ describe('buildRelease', () => {
     { name: 'SHA256SUMS', size: 2048, browser_download_url: 'https://example.test/SHA256SUMS' },
   ]
 
-  it('fixture (b): native-asset release with zips and electron-builder artifacts picks Windows zip and macOS/Linux natives', () => {
+  it('fixture (b): native-asset release with zips and electron-builder artifacts picks the native installer on every OS', () => {
     const sums = parseSums([
       `${hashA}  PrismaLens-Windows-X64-unsigned.zip`,
       `${hashB}  PrismaLens-macOS-ARM64-unsigned.zip`,
@@ -305,13 +306,13 @@ describe('buildRelease', () => {
       os: 'windows',
       osLabel: 'Windows',
       arch: 'x64',
-      kind: 'zip',
-      name: 'PrismaLens-Windows-X64-unsigned.zip',
-      url: 'https://downloads.prismalens.io/v0.5.8/PrismaLens-Windows-X64-unsigned.zip',
-      githubUrl: 'https://example.test/win.zip',
-      bytes: 205691281,
-      size: '196 MB',
-      sha256: hashA,
+      kind: 'exe',
+      name: 'PrismaLens Setup 0.5.8.exe',
+      url: 'https://downloads.prismalens.io/v0.5.8/PrismaLens%20Setup%200.5.8.exe',
+      githubUrl: 'https://example.test/setup.exe',
+      bytes: 150 * 1024 ** 2,
+      size: '150 MB',
+      sha256: hashD,
     })
     assert.deepEqual(release.desktop.macos, {
       os: 'macos',
@@ -360,5 +361,181 @@ describe('buildRelease', () => {
     assert.equal(release.desktop.windows?.sha256, hashA)
     assert.equal(release.desktop.macos?.name, 'PrismaLens-0.5.8-arm64.dmg')
     assert.equal(release.desktop.linux, null)
+  })
+})
+
+const WIN_NOTE = 'Not code-signed yet. If Windows protects your PC, choose More info → Run anyway.'
+const MAC_NOTE = 'Not code-signed yet. If macOS blocks it, right-click → Open, or System Settings → Privacy & Security → Open Anyway.'
+const none = { windows: null, macos: null, linux: null }
+
+const exeName = 'PrismaLens-Setup-0.6.0-win-x64-unsigned.exe'
+const dmgName = 'PrismaLens-0.6.0-mac-arm64-unsigned.dmg'
+const debName = 'prismalens-app_0.6.0_amd64-unsigned.deb'
+const winZipName = 'PrismaLens-Windows-X64-unsigned.zip'
+
+const v060Assets = [
+  { name: exeName, size: 150 * 1024 ** 2, browser_download_url: 'https://github.test/dl/win.exe' },
+  { name: dmgName, size: 158 * 1024 ** 2, browser_download_url: 'https://github.test/dl/mac.dmg' },
+  { name: debName, size: 140 * 1024 ** 2, browser_download_url: 'https://github.test/dl/linux.deb' },
+  { name: winZipName, size: 205691281, browser_download_url: 'https://github.test/dl/win.zip' },
+  { name: 'SHA256SUMS', size: 2048, browser_download_url: 'https://github.test/dl/SHA256SUMS' },
+]
+
+const v060Manifest = {
+  schema: 1,
+  version: '0.6.0',
+  channel: 'stable',
+  installCommands: {},
+  artifacts: [
+    { name: exeName, os: 'win32', arch: 'x64', kind: 'installer', format: 'exe', signed: false, primary: true, size: 150 * 1024 ** 2, note: WIN_NOTE },
+    { name: dmgName, os: 'darwin', arch: 'arm64', kind: 'installer', format: 'dmg', signed: false, primary: true, size: 158 * 1024 ** 2, note: MAC_NOTE },
+    { name: debName, os: 'linux', arch: 'x64', kind: 'installer', format: 'deb', distro: 'debian', signed: false, primary: true, size: 140 * 1024 ** 2 },
+    { name: winZipName, os: 'win32', arch: 'x64', kind: 'app-zip', signed: false, primary: false, size: 205691281 },
+  ],
+}
+
+const v060Api = {
+  tag_name: 'v0.6.0',
+  html_url: 'https://github.com/prismalens/prismalens/releases/tag/v0.6.0',
+  published_at: '2026-12-02T10:00:00Z',
+  assets: v060Assets,
+}
+
+const winPrimary = { os: 'windows', label: 'Download for Windows', name: exeName, url: 'https://github.test/dl/win.exe', size: '150 MB', note: WIN_NOTE }
+const macPrimary = { os: 'macos', label: 'Download for Mac (Apple silicon)', name: dmgName, url: 'https://github.test/dl/mac.dmg', size: '158 MB', note: MAC_NOTE }
+const linuxPrimary = { os: 'linux', label: 'Download .deb (Debian, Ubuntu)', name: debName, url: 'https://github.test/dl/linux.deb', size: '140 MB', note: null }
+
+describe('primaryDownloads', () => {
+  it('maps the three primary installers to labelled downloads with the GitHub url, formatted size and note', () => {
+    assert.deepEqual(primaryDownloads(v060Manifest, v060Assets), { windows: winPrimary, macos: macPrimary, linux: linuxPrimary })
+  })
+
+  it('takes the size from the release asset, not the manifest row', () => {
+    const manifest = { artifacts: [{ name: debName, os: 'linux', primary: true, size: 1 }] }
+    assert.equal(primaryDownloads(manifest, v060Assets).linux?.size, '140 MB')
+  })
+
+  it('never makes a non-primary row (the app zip) a primary download', () => {
+    const manifest = { artifacts: [{ name: winZipName, os: 'win32', kind: 'app-zip', primary: false }] }
+    assert.deepEqual(primaryDownloads(manifest, v060Assets), none)
+  })
+
+  it('only counts primary === true, not a truthy string or number', () => {
+    const manifest = {
+      artifacts: [
+        { name: exeName, os: 'win32', primary: 'true' },
+        { name: dmgName, os: 'darwin', primary: 1 },
+        { name: debName, os: 'linux' },
+      ],
+    }
+    assert.deepEqual(primaryDownloads(manifest, v060Assets), none)
+  })
+
+  it('leaves an OS null when its primary row names a file the release does not carry', () => {
+    const manifest = {
+      artifacts: [
+        { name: 'PrismaLens-Setup-0.6.0-win-arm64-unsigned.exe', os: 'win32', primary: true },
+        { name: dmgName, os: 'darwin', primary: true, note: MAC_NOTE },
+      ],
+    }
+    assert.deepEqual(primaryDownloads(manifest, v060Assets), { windows: null, macos: macPrimary, linux: null })
+  })
+
+  it('ignores a primary row with an unknown or missing os', () => {
+    const manifest = {
+      artifacts: [
+        { name: exeName, os: 'freebsd', primary: true },
+        { name: dmgName, os: 'macos', primary: true },
+        { name: debName, primary: true },
+      ],
+    }
+    assert.deepEqual(primaryDownloads(manifest, v060Assets), none)
+  })
+
+  it('keeps the first primary row per OS', () => {
+    const second = { name: 'second.exe', size: 1024 ** 2, browser_download_url: 'https://github.test/dl/second.exe' }
+    const manifest = {
+      artifacts: [
+        { name: exeName, os: 'win32', primary: true, note: WIN_NOTE },
+        { name: 'second.exe', os: 'win32', primary: true, note: 'second' },
+      ],
+    }
+    assert.deepEqual(primaryDownloads(manifest, [...v060Assets, second]).windows, winPrimary)
+  })
+
+  it('skips an earlier primary row the release lacks and takes the next one for that OS', () => {
+    const manifest = {
+      artifacts: [
+        { name: 'missing.exe', os: 'win32', primary: true },
+        { name: exeName, os: 'win32', primary: true, note: WIN_NOTE },
+      ],
+    }
+    assert.deepEqual(primaryDownloads(manifest, v060Assets).windows, winPrimary)
+  })
+
+  it('gives a null note when the row has no note or a non-string one', () => {
+    const manifest = {
+      artifacts: [
+        { name: exeName, os: 'win32', primary: true, note: 42 },
+        { name: dmgName, os: 'darwin', primary: true, note: null },
+        { name: debName, os: 'linux', primary: true },
+      ],
+    }
+    assert.deepEqual(primaryDownloads(manifest, v060Assets), {
+      windows: { ...winPrimary, note: null },
+      macos: { ...macPrimary, note: null },
+      linux: linuxPrimary,
+    })
+  })
+
+  it('returns all null for no manifest', () => {
+    assert.deepEqual(primaryDownloads(null, v060Assets), none)
+    assert.deepEqual(primaryDownloads(undefined, v060Assets), none)
+  })
+
+  it('returns all null for a manifest with no usable artifacts list', () => {
+    assert.deepEqual(primaryDownloads('not json', v060Assets), none)
+    assert.deepEqual(primaryDownloads(42, v060Assets), none)
+    assert.deepEqual(primaryDownloads({}, v060Assets), none)
+    assert.deepEqual(primaryDownloads({ artifacts: null }, v060Assets), none)
+    assert.deepEqual(primaryDownloads({ artifacts: 'x' }, v060Assets), none)
+    assert.deepEqual(primaryDownloads({ artifacts: { [exeName]: { os: 'win32', primary: true } } }, v060Assets), none)
+    assert.deepEqual(primaryDownloads({ artifacts: [] }, v060Assets), none)
+  })
+
+  it('skips junk rows without dropping the valid row after them', () => {
+    const manifest = { artifacts: [null, 7, 'x', [], { name: exeName, os: 'win32', primary: true, note: WIN_NOTE }] }
+    assert.deepEqual(primaryDownloads(manifest, v060Assets), { windows: winPrimary, macos: null, linux: null })
+  })
+
+  it('returns all null when the release has no assets', () => {
+    assert.deepEqual(primaryDownloads(v060Manifest, []), none)
+  })
+})
+
+describe('buildRelease primary', () => {
+  it('carries the manifest primaries next to the desktop picks, with the GitHub url rather than the mirror', () => {
+    const release = buildRelease(v060Api, new Map(), v060Manifest)
+    assert.deepEqual(release.primary, { windows: winPrimary, macos: macPrimary, linux: linuxPrimary })
+    assert.equal(release.desktop.windows?.url, `https://downloads.prismalens.io/v0.6.0/${exeName}`)
+  })
+
+  it('has every OS null with no manifest, passed as null or left out', () => {
+    assert.deepEqual(buildRelease(v060Api, new Map(), null).primary, none)
+    assert.deepEqual(buildRelease(v060Api, new Map()).primary, none)
+  })
+
+  it('has every OS null for a malformed manifest while the desktop picks still resolve', () => {
+    const release = buildRelease(v060Api, new Map(), { artifacts: 'broken' })
+    assert.deepEqual(release.primary, none)
+    assert.equal(release.desktop.windows?.name, exeName)
+    assert.equal(release.desktop.macos?.name, dmgName)
+    assert.equal(release.desktop.linux?.name, debName)
+  })
+
+  it('leaves the OS whose primary the release does not carry null and keeps the others', () => {
+    const assets = v060Assets.filter((a) => a.name !== dmgName)
+    const release = buildRelease({ ...v060Api, assets }, new Map(), v060Manifest)
+    assert.deepEqual(release.primary, { windows: winPrimary, macos: null, linux: linuxPrimary })
   })
 })
