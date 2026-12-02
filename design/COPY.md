@@ -40,8 +40,8 @@ Hero
                macOS           Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.
              The lead-in to the command, with All downloads (→ the release page) at its right,
              for a visitor the box guessed wrong; when the visitor's OS is known:
-               Windows         No “Run anyway” button? Use the command:
-               macOS           Intel Mac? Use the command:
+               Windows         Or use PowerShell:   (Smart App Control blocks the app either way, #697)
+               macOS           Intel Mac? Get the CLI with this command:   (install.sh has no Intel desktop app)
                Linux           Not Debian, Ubuntu or x64? Use the command:
                unknown OS      Or with a command:
              No manifest: the commands alone, as above.

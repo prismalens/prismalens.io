@@ -39,14 +39,11 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
       })}
       {downloadsFor(c.os).length > 0 && (
         <div class="or-row">
-          {downloadsFor(c.os).length === 1 ? (
-            <p class="or">{commandLeadIn[downloadsFor(c.os)[0].os]}</p>
-          ) : (
-            <>
-              <p class="or" data-or="any">{commandLeadIn.any}</p>
-              {downloadsFor(c.os).map((d) => <p class="or" data-or={d.os} hidden>{commandLeadIn[d.os]}</p>)}
-            </>
-          )}
+          {(() => {
+            const dls = downloadsFor(c.os)
+            const shown = dls.length === 1 ? dls[0].os : 'any'
+            return (['any', ...dls.map((d) => d.os)] as const).map((k) => <p class="or" data-or={k} hidden={k !== shown}>{commandLeadIn[k]}</p>)
+          })()}
           <a class="dl-all" href={allDownloadsUrl}>All downloads</a>
         </div>
       )}
@@ -103,7 +100,8 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
   )
 
   const ua = navigator.userAgent
-  const mobile = /Android|iPhone|iPad/i.test(ua)
+  // iPadOS Safari sends a Mac user agent; touch gives it away.
+  const mobile = /Android|iPhone|iPad/i.test(ua) || (/Mac/i.test(ua) && navigator.maxTouchPoints > 1)
   const desktopOs = mobile ? null : /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux/i.test(ua) && !/CrOS/i.test(ua) ? 'linux' : null
   const os = desktopOs === 'windows' ? 'windows' : desktopOs ? 'unix' : null
 
@@ -123,8 +121,8 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
         const dls = [...panel.querySelectorAll<HTMLElement>('[data-dl-os]')].filter((d) => d.dataset.dlOs !== 'windows')
         if (!dls.length) return
         dls.forEach((d) => (d.hidden = d.dataset.dlOs !== desktopOs))
-        const mine = dls.some((d) => !d.hidden)
-        panel.querySelectorAll<HTMLElement>('[data-or]').forEach((o) => (o.hidden = !mine || o.dataset.or !== desktopOs))
+        const lead = dls.some((d) => !d.hidden) ? desktopOs : 'any'
+        panel.querySelectorAll<HTMLElement>('[data-or]').forEach((o) => (o.hidden = o.dataset.or !== lead))
       })
     const preferred = os && picks.find((p) => p.dataset.os === os)
     if (preferred) select(preferred)
@@ -184,6 +182,7 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
     color: var(--muted-foreground);
   }
   .dl-all {
+    margin-left: auto;
     font-size: 12.5px;
     color: var(--muted-foreground);
     text-decoration: underline;

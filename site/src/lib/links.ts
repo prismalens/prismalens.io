@@ -54,8 +54,8 @@ export const unsignedNote: Record<OsId, string | null> = {
 /** The lead-in to the command, aimed at whoever the installer doesn't fit. */
 export const commandLeadIn: Record<OsId | 'any', string> = {
   any: 'Or with a command:',
-  windows: 'No “Run anyway” button? Use the command:',
-  macos: 'Intel Mac? Use the command:',
+  windows: 'Or use PowerShell:',
+  macos: 'Intel Mac? Get the CLI with this command:',
   linux: 'Not Debian, Ubuntu or x64? Use the command:',
 }
 
