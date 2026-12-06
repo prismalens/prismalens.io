@@ -1,5 +1,4 @@
-// The one place that reads the latest GitHub release at build time. The site and the docs both
-// import it, so a link, size or checksum is never copied by hand. Falls back to the releases page.
+// The docs build reads the latest release for its install and checksum instructions.
 import { readFileSync } from 'node:fs'
 import { buildRelease, parseSums, type ApiRelease, type Release } from './release-parse'
 

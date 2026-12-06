@@ -31,24 +31,19 @@ Hero
                npm             npm install -g prismalens
     Download Where the latest release's release-artifacts.json marks a primary installer
              (prismalens/prismalens#1239), its panel leads with it, then "Or with a command:":
-               Windows         [Download for Windows] <size>
-               macOS & Linux   [Download for Mac (Apple silicon)] or [Download .deb (Debian, Ubuntu x64)],
+               Windows         [Download for Windows] <version · size · architecture>
+               macOS & Linux   [Download for Mac] or [Download for Linux],
                                the one matching the visitor's OS when known
+             Each label includes the live version, size and architecture. The Linux label names its package format.
              Under an installer the manifest gives an unsigned note, the site's own line
              (the warning the visitor will see; macOS 15+ has no right-click → Open):
                Windows         Unsigned for now. “Windows protected your PC”: More info → Run anyway.
                macOS           Unsigned for now. Blocked on first open? System Settings → Privacy & Security → Open Anyway.
              After the Windows line, a link to docs /install/#smart-app-control-on-windows: Smart App Control on? It blocks PrismaLens until it’s signed.
              (No claim either way about the CLI under Smart App Control: unverified, #697.)
-             The lead-in to the command, with All downloads (→ the release page) at its right,
-             for a visitor the box guessed wrong; when the visitor's OS is known:
-               Windows         Or use PowerShell:   (Smart App Control blocks the app either way, #697)
-               macOS           Intel Mac? Get the CLI with this command:   (install.sh has no Intel desktop app)
-               Linux           Other Linux? Use the command; arm64 gets the CLI.
-               unknown OS      Or with a command:
-             No manifest: the commands alone, as above.
+             The command follows "Or with a command:" when an installer is shown.
+             All downloads links to the latest release, including when the manifest is unavailable.
     Line     Then run `pl up` · Other ways to install (→ docs /install/)
-             With an installer on show, "After the command, run `pl up`" instead.
   Visual: "Real run, replayed": a recorded OpenCode thread on a two-file sample repo. The
   prompt, the ls -la ask, the answer and checkout.js lines 2-4, all verbatim from the run's
   transcript. While the ask waits: "Your turn: allow it" beside [Allow once], whose bar

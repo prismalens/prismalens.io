@@ -1,5 +1,5 @@
 ---
-import { allDownloadsUrl, blockedHelp, commandLeadIn, installChannels, installUrl, primaryDownloads, unsignedNote } from '../lib/links'
+import { allDownloadsUrl, blockedHelp, installChannels, installUrl, unsignedNote } from '../lib/links'
 
 interface Props {
   /** Prefixes element ids, so the box can appear more than once on a page. */
@@ -9,10 +9,10 @@ interface Props {
 }
 const { name, class: className, center = false } = Astro.props
 const primary = installChannels.filter((c) => c.primary)
-// The release's native installers lead their OS's panel; the command follows as the other way in.
-const downloadsFor = (os?: string) =>
-  (os === 'windows' ? [primaryDownloads.windows] : os === 'unix' ? [primaryDownloads.macos, primaryDownloads.linux] : []).filter((d) => d !== null)
-const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
+const downloads = {
+  windows: [{ os: 'windows', label: 'Download for Windows' }],
+  unix: [{ os: 'macos', label: 'Download for Mac' }, { os: 'linux', label: 'Download for Linux' }],
+} as const
 // analytics.ts counts copies on `.expressive-code .copy button` and reads the command from that box's <pre>.
 ---
 
@@ -27,23 +27,16 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
 
   {primary.map((c, i) => (
     <div class="panel" role="group" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
-      {downloadsFor(c.os).map((d) => {
-        const note = d.note ? unsignedNote[d.os] : null
-        return (
-          <div class="dl" data-dl-os={d.os}>
-            <a class="btn btn-primary" href={d.url} data-download={d.name} aria-describedby={[`${name}-size-${d.os}`, note && `${name}-note-${d.os}`].filter(Boolean).join(' ')}>{d.label}</a>
-            <span class="dl-size" id={`${name}-size-${d.os}`}>{d.size}</span>
-            {note && <p class="dl-note" id={`${name}-note-${d.os}`}>{note}{d.os === 'windows' && <> <a href={blockedHelp.href}>{blockedHelp.label}</a></>}</p>}
-          </div>
-        )
-      })}
-      {downloadsFor(c.os).length > 0 && (
+      {c.os && downloads[c.os].map(({ os, label }) => (
+        <div class="dl" data-dl-os={os} hidden>
+          <a class="btn btn-primary" href={allDownloadsUrl} data-download-link data-download-note={unsignedNote[os] ? `${name}-note-${os}` : undefined} aria-describedby={`${name}-size-${os}`}>{label}</a>
+          <span class="dl-size" id={`${name}-size-${os}`}></span>
+          {unsignedNote[os] && <p class="dl-note" id={`${name}-note-${os}`} hidden>{unsignedNote[os]}{os === 'windows' && <> <a href={blockedHelp.href}>{blockedHelp.label}</a></>}</p>}
+        </div>
+      ))}
+      {c.os && (
         <div class="or-row">
-          {(() => {
-            const dls = downloadsFor(c.os)
-            const shown = dls.length === 1 ? dls[0].os : 'any'
-            return (['any', ...dls.map((d) => d.os)] as const).map((k) => <p class="or" data-or={k} hidden={k !== shown}>{commandLeadIn[k]}</p>)
-          })()}
+          <p class="or">Or with a command:</p>
           <a class="dl-all" href={allDownloadsUrl}>All downloads</a>
         </div>
       )}
@@ -68,7 +61,7 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
     </div>
   ))}
 
-  <p class="next">{hasDownloads ? 'After the command, run' : 'Then run'} <code>pl up</code> · <a href={installUrl}>Other ways to install</a></p>
+  <p class="next">Then run <code>pl up</code> · <a href={installUrl}>Other ways to install</a></p>
 </div>
 
 <script>
@@ -115,14 +108,9 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
       })
     picks.forEach((p) => p.addEventListener('click', () => select(p)))
     // macOS and Linux share a panel: a known OS sees only its own installer.
-    // The lead-in then speaks to whoever that installer doesn't fit (Intel Mac, other Linux).
     if (desktopOs === 'macos' || desktopOs === 'linux')
-      box.querySelectorAll<HTMLElement>('.panel').forEach((panel) => {
-        const dls = [...panel.querySelectorAll<HTMLElement>('[data-dl-os]')].filter((d) => d.dataset.dlOs !== 'windows')
-        if (!dls.length) return
-        dls.forEach((d) => (d.hidden = d.dataset.dlOs !== desktopOs))
-        const lead = dls.some((d) => !d.hidden) ? desktopOs : 'any'
-        panel.querySelectorAll<HTMLElement>('[data-or]').forEach((o) => (o.hidden = o.dataset.or !== lead))
+      box.querySelectorAll<HTMLElement>('[data-dl-os]:not([hidden])').forEach((d) => {
+        if (d.dataset.dlOs !== 'windows') d.hidden = d.dataset.dlOs !== desktopOs
       })
     const preferred = os && picks.find((p) => p.dataset.os === os)
     if (preferred) select(preferred)
@@ -174,7 +162,8 @@ const hasDownloads = Object.values(primaryDownloads).some((d) => d !== null)
     margin-bottom: 8px;
   }
   .dl[hidden],
-  .or[hidden] {
+  .dl-note[hidden],
+  .panel:not(:has(.dl:not([hidden]))) .or {
     display: none;
   }
   .dl-size {
