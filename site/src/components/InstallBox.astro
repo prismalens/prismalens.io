@@ -29,7 +29,7 @@ const downloads = {
     <div class="panel" role="group" id={`${name}-panel-${c.id}`} aria-label={`Install with ${c.label}`} hidden={i !== 0}>
       {c.os && downloads[c.os].map(({ os, label }) => (
         <div class="dl" data-dl-os={os} hidden>
-          <a class="btn btn-primary" href={allDownloadsUrl} data-download-link aria-describedby={`${name}-size-${os}`}>{label}</a>
+          <a class="btn btn-primary" href={allDownloadsUrl} data-download-link data-download-note={unsignedNote[os] ? `${name}-note-${os}` : undefined} aria-describedby={`${name}-size-${os}`}>{label}</a>
           <span class="dl-size" id={`${name}-size-${os}`}></span>
           {unsignedNote[os] && <p class="dl-note" id={`${name}-note-${os}`} hidden>{unsignedNote[os]}{os === 'windows' && <> <a href={blockedHelp.href}>{blockedHelp.label}</a></>}</p>}
         </div>

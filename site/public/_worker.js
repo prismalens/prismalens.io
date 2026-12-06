@@ -15,9 +15,9 @@ const NO_STORE = 'no-store';
  */
 
 /** @param {typeof fetch} fetchImpl */
-async function latestDownloads(fetchImpl) {
+async function latestDownloads(fetchImpl, signal = AbortSignal.timeout(5_000)) {
   /** @type {RequestInit} */
-  const options = { signal: AbortSignal.timeout(5_000), cache: NO_STORE };
+  const options = { signal, cache: NO_STORE };
   // GitHub's Latest redirect chooses the stable tag. Pin the manifest, sums and links to it.
   const latest = await fetchImpl(LATEST + MANIFEST, { ...options, redirect: 'manual' });
   const location = latest.headers.get('location');
@@ -62,7 +62,10 @@ async function servePage(request, assets, fetchImpl) {
   const page = await assets.fetch(new Request(request, { headers }));
   if (!page.ok || request.method !== 'GET' || !page.headers.get('content-type')?.includes('text/html')) return page;
 
-  const release = await latestDownloads(fetchImpl).catch(() => null);
+  const lookup = AbortSignal.timeout(2_000);
+  /** @type {Promise<null>} */
+  const deadline = new Promise(resolve => lookup.addEventListener('abort', () => resolve(null), { once: true }));
+  const release = await Promise.race([latestDownloads(fetchImpl, lookup).catch(() => null), deadline]);
   const response = new Response(page.body, page);
   response.headers.set('cache-control', NO_STORE);
   response.headers.delete('etag');
@@ -81,6 +84,10 @@ async function servePage(request, assets, fetchImpl) {
     html.on(slot + ' [data-download-link]', { element(el) {
       el.setAttribute('href', download.url);
       el.setAttribute('data-download', download.name);
+      const warning = el.getAttribute('data-download-note');
+      if (download.hasNote && warning) {
+        el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), warning].filter(Boolean).join(' '));
+      }
       if (os === 'linux' && download.format) el.setInnerContent('Download .' + download.format + ' for Linux');
     } });
     html.on(slot + ' .dl-size', { element: el => el.setInnerContent(release.tag + ' · ' + size + ' · ' + download.arch) });
