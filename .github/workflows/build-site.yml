@@ -45,6 +45,8 @@ jobs:
 
       - name: Downloads match GitHub Latest
         run: node --experimental-strip-types scripts/check-downloads.mts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Search and agent surfaces (sitemap, llms.txt, meta, JSON-LD)
         run: pnpm exec tsx scripts/check-seo.mts site
@@ -78,4 +80,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm --filter prismalens.io install --frozen-lockfile
-      - run: node --experimental-strip-types scripts/check-downloads.mts https://prismalens.io
+      - name: Live downloads match GitHub Latest
+        run: node --experimental-strip-types scripts/check-downloads.mts https://prismalens.io
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
