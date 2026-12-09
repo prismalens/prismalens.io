@@ -4,7 +4,13 @@ import { parse, type DefaultTreeAdapterTypes } from 'parse5'
 const origin = process.argv[2]
 const repo = 'prismalens/prismalens'
 const checkRequest = new Request((origin ?? 'https://download-check.invalid') + '/api/downloads')
-const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'prismalens-download-check' }
+// Unauthenticated API calls share the runner IP's 60/hour limit and fail with 403.
+const token = process.env.GITHUB_TOKEN
+const headers: Record<string, string> = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'prismalens-download-check',
+  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+}
 const worker = origin ? null : (await import(new URL('../site/dist/_worker.js', import.meta.url).href)).default
 const requestSite = (request: Request): Promise<Response> => worker
   ? worker.fetch(request, undefined, undefined)
