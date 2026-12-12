@@ -10,50 +10,52 @@ const root = resolve(import.meta.dirname, '..')
 const chrome = process.env.CHROME_PATH
 if (!chrome) throw new Error('Set CHROME_PATH to a Chrome or Edge binary.')
 
-const url = (p) => pathToFileURL(join(root, p)).href
-const font = url('site/node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
-const serif = url('site/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2')
+const brand = join(root, 'brand')
+const source = join(brand, 'logo.svg')
+const sheet = pathToFileURL(join(brand, 'sheet.html'))
+const dir = mkdtempSync(join(tmpdir(), 'signal-'))
+function render(variant, size, file) {
+  sheet.searchParams.set('v', variant)
+  execFileSync(chrome, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+    `--user-data-dir=${dir}`, '--default-background-color=00000000',
+    '--force-device-scale-factor=1', `--window-size=${size}`, '--virtual-time-budget=2000',
+    `--screenshot=${file}`, sheet.href,
+  ], { stdio: 'ignore' })
+}
 
-// The palette is site/src/styles/global.css's; the copy is design/COPY.md's hero.
-const html = `<!doctype html>
-<html><head><meta charset="utf-8">
-<style>
-@font-face { font-family: 'Plex'; src: url('${font}') format('woff2'); font-weight: 100 700; }
-@font-face { font-family: 'Fraunces'; src: url('${serif}') format('woff2'); font-weight: 100 900; }
-* { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; overflow: hidden; background: oklch(0.281 0.036 186.6); color: oklch(0.964 0.052 92.9);
-  font-family: 'Plex', system-ui, sans-serif; }
-.wrap { position: absolute; inset: 0; padding: 72px 80px; display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; }
-.brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; margin-bottom: 40px; }
-.brand svg { width: 44px; height: 44px; }
-h1 { font-family: 'Fraunces', Georgia, serif; font-size: 84px; line-height: .98; letter-spacing: -.025em; font-weight: 560; }
-p { margin-top: 26px; font-size: 27px; color: oklch(0.83 0.038 123.8); }
-.card { border-radius: 10px; border: 1px solid oklch(0.488 0.044 168.1); background: oklch(0.24 0.031 184.6); padding: 20px; display: grid; gap: 14px;
-  box-shadow: 0 12px 0 -2px oklch(0.213 0.027 187.1); font-size: 18px; }
-.you { justify-self: end; background: oklch(0.324 0.043 176.1); border-radius: 10px 10px 2px 10px; padding: 12px 14px; }
-.ask { border: 1px solid oklch(0.725 0.148 33.4 / .6); border-radius: 8px; padding: 12px 14px; background: oklch(0.725 0.148 33.4 / .1); }
-.ask b { display: inline-block; margin-top: 10px; background: oklch(0.725 0.148 33.4); color: oklch(0.24 0.045 35); padding: 8px 12px; border-radius: 4px; font-size: 16px; }
-code { font-family: ui-monospace, monospace; }
-</style></head>
-<body><div class="wrap"><div>
-  <div class="brand"><svg viewBox="0 0 256 256" fill="none"><g stroke="oklch(0.725 0.148 33.4)" stroke-linecap="round"><circle cx="142" cy="104" r="54" stroke-width="36"/><path d="M88 64V224" stroke-width="36"/><path d="M120 108A24 24 0 0 1 144 82" stroke-width="11"/></g></svg>PrismaLens</div>
-  <h1>One home for your coding agents.</h1>
-  <p>Threads, worktrees and pull requests, on your machine.</p>
-</div>
-<div class="card">
-  <div class="you">Why does checkout sometimes send the order twice?</div>
-  <div class="ask">OpenCode asks to run <code>ls -la</code><br><b>Allow once</b></div>
-</div></div></body></html>`
-
-const dir = mkdtempSync(join(tmpdir(), 'og-'))
-const page = join(dir, 'og.html')
-const out = join(dir, 'og.png')
-writeFileSync(page, html)
-execFileSync(chrome, [
-  '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-  '--force-device-scale-factor=1', '--window-size=1200,630', '--virtual-time-budget=2000',
-  `--screenshot=${out}`, pathToFileURL(page).href,
-], { stdio: 'ignore' })
-for (const target of ['site/public/og-default.png', 'docs/public/og-default.png']) copyFileSync(out, join(root, target))
-rmSync(dir, { recursive: true, force: true })
-console.log('Wrote site/public/og-default.png and docs/public/og-default.png')
+try {
+  for (const alias of ['logo-light', 'logo-dark', 'favicon']) copyFileSync(source, join(brand, `${alias}.svg`))
+  const master = join(brand, 'icon.png')
+  render('icon', '1024,1024', master)
+  execFileSync(process.env.PYTHON || 'python', ['-c', `
+from PIL import Image
+icon = Image.open('icon.png').convert('RGBA')
+icon.save('favicon.ico', sizes=[(16,16),(32,32),(48,48)])
+tile = Image.new('RGB', icon.size, icon.getpixel((512, 30))[:3])
+tile.paste(icon, mask=icon.getchannel('A'))
+tile.resize((180,180), Image.Resampling.LANCZOS).save('apple-touch-icon.png')
+red = tile.getchannel('R')
+ink, signal = red.getextrema()
+mask = red.point(lambda value: (signal - value) * 255 / (signal - ink))
+glyph = mask.crop(mask.getbbox())
+for scale, suffix in [(1, ''), (2, '@2x')]:
+    size = 16 * scale
+    icon.resize((size, size), Image.Resampling.LANCZOS).save('tray' + suffix + '.png')
+    alpha = glyph.copy()
+    alpha.thumbnail((size - 2 * scale, size - 2 * scale), Image.Resampling.LANCZOS)
+    template = Image.new('RGBA', (size, size))
+    template.paste((0, 0, 0, 255), ((size - alpha.width) // 2, scale, (size - alpha.width) // 2 + alpha.width, scale + alpha.height), alpha)
+    template.save('trayTemplate' + suffix + '.png')
+`], { cwd: brand })
+  for (const theme of ['light', 'dark']) render(`banner-${theme}`, '1600,400', join(brand, `banner-${theme}.png`))
+  render('og', '1200,630', join(brand, 'og-default.png'))
+  copyFileSync(join(brand, 'og-default.png'), join(root, 'site/public/og.png'))
+  for (const project of ['site', 'docs']) {
+    for (const file of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-default.png']) {
+      copyFileSync(join(brand, file), join(root, project, 'public', file))
+    }
+  }
+} finally {
+  rmSync(dir, { recursive: true, force: true, maxRetries: 5 })
+}

@@ -10,33 +10,35 @@
 @import "../../../design-tokens/tokens.css";
 @import "../../../design-tokens/tailwind-preset.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@import "../../../brand/signal.css";
 
-/* The site's own palette (design/GUIDELINES.md rule 8): deep green, warm ink, one coral accent.
-   It maps onto the app's token names so shared components follow it. */
-.dark {
-  --bg-deep: oklch(0.213 0.027 187.1);
-  --background: oklch(0.281 0.036 186.6);
-  --card: oklch(0.24 0.031 184.6);
-  --raised: oklch(0.324 0.043 176.1);
-  --foreground: oklch(0.964 0.052 92.9);
+:root {
+  --home-sans: 'Segoe UI', Arial, sans-serif;
+  --home-mono: Consolas, monospace;
+  --home-rule: #28211838;
+  --home-copy: #574e44;
+  --home-accent: #c03412;
+  --home-inverse: #211e1a;
+  --home-inverse-muted: #dfd9cf;
+  --home-inverse-action: #ffab88;
+  --home-inverse-rule: #ffffff26;
+  --home-hover: #201a1510;
+  --backdrop: #18100bc9;
+  --bg-deep: var(--muted);
+  --raised: #eae4d7;
   --card-foreground: var(--foreground);
-  --muted-foreground: oklch(0.83 0.038 123.8);
-  --primary: oklch(0.725 0.148 33.4);
-  --primary-foreground: oklch(0.24 0.045 35);
-  --ring: oklch(0.8 0.12 40);
-  --link: oklch(0.82 0.11 42);
-  --border: oklch(0.488 0.044 168.1);
-  --hairline: oklch(0.488 0.044 168.1 / 0.7);
-  --ticket: oklch(0.905 0.064 91.5);
-  --ticket-ink: oklch(0.3 0.04 70);
-  --ticket-shadow: oklch(0.6 0.1 35);
-  --hit: oklch(0.36 0.03 80);
-  --live: oklch(0.8 0.12 160);
-  --run-done: oklch(0.8 0.12 160);
-  --font-display: "Fraunces Variable", Georgia, serif;
+  --link: var(--primary);
+  --hairline: var(--border);
+  --ticket: #ffe3a4;
+  --ticket-ink: var(--ink);
+  --ticket-shadow: #c59767;
+  --hit: #f9dfae;
+  --live: #146342;
+  --run-done: var(--live);
+  --destructive: #a52c0b;
+  --font-display: var(--font-sans);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -58,8 +60,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 60, "WONK" 1;
-  font-weight: 560;
+  font-weight: 700;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
@@ -131,7 +132,7 @@ code, pre, kbd {
   color: var(--primary-foreground);
 }
 .btn-primary:hover {
-  background: oklch(0.78 0.13 36);
+  background: var(--ink);
 }
 .btn-ghost {
   background: transparent;

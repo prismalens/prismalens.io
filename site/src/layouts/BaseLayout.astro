@@ -35,7 +35,7 @@ const isNotFound = Astro.url.pathname.startsWith('/404')
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <script is:inline>document.documentElement.classList.add('js')</script>
     <meta charset="UTF-8" />
@@ -64,12 +64,11 @@ const isNotFound = Astro.url.pathname.startsWith('/404')
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    <slot name="header"><Header /></slot>
     <main id="main">
       <slot />
     </main>
-    <Footer />
-    <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+    <slot name="footer"><Footer /></slot>
     <script>
       import { initAnalytics } from '../scripts/analytics'
       import { initReveals } from '../scripts/reveal'

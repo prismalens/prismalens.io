@@ -1,52 +1,42 @@
 <!doctype html>
-<!-- Renders the OG card and README banners. Open with ?v=og | banner-dark | banner-light;
-     brand/README.md has the capture sizes. The mark geometry is copied from logo.svg. -->
-<html>
-<head>
+<html lang="en">
 <meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@500&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<title>PrismaLens Signal</title>
+<link rel="stylesheet" href="signal.css">
 <style>
-  * { margin: 0; box-sizing: border-box; }
-  body { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; font-family: Inter, sans-serif; }
-  body.dark { --ray: #818CF8; --ink: #E2E8F0; --muted: #94A3B8; background: radial-gradient(ellipse at 50% 0%, #1E2640 0%, #0F172A 45%, #0B1120 100%); }
-  body.light { --ray: #4F46E5; --ink: #0F172A; --muted: #475569; background: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, #F1F5F9 60%, #E2E8F0 100%); }
-  body.og { width: 1200px; height: 630px; }
-  body.banner { width: 1600px; height: 400px; }
-  body.og::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(to right, rgb(148 163 184 / .06) 1px, transparent 1px), linear-gradient(to bottom, rgb(148 163 184 / .06) 1px, transparent 1px); background-size: 40px 40px; }
-  body::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(to right, var(--ray), transparent); }
-  .lockup { display: flex; align-items: center; gap: 28px; position: relative; }
-  .lockup svg { width: 132px; height: 132px; }
-  .word { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 92px; letter-spacing: -0.02em; line-height: 1; }
-  .word span:first-child { color: #6366F1; } .word span:last-child { color: var(--ink); }
-  .tag { margin-top: 26px; font-size: 30px; color: var(--muted); position: relative; }
-  .term { position: relative; margin-top: 40px; width: 760px; border: 1px solid rgb(148 163 184 / .18); border-radius: 16px; background: rgb(15 23 42 / .75); box-shadow: 0 20px 60px rgb(99 102 241 / .15); font-family: 'JetBrains Mono', monospace; font-size: 24px; }
-  .term .bar { display: flex; gap: 9px; padding: 16px 20px; border-bottom: 1px solid rgb(148 163 184 / .12); }
-  .term .bar i { width: 13px; height: 13px; border-radius: 50%; }
-  .term pre { padding: 26px 32px 30px; line-height: 1.9; color: #E2E8F0; font: inherit; }
-  .p { color: #6366F1; } .ok { color: #34D399; }
-  body.og .lockup svg { width: 96px; height: 96px; } body.og .word { font-size: 76px; } body.og .tag { margin-top: 34px; font-size: 28px; }
+  @font-face {
+    font-family: Plex;
+    src: url('../site/node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2');
+    font-weight: 100 700;
+  }
+  body { margin: 0; background: var(--background); color: var(--foreground); font: 600 42px Plex; letter-spacing: -.045em; }
+  main { height: 100vh; display: grid; align-content: center; padding-left: 7vw; }
+  header { display: flex; align-items: center; gap: 18px; }
+  img { width: 72px; }
+  h1 { margin: 44px 0 28px; font: 700 93px/1 Plex; letter-spacing: -.06em; }
+  span { display: block; color: var(--primary); }
+  p { margin: 0; font: 450 32px Plex; letter-spacing: -.02em; color: var(--muted-foreground); }
+  @media (min-aspect-ratio: 3/1) {
+    main { padding-left: 29vw; }
+    header { font-size: 94px; }
+    img { position: absolute; left: 9vw; width: 15vw; }
+    h1 { display: none; }
+    p { font-size: 36px; }
+  }
+  .icon main { display: block; padding: 0; }
+  .icon img { width: 100%; }
+  .icon header { display: block; font-size: 0; }
+  .icon h1, .icon p { display: none; }
+  .icon body { background: transparent; }
 </style>
-</head>
-<body>
-  <div class="lockup">
-    <svg viewBox="0 0 256 256" fill="none" stroke="var(--ray)" stroke-linecap="round">
-      <circle cx="142" cy="104" r="54" stroke-width="36"/>
-      <path d="M88 64V224" stroke-width="36"/>
-      <path d="M120 108A24 24 0 0 1 144 82" stroke-width="11"/>
-    </svg>
-    <div class="word"><span>Prisma</span><span>Lens</span></div>
-  </div>
-  <div class="term" hidden>
-    <div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></div>
-    <pre><span class="p">$</span> pl up
-<span class="ok">✔ PrismaLens is ready at http://localhost:3001</span></pre>
-  </div>
-  <p class="tag">Your coding agent, investigating your incidents</p>
-  <script>
-    const v = new URLSearchParams(location.search).get('v') || 'og'
-    document.body.className = v === 'og' ? 'og dark' : `banner ${v.split('-')[1]}`
-    document.querySelector('.term').hidden = v !== 'og'
-  </script>
-</body>
+<main>
+  <header><img src="logo.svg" alt="">PrismaLens</header>
+  <h1>Run agents in parallel. <span>Keep the context.</span></h1>
+  <p>Your coding agents, working side by side.</p>
+</main>
+<script>
+  const variant = new URLSearchParams(location.search).get('v')
+  if (variant === 'banner-dark') document.documentElement.dataset.theme = 'dark'
+  if (variant === 'icon') document.documentElement.classList.add('icon')
+</script>
 </html>

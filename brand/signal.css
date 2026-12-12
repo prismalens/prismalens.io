@@ -1,0 +1,25 @@
+:root {
+  --background: #f7f5ed;
+  --foreground: #201a15;
+  --card: #fffef9;
+  --muted: #eeeade;
+  --muted-foreground: #63594e;
+  --border: #c8bfae;
+  --primary: #b93110;
+  --primary-foreground: #fffef9;
+  --signal: #ff5028;
+  --ink: #201a15;
+  --ring: var(--primary);
+}
+
+:root[data-theme='dark'] {
+  --background: #201a15;
+  --foreground: #f7f5ed;
+  --card: #29231e;
+  --muted: #39312a;
+  --muted-foreground: #cec3b5;
+  --border: #554b41;
+  --primary: #ff906a;
+  --primary-foreground: #201a15;
+  --ring: var(--primary);
+}

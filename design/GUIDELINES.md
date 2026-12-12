@@ -60,20 +60,20 @@ into this file either way.
    a question heading (8 words or fewer) and one answer of 60 words or fewer; then
    numbered steps (title of 5 words, line of 10); an optional table comparing
    approaches, never products; and a FAQ with question headings and answers of
-   40 words or fewer. Every answer is true per the docs page it links. The home
-   page keeps the strict budget. [CI: `.vale.ini`, `scripts/use-cases.test.ts`]
+   40 words or fewer. Every answer is true per the docs page it links. **Home:** the office story uses a single action, a headline of up to 7 words,
+   section headings of up to 7 words, and sentences of up to 21 words, including the FAQ. [CI: `.vale.ini`, `scripts/use-cases.test.ts`]
 7. **Docs instruct; they don't narrate.** A step is a title, a command and at
    most one short line. Callouts warn; they don't explain.
 
 ## Look
 
-8. **Tokens only.** Fonts and the docs' neutral light and dark themes come from
-   `design-tokens/`, synced from the app (`pnpm tokens:sync`). The site's
-   palette (deep green, warm ink, one coral accent) is defined once in
-   `site/src/styles/global.css`. Never hard-code a colour anywhere else.
-9. **The site is dark only:** layered green surfaces, a serif display face over
-   a plain sans, square-ish corners (6px or less on controls), and a sticky
-   header. Agent logos sit on light tiles so every mark reads on green.
+8. **Tokens only.** Import the synced app defaults, then `brand/signal.css` for
+   both sites. Site roles live in `site/src/styles/global.css`. Keep illustration
+   pigments and third-party marks inside their artwork.
+9. **Signal:** warm paper, ink, a vermilion tile and dark red text accent.
+   Use bold IBM Plex Sans, compact corners and a sticky header on interior pages.
+   Home uses the office prototype’s system typography and static header. Docs keep
+   both themes. The office illustrates the workflow, not the app interface.
 10. **One idea per section, shown, not told:** a live visual beats a screenshot,
    and a screenshot beats a sentence.
 

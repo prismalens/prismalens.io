@@ -17,6 +17,11 @@ const downloads = {
 ---
 
 <div class:list={['installer', className, { center }]} data-installer>
+  <span role="status" class="sr-only" data-copy-status></span>
+  <div class="mobile-link" hidden>
+    <strong>Install on a computer.</strong>
+    <button class="btn btn-ghost" type="button" aria-live="polite">Copy desktop link</button>
+  </div>
   <div class="seg" role="group" aria-label="Install with">
     {primary.map((c, i) => (
       <button type="button" class="pick" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`${name}-panel-${c.id}`} data-channel={c.id} data-os={c.os}>
@@ -72,7 +77,8 @@ const downloads = {
     } catch {
       const ta = Object.assign(document.createElement('textarea'), { value: s })
       ta.style.cssText = 'position:fixed;opacity:0'
-      document.body.appendChild(ta)
+      const host = document.querySelector('dialog[open]') ?? document.body
+      host.appendChild(ta)
       ta.select()
       const ok = document.execCommand('copy')
       ta.remove()
@@ -83,7 +89,7 @@ const downloads = {
   document.querySelectorAll<HTMLButtonElement>('[data-installer] .copy-btn').forEach((b) =>
     b.addEventListener('click', async () => {
       const ok = await copyText(b.dataset.copy ?? '')
-      const status = document.getElementById('copyStatus')
+      const status = b.closest('[data-installer]')?.querySelector('[data-copy-status]')
       if (status) status.textContent = ok ? 'Copied' : 'Copy failed'
       b.classList.remove('copied', 'failed')
       b.classList.add(ok ? 'copied' : 'failed')
@@ -99,6 +105,16 @@ const downloads = {
   const os = desktopOs === 'windows' ? 'windows' : desktopOs ? 'unix' : null
 
   document.querySelectorAll<HTMLElement>('[data-installer]').forEach((box) => {
+    const handoff = box.querySelector<HTMLElement>('.mobile-link')
+    if (mobile && handoff) {
+      handoff.hidden = false
+      const button = handoff.querySelector('button')!
+      button.onclick = async () => {
+        button.textContent = await copyText('https://prismalens.io/#install') ? 'Copied' : 'Copy failed'
+        clearTimeout(timers.get(button))
+        timers.set(button, window.setTimeout(() => button.textContent = 'Copy desktop link', 1800))
+      }
+    }
     const picks = [...box.querySelectorAll<HTMLButtonElement>('.pick')]
     const select = (pick: HTMLButtonElement) =>
       picks.forEach((p) => {
@@ -118,6 +134,13 @@ const downloads = {
 </script>
 
 <style>
+  .mobile-link:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
   .installer {
     max-width: 560px;
     min-width: 0;
@@ -291,7 +314,7 @@ const downloads = {
     border-color: color-mix(in oklch, var(--destructive) 50%, transparent);
   }
   .copy-btn.copied {
-    color: color-mix(in oklch, var(--run-done) 80%, white);
+    color: var(--run-done);
     border-color: color-mix(in oklch, var(--run-done) 50%, transparent);
     background: color-mix(in oklch, var(--run-done) 10%, transparent);
   }

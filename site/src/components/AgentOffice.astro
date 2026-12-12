@@ -1,0 +1,348 @@
+---
+import { agents } from '../lib/agents'
+import { color } from '../lib/agent-icons'
+import { backdrop, manager, station } from '../lib/office-art'
+
+const desks = [
+  ['claudecode', 108, 155, 'Trace the timeout.'],
+  ['codex', 315, 155, 'Fix checkout.'],
+  ['cursor', 522, 155, 'Review the patch.'],
+  ['githubcopilot', 729, 155, 'Check the build.'],
+  ['opencode', 200, 420, 'Test the filters.'],
+  ['antigravity', 420, 420, 'Update the docs.'],
+  ['grok', 640, 420, 'Check the logs.'],
+] as const
+---
+
+<figure class="office still" aria-label="Agent office illustration">
+  <div class="floor">
+    <svg id="office" viewBox="0 0 840 530" role="group" aria-label="A manager assigns work to robots at their computers">
+      <g aria-hidden="true" set:html={backdrop()} />
+      {desks.map(([icon, left, top, task], index) => (
+        <g data-task={task} set:html={station(left, top, index, agents.find(agent => agent.icon === icon)!.name, color(icon))} />
+      ))}
+      <g class="lead" aria-hidden="true" set:html={manager()} />
+    </svg>
+  </div>
+  <figcaption class="controls">
+    <button type="button" id="pause" hidden>Pause</button>
+    <span id="caption">Agent office</span>
+    <span class="sr-only" role="status" id="assignment"></span>
+    <button type="button" id="next" hidden>Next task →</button>
+  </figcaption>
+</figure>
+<section class="agents">
+  <h2>Bring the coding agents you already use</h2>
+  <ul class="logos" role="list">
+    {desks.map(([icon], index) => (
+      <li class="agent" style={`--order:${index}`}>
+        <span class="mark" set:html={color(icon)} />
+        {agents.find(agent => agent.icon === icon)!.name}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  const area = document.querySelector<HTMLElement>('.office')!
+  const floor = area.querySelector<HTMLElement>('.floor')!
+  const scene = area.querySelector<SVGSVGElement>('#office')!
+  const lead = scene.querySelector<SVGGElement>('.lead')!
+  const boss = lead.querySelector<SVGGElement>('.boss')!
+  const stations = [...scene.querySelectorAll<SVGGElement>('.station')]
+  const pause = area.querySelector<HTMLButtonElement>('#pause')!
+  const next = area.querySelector<HTMLButtonElement>('#next')!
+  const caption = area.querySelector('#caption')!
+  const status = area.querySelector('#assignment')!
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const order = [1, 5, 2, 6, 3, 4, 0]
+  let selected = order[0]
+  let paused = false
+  let hovering = false
+  let visible = false
+  let timer: number
+  next.hidden = false
+
+  let announce = false
+  function assign(index: number, walk = true, userAction = false) {
+    if (walk) announce = userAction
+    clearTimeout(timer)
+    selected = index
+    const desk = stations[index]
+    const left = Number(desk.dataset.left)
+    const reverse = left > 490
+    const running = !paused && !reduced.matches && !hovering && visible && !document.hidden
+    const moving = walk && running
+    area.classList.toggle('still', !running)
+    lead.classList.toggle('walking', moving)
+    lead.style.transform = `translate(${left}px,302px)`
+    boss.style.setProperty('--direction', reverse ? '-1' : '1')
+    lead.querySelector('#message')!.setAttribute('transform', `translate(${reverse ? -267 : 58} -46)`)
+    lead.querySelector('#tail')!.setAttribute('d', reverse ? 'M208 19L224 32L208 34' : 'M1 19L-15 32L1 34')
+    const center = left + (reverse ? -104 : 104)
+    floor.scrollTo({ left: center * scene.clientWidth / 840 - floor.clientWidth / 2, behavior: moving ? 'smooth' : 'instant' })
+    stations.forEach(item => item.classList.remove('assigned'))
+    function deliver() {
+      lead.classList.remove('walking')
+      desk.classList.add('assigned')
+      const job = desk.parentElement!.getAttribute('data-task')!
+      lead.querySelector('#job')!.textContent = job
+      caption.textContent = `${desk.dataset.name} · ${job}`
+      if (announce) {
+        status.textContent = caption.textContent
+        announce = false
+      }
+      if (running) timer = window.setTimeout(() => advance(), 3150)
+    }
+    if (moving) {
+      caption.textContent = `Next up: ${desk.dataset.name}`
+      timer = window.setTimeout(deliver, 1260)
+    } else deliver()
+  }
+
+  function advance(userAction = false) {
+    assign(order[(order.indexOf(selected) + 1) % order.length], true, userAction)
+  }
+  function sync() {
+    pause.hidden = reduced.matches
+    pause.textContent = paused ? 'Play' : 'Pause'
+    assign(selected, false)
+  }
+  pause.onclick = () => { paused = !paused; sync() }
+  next.onclick = () => advance(true)
+  stations.forEach((desk, index) => {
+    desk.onclick = () => assign(index, true, true)
+    desk.onkeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        assign(index, true, true)
+      }
+    }
+  })
+  area.onpointerenter = event => { if (event.pointerType === 'mouse') { hovering = true; sync() } }
+  area.onpointerleave = () => { hovering = false; sync() }
+  reduced.addEventListener('change', sync)
+  document.addEventListener('visibilitychange', sync)
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }).observe(area)
+  sync()
+</script>
+
+<style is:global>
+  @scope (.office) {
+    :scope {
+      margin: 0 -5.56%;
+      background: var(--home-inverse);
+      color: var(--primary-foreground);
+      position: relative;
+      overflow: hidden;
+    }
+    .floor {
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #bfae96 #e6d2ba;
+    }
+    #office {
+      display: block;
+      width: 100%;
+      min-width: 590px;
+      background: #ece4d0;
+      font: 600 15px var(--font-sans);
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 4%;
+      gap: 8px;
+      border-bottom: 1px solid var(--home-inverse-rule);
+    }
+    .controls button {
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 14px;
+      color: var(--home-inverse-action);
+      padding: 10px 0;
+      white-space: nowrap;
+    }
+    .controls button:hover {
+      text-decoration: underline;
+    }
+    #caption {
+      text-align: center;
+      font-size: 13px;
+    }
+    :scope .eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 4.3s infinite var(--delay);
+    }
+    :scope .face {
+      animation: nod 2.5s ease-in-out infinite var(--delay);
+    }
+    :scope .hand {
+      animation: tap 0.38s ease-in-out infinite alternate var(--delay);
+    }
+    :scope .other {
+      animation-direction: alternate-reverse;
+    }
+    .codefeed {
+      animation: compile 2.2s steps(4) infinite var(--delay);
+      transform-origin: 0 0;
+    }
+    .lead {
+      transform: translate(315px, 302px);
+      transition: transform 1.25s cubic-bezier(0.45, 0, 0.26, 1);
+    }
+    .walking .shoe {
+      animation: step 0.32s ease-in-out infinite alternate;
+    }
+    .walking .shoe:last-of-type {
+      animation-direction: alternate-reverse;
+    }
+    .walking .boss {
+      animation: walk 0.32s ease-in-out infinite;
+    }
+    .ask {
+      transition:
+        opacity 0.18s,
+        transform 0.25s ease-out;
+    }
+    .walking .ask {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .point {
+      transform-origin: 20px 12px;
+      animation: point 1.7s ease-in-out infinite;
+    }
+    .assigned .face {
+      animation: yes 0.45s ease-out 2;
+    }
+    .assigned .lamp {
+      fill: var(--signal);
+    }
+    .assigned .desklabel {
+      fill: var(--signal);
+    }
+    .assigned .deskname {
+      fill: #201a15;
+    }
+    .assigned .callout {
+      opacity: 1;
+    }
+    .callout {
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .station {
+      cursor: pointer;
+    }
+    .station:hover .desklabel {
+      stroke: var(--signal);
+      stroke-width: 3;
+    }
+    .station:focus-visible {
+      outline: 3px solid var(--ring);
+    }
+    :scope.still * {
+      animation-play-state: paused !important;
+    }
+    :scope.still .lead,
+    :scope.still .ask {
+      transition: none;
+    }
+    :scope text {
+      user-select: none;
+    }
+    :scope .badge {
+      color: var(--primary-foreground);
+    }
+    :scope .badge svg {
+      width: 24px;
+      height: 24px;
+    }
+    :scope .deskname {
+      font: 600 14px var(--font-sans);
+    }
+    :scope .speech {
+      font: 700 16px var(--font-sans);
+    }
+
+    @keyframes blink {
+      0%,
+      90%,
+      96%,
+      100% {
+        transform: scaleY(1);
+      }
+      93% {
+        transform: scaleY(0.12);
+      }
+    }
+    @keyframes nod {
+      50% {
+        transform: translateY(2.6px) rotate(2deg);
+      }
+    }
+    @keyframes tap {
+      from {
+        transform: translateY(-2px);
+      }
+      to {
+        transform: translateY(3px);
+      }
+    }
+    @keyframes step {
+      from {
+        transform: translate(-5px, -4px);
+      }
+      to {
+        transform: translate(5px, 0);
+      }
+    }
+    .boss {
+      transform: scaleX(var(--direction, 1));
+    }
+    @keyframes walk {
+      50% {
+        transform: translateY(-4px) scaleX(var(--direction, 1));
+      }
+    }
+    @keyframes compile {
+      0% {
+        transform: scaleX(0.2);
+      }
+      85%,
+      100% {
+        transform: scaleX(1);
+      }
+    }
+    @keyframes point {
+      50% {
+        transform: rotate(-14deg);
+      }
+    }
+    @keyframes yes {
+      50% {
+        transform: translateY(5px) rotate(-4deg);
+      }
+    }
+    @media (max-width: 570px) {
+      .controls {
+        padding: 7px 10px;
+      }
+      .controls button {
+        font-size: 11px;
+      }
+      #caption {
+        font-size: 11px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :scope * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  }
+</style>

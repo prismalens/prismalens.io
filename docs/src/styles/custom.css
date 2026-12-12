@@ -19,6 +19,8 @@
 @import "../../../design-tokens/tokens.css";
 @import "../../../design-tokens/tailwind-preset.css";
 
+@import "../../../brand/signal.css";
+
 /* The head script in astro.config.mjs mirrors Starlight's data-theme onto a `.dark` class */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -64,21 +66,7 @@
   --pl-code-bar: color-mix(in oklch, var(--foreground) 5%, var(--background));
 }
 
-/* Dark-first tints from the approved mockup (design/docs.html). */
-:root[data-theme="dark"] {
-  --sl-color-bg: oklch(0.115 0.006 285.8);
-  --sl-color-bg-sidebar: oklch(0.115 0.006 285.8);
-  --sl-color-black: oklch(0.115 0.006 285.8);
-  --sl-color-bg-nav: oklch(0.115 0.006 285.8 / 0.78);
-  --sl-color-text: oklch(0.86 0.006 286);
-  --sl-color-text-accent: oklch(0.8 0.11 277);
-  --sl-color-hairline: oklch(1 0 0 / 0.08);
-  --sl-color-hairline-light: oklch(1 0 0 / 0.08);
-  --sl-color-hairline-shade: oklch(1 0 0 / 0.08);
-  --pl-soft: color-mix(in oklch, var(--primary) 16%, transparent);
-  --pl-code-bg: oklch(0.135 0.006 285.9);
-  --pl-code-bar: oklch(0.155 0.006 285.9);
-}
+
 
 :root[data-theme="light"] {
   color-scheme: light;
