@@ -17,6 +17,10 @@ const downloads = {
 ---
 
 <div class:list={['installer', className, { center }]} data-installer>
+  <div class="mobile-link" hidden>
+    <strong>Install on a computer.</strong>
+    <button class="btn btn-ghost" type="button" aria-live="polite">Copy desktop link</button>
+  </div>
   <div class="seg" role="group" aria-label="Install with">
     {primary.map((c, i) => (
       <button type="button" class="pick" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`${name}-panel-${c.id}`} data-channel={c.id} data-os={c.os}>
@@ -99,6 +103,16 @@ const downloads = {
   const os = desktopOs === 'windows' ? 'windows' : desktopOs ? 'unix' : null
 
   document.querySelectorAll<HTMLElement>('[data-installer]').forEach((box) => {
+    const handoff = box.querySelector<HTMLElement>('.mobile-link')
+    if (mobile && handoff) {
+      handoff.hidden = false
+      const button = handoff.querySelector('button')!
+      button.onclick = async () => {
+        button.textContent = await copyText('https://prismalens.io/#install') ? 'Copied' : 'Copy failed'
+        clearTimeout(timers.get(button))
+        timers.set(button, window.setTimeout(() => button.textContent = 'Copy desktop link', 1800))
+      }
+    }
     const picks = [...box.querySelectorAll<HTMLButtonElement>('.pick')]
     const select = (pick: HTMLButtonElement) =>
       picks.forEach((p) => {
@@ -118,6 +132,13 @@ const downloads = {
 </script>
 
 <style>
+  .mobile-link:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
   .installer {
     max-width: 560px;
     min-width: 0;
@@ -291,7 +312,7 @@ const downloads = {
     border-color: color-mix(in oklch, var(--destructive) 50%, transparent);
   }
   .copy-btn.copied {
-    color: color-mix(in oklch, var(--run-done) 80%, white);
+    color: var(--run-done);
     border-color: color-mix(in oklch, var(--run-done) 50%, transparent);
     background: color-mix(in oklch, var(--run-done) 10%, transparent);
   }

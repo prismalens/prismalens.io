@@ -21,9 +21,14 @@ PrismaLens · Use cases · Docs · GitHub · [Install] (→ /#install)
 <title>: PrismaLens: your coding agents, in threads and worktrees
 
 Hero
-  H1:   One home for your coding agents.
-  Line: Threads, worktrees and pull requests, on your machine.
-  Install (#install), under the line, and on each use case page:
+  H1:   Run agents in parallel. Keep context.
+  Line: Your coding agents, in separate threads on your machine.
+  Buttons: Install PrismaLens · Quick start
+  Illustration: Agent office · Pause / Play · Next task → · Next up
+  Tasks: Trace the timeout. Fix checkout. Review the patch. Check the build. Test the filters. Update the docs. Check the logs.
+  Replay: Inside a real thread.
+  Mobile: Install on a computer. · Copy desktop link · Copied · Copy failed
+  Install (#install), below the office, and on each use case page:
     Switch   macOS & Linux · Windows · npm, preselected by OS, each with [Copy];
              commands copied exactly from docs/src/content/docs/install.mdx:
                macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh

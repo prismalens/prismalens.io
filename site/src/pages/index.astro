@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import InstallBox from '../components/InstallBox.astro'
 import ThreadReplay from '../components/ThreadReplay.astro'
+import AgentOffice from '../components/AgentOffice.astro'
 import AgentDeck from '../components/AgentDeck.astro'
 import { githubUrl, quickstartUrl, trustUrl } from '../lib/links'
 
@@ -10,14 +11,27 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
 
 <BaseLayout title="One home for your coding agents" fullTitle="PrismaLens: your coding agents, in threads and worktrees">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="pitch">
-        <h1 id="hero-title">One home for your coding agents.</h1>
-        <p class="lede">Threads, worktrees and pull requests, on your machine.</p>
-        <div class="hero-install" id="install">
-          <InstallBox name="hero" />
-        </div>
+    <div class="wrap">
+      <h1 id="hero-title">Run agents in parallel. <span>Keep context.</span></h1>
+      <p class="lede">Your coding agents, in separate threads on your machine.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#install">Install PrismaLens</a>
+        <a class="btn btn-ghost" href={quickstartUrl}>Quick start</a>
       </div>
+      <AgentOffice />
+    </div>
+  </section>
+
+  <section class="band" id="install" aria-labelledby="install-title">
+    <div class="wrap split">
+      <h2 id="install-title">Install PrismaLens</h2>
+      <InstallBox name="hero" />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="thread-title">
+    <div class="wrap split flip">
+      <h2 id="thread-title">Inside a real thread.</h2>
       <div class="hero-run" data-hero-run><ThreadReplay /></div>
     </div>
   </section>
@@ -118,27 +132,32 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
 
 <style>
   .hero {
-    padding: clamp(36px, 7vw, 88px) 0 clamp(48px, 8vw, 96px);
-    background:
-      radial-gradient(60% 70% at 78% 40%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 70%),
-      var(--background);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(28px, 5vw, 64px);
-    align-items: center;
+    text-align: center;
+    padding: clamp(30px, 4vw, 56px) 0 0;
   }
   h1 {
-    font-size: clamp(44px, 5.8vw, 76px);
-    line-height: 0.98;
-    margin: 0;
+    font-size: clamp(28px, 8.1vw, 80px);
+    letter-spacing: -.06em;
+    line-height: 1.01;
+  }
+  h1 span {
+    display: block;
+    color: var(--primary);
   }
   .lede {
-    margin: 18px 0 0;
-    font-size: clamp(17px, 1.6vw, 20px);
+    margin: 16px auto 0;
+    font-size: clamp(16px, 1.6vw, 20px);
     color: var(--muted-foreground);
-    max-width: 34ch;
+  }
+  .hero .ctas {
+    justify-content: center;
+    margin: 22px 0 32px;
+  }
+  #install {
+    scroll-margin-top: 60px;
+  }
+  #install :global(.installer) {
+    width: 100%;
   }
   .ctas {
     display: flex;
@@ -394,33 +413,12 @@ const prEvents = ['review', 'comment', 'check failed', 'push', 'check passed', '
     justify-content: center;
   }
 
-  .hero-install {
-    margin-top: 28px;
-    display: grid;
-    gap: 14px;
-    justify-items: start;
-  }
-  .hero-install > :global(.installer) {
-    width: 100%;
-  }
   .hero-run {
     min-width: 0;
   }
   @media (max-width: 900px) {
-    .hero-grid,
     .split {
       grid-template-columns: minmax(0, 1fr);
-    }
-    /* Phones see the run before the install controls. */
-    .pitch {
-      display: contents;
-    }
-    .hero-run {
-      order: 2;
-    }
-    .hero-install {
-      order: 3;
-      margin-top: 0;
     }
     .split.flip > :first-child {
       order: 0;

@@ -1,19 +1,6 @@
 ---
-import { existsSync, readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { agents } from '../lib/agents'
-
-const dir = createRequire(import.meta.url).resolve('@lobehub/icons-static-svg/package.json').replace(/package\.json$/, 'icons/')
-// Each inlined copy gets its own ids: colour marks reference gradients and masks by id.
-let copy = 0
-const mark = (file: string) => {
-  const n = ++copy
-  return readFileSync(`${dir}${file}.svg`, 'utf8')
-    .replace(/(id="|url\(#|href="#)([^")]+)/g, `$1$2-${n}`)
-    .replace(/<title>.*?<\/title>/, '')
-    .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
-}
-const color = (icon: string) => (existsSync(`${dir}${icon}-color.svg`) ? mark(`${icon}-color`) : mark(icon))
+import { color, mark } from '../lib/agent-icons'
 ---
 
 <figure class="deck" data-deck aria-label="Supported agents and how each signs in">
@@ -91,8 +78,8 @@ const color = (icon: string) => (existsSync(`${dir}${icon}-color.svg`) ? mark(`$
     height: 20px;
     flex: none;
     border-radius: 4px;
-    background: var(--foreground);
-    color: oklch(0.2 0.02 180);
+    background: var(--card);
+    color: var(--ink);
     font-size: 14px;
     transition: transform 220ms var(--ease-out-soft);
   }
