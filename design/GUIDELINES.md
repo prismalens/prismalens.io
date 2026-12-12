@@ -60,8 +60,8 @@ into this file either way.
    a question heading (8 words or fewer) and one answer of 60 words or fewer; then
    numbered steps (title of 5 words, line of 10); an optional table comparing
    approaches, never products; and a FAQ with question headings and answers of
-   40 words or fewer. Every answer is true per the docs page it links. The home
-   page keeps the strict budget. [CI: `.vale.ini`, `scripts/use-cases.test.ts`]
+   40 words or fewer. Every answer is true per the docs page it links. **Home:** the office story uses a single action, a headline of up to 7 words,
+   section headings of up to 7 words, and sentences of up to 21 words, including the FAQ. [CI: `.vale.ini`, `scripts/use-cases.test.ts`]
 7. **Docs instruct; they don't narrate.** A step is a title, a command and at
    most one short line. Callouts warn; they don't explain.
 
@@ -71,7 +71,8 @@ into this file either way.
    both sites. Site roles live in `site/src/styles/global.css`. Keep illustration
    pigments and third-party marks inside their artwork.
 9. **Signal:** warm paper, ink, a vermilion tile and dark red text accent.
-   Use bold IBM Plex Sans, compact corners and a sticky header. Docs keep
+   Use bold IBM Plex Sans, compact corners and a sticky header on interior pages.
+   Home uses the office prototype’s system typography and static header. Docs keep
    both themes. The office illustrates the workflow, not the app interface.
 10. **One idea per section, shown, not told:** a live visual beats a screenshot,
    and a screenshot beats a sentence.

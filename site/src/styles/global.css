@@ -13,6 +13,17 @@
 @import "../../../brand/signal.css";
 
 :root {
+  --home-sans: 'Segoe UI', Arial, sans-serif;
+  --home-mono: Consolas, monospace;
+  --home-rule: #28211838;
+  --home-copy: #574e44;
+  --home-accent: #c03412;
+  --home-inverse: #211e1a;
+  --home-inverse-muted: #dfd9cf;
+  --home-inverse-action: #ffab88;
+  --home-inverse-rule: #ffffff26;
+  --home-hover: #201a1510;
+  --backdrop: #18100bc9;
   --bg-deep: var(--muted);
   --raised: #eae4d7;
   --card-foreground: var(--foreground);

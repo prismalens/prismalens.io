@@ -8,7 +8,7 @@ your machine. Never: settings, flags, permission level names, report internals (
 version numbers, "self-hosted", numeric confidence. Use-case pages may name settings and flags.
 Prefer claims that hold for many releases: no counts of agents or features.
 
-## Text budget
+## Text budget (except Home, see GUIDELINES.md §6)
 - Hero: a headline of 6 words or fewer, one line of 10 words or fewer, two buttons.
 - Every other section: a heading of 5 words or fewer and at most one line of 10.
 - Demos and diagrams live in a <figure>; their labels stay short (2-4 words) and their
@@ -20,15 +20,17 @@ PrismaLens · Use cases · Docs · GitHub · [Install] (→ /#install)
 ## Home
 <title>: PrismaLens: your coding agents, in threads and worktrees
 
+Header: PrismaLens · Open source · Workflows · Docs ↗ · GitHub ↗
 Hero
-  H1:   Run agents in parallel. Keep context.
-  Line: Your coding agents, in separate threads on your machine.
-  Buttons: Install PrismaLens · Quick start
+  Desktop app / Preview
+  H1: Run agents in parallel. Keep the context.
+  Your coding agents, working side by side. Give each one a task and its own Git worktree. You decide what ships.
+  Get PrismaLens ↓ · macOS / Windows / Linux
   Illustration: Agent office · Pause / Play · Next task → · Next up
   Tasks: Trace the timeout. Fix checkout. Review the patch. Check the build. Test the filters. Update the docs. Check the logs.
-  Replay: Inside a real thread.
+  Dialog: Desktop downloads · Close · Quick start · Release notes
   Mobile: Install on a computer. · Copy desktop link · Copied · Copy failed
-  Install (#install), below the office, and on each use case page:
+  Install (#install), in the download dialog, and on each use case page:
     Switch   macOS & Linux · Windows · npm, preselected by OS, each with [Copy];
              commands copied exactly from docs/src/content/docs/install.mdx:
                macOS & Linux   curl -fsSL https://prismalens.io/install.sh | sh
@@ -49,43 +51,26 @@ Hero
              The command follows "Or with a command:" when an installer is shown.
              All downloads links to the latest release, including when the manifest is unavailable.
     Line     Then run `pl up` · Other ways to install (→ docs /install/)
-  Visual: "Real run, replayed": a recorded OpenCode thread on a two-file sample repo. The
-  prompt, the ls -la ask, the answer and checkout.js lines 2-4, all verbatim from the run's
-  transcript. While the ask waits: "Your turn: allow it" beside [Allow once], whose bar
-  runs down until the replay allows it itself.
 
-Agents
-  H2:   Bring the agents you have.
-  Line: Each one keeps its own sign-in.
-  Visual: one key per agent in site/src/lib/agents.ts, with the agent's own logo
-  (@lobehub/icons-static-svg) on a light tile; the selected one shows how it signs
-  in (its loginHint in providers/src/agent/<agent>/). "+ any ACP agent" → Settings → Agents
-  → Add agent, as a local command.
+Workflows, trust, FAQ and closing (each diagram has a Replay button)
 
-Worktrees
-  H2:   A worktree per thread.
-  Line: Or your own checkout, when you choose it.
-  Visual: toggle New worktree / Your checkout; the thread chip is the recorded run's title,
-  "Checkout duplicate order send".
-
-Pull requests
-  H2:   It follows the pull request.
-  Line: Reviews, checks and pushes reach the thread's agent.
-  Visual: review · comment · check failed · push · check passed · merged
-
-Alerts
-  H2:   When an alert fires.
-  Line: Your agent investigates and ranks what it finds.
-  Link: Incident investigation → /use-cases/incident-investigation/
-  Visual: three ranked rows: confirmed · supported · refuted (no numbers)
-
-Facts strip
-  Open source (→ GitHub) · Runs on your machine (→ docs/trust) · No account ·
-  Never calls a model (→ docs/trust)
-
-Closing
-  H2:   Your agents are waiting.
-  Buttons: [Install PrismaLens] (→ #install, the hero) · [Quick start] (→ docs /quickstart/)
+Bring the coding agents you already use
+Which terminal had that fix? The patch is in one session. The review is in a browser tab. The reasoning is somewhere in yesterday’s scrollback. PrismaLens keeps the work in a thread you can reopen.
+01 / Worktrees One repo. Room to branch out. Fix checkout with Codex while OpenCode works on search. Give each thread its own Git worktree and keep your checkout free.
+02 / Pull requests Bring the review back to the agent. When a reviewer asks for a change or a check fails, the update reaches the thread that opened the pull request.
+03 / Schedules Make it a morning routine. Schedule a weekday check for flaky tests. Open the run over coffee to see which failures keep coming back.
+04 / Incidents Follow an alert to the evidence. When checkout slows down, have an agent investigate. See what supports each possible cause and what rules it out.
+Your agents. Your accounts. Your machine. Sign in with the accounts you already use. PrismaLens runs locally on your machine. You can turn off usage telemetry.
+Before you install
+What does it cost? PrismaLens is free and open source under Apache 2.0. Your agent or model provider may charge for usage.
+What do I need? Bring Git and a supported coding agent. Sign in with your existing account for that agent.
+Does my code leave my machine? PrismaLens runs locally. An agent can send prompts, code and tool output to its provider. Check its settings before opening a private project.
+Can I use two accounts for one agent? It depends on the agent. Some share an external sign-in. Check the account before you start.
+What happens if a run stops? Reopen the thread to read its saved history. Check the changes before asking the agent to continue.
+Can a scheduled run start while I’m away? Keep your computer awake and the PrismaLens service running. A step that needs approval may wait for you.
+Why might my computer warn me? Unsigned installers can trigger a warning. Windows or macOS may warn you or block installation. Review the release notes before you proceed.
+Start with one thread. Open a project and ask your agent: “Where does this app retry a failed request?” ↓ Get PrismaLens Windows / macOS / Linux PrismaLens · Apache 2.0 Privacy and permissions ↗
+  Footer links also include Use cases, About and Release notes.
 
 ## Footer
 logo · Docs · Quick start · Use cases · About · Privacy (→ docs/trust) · Release notes · GitHub · Apache-2.0

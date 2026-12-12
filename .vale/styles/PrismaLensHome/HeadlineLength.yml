@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Home HeadlineLength exceeds 7 words (design/GUIDELINES.md §6)."
+level: error
+scope: heading.h1
+max: 7
+token: '[^\s]+'

@@ -27,9 +27,21 @@ const desks = [
   <figcaption class="controls">
     <button type="button" id="pause" hidden>Pause</button>
     <span id="caption">Agent office</span>
+    <span class="sr-only" role="status" id="assignment"></span>
     <button type="button" id="next" hidden>Next task →</button>
   </figcaption>
 </figure>
+<section class="agents">
+  <h2>Bring the coding agents you already use</h2>
+  <ul class="logos" role="list">
+    {desks.map(([icon], index) => (
+      <li class="agent" style={`--order:${index}`}>
+        <span class="mark" set:html={color(icon)} />
+        {agents.find(agent => agent.icon === icon)!.name}
+      </li>
+    ))}
+  </ul>
+</section>
 
 <script>
   const area = document.querySelector<HTMLElement>('.office')!
@@ -41,6 +53,7 @@ const desks = [
   const pause = area.querySelector<HTMLButtonElement>('#pause')!
   const next = area.querySelector<HTMLButtonElement>('#next')!
   const caption = area.querySelector('#caption')!
+  const status = area.querySelector('#assignment')!
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const order = [1, 5, 2, 6, 3, 4, 0]
   let selected = order[0]
@@ -50,7 +63,9 @@ const desks = [
   let timer: number
   next.hidden = false
 
-  function assign(index: number, walk = true) {
+  let announce = false
+  function assign(index: number, walk = true, userAction = false) {
+    if (walk) announce = userAction
     clearTimeout(timer)
     selected = index
     const desk = stations[index]
@@ -73,7 +88,11 @@ const desks = [
       const job = desk.parentElement!.getAttribute('data-task')!
       lead.querySelector('#job')!.textContent = job
       caption.textContent = `${desk.dataset.name} · ${job}`
-      if (running) timer = window.setTimeout(advance, 3150)
+      if (announce) {
+        status.textContent = caption.textContent
+        announce = false
+      }
+      if (running) timer = window.setTimeout(() => advance(), 3150)
     }
     if (moving) {
       caption.textContent = `Next up: ${desk.dataset.name}`
@@ -81,8 +100,8 @@ const desks = [
     } else deliver()
   }
 
-  function advance() {
-    assign(order[(order.indexOf(selected) + 1) % order.length])
+  function advance(userAction = false) {
+    assign(order[(order.indexOf(selected) + 1) % order.length], true, userAction)
   }
   function sync() {
     pause.hidden = reduced.matches
@@ -90,18 +109,18 @@ const desks = [
     assign(selected, false)
   }
   pause.onclick = () => { paused = !paused; sync() }
-  next.onclick = advance
+  next.onclick = () => advance(true)
   stations.forEach((desk, index) => {
-    desk.onclick = () => assign(index)
+    desk.onclick = () => assign(index, true, true)
     desk.onkeydown = event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
-        assign(index)
+        assign(index, true, true)
       }
     }
   })
-  floor.onpointerenter = event => { if (event.pointerType === 'mouse') { hovering = true; sync() } }
-  floor.onpointerleave = () => { hovering = false; sync() }
+  area.onpointerenter = event => { if (event.pointerType === 'mouse') { hovering = true; sync() } }
+  area.onpointerleave = () => { hovering = false; sync() }
   reduced.addEventListener('change', sync)
   document.addEventListener('visibilitychange', sync)
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }).observe(area)
@@ -111,12 +130,10 @@ const desks = [
 <style is:global>
   @scope (.office) {
     :scope {
-      max-width: 940px;
-      margin: 0 auto;
-      background: var(--ink);
-      color: white;
+      margin: 0 -5.56%;
+      background: var(--home-inverse);
+      color: var(--primary-foreground);
       position: relative;
-      border-radius: 15px 15px 0 0;
       overflow: hidden;
     }
     .floor {
@@ -127,12 +144,9 @@ const desks = [
     #office {
       display: block;
       width: 100%;
-      min-width: 570px;
+      min-width: 590px;
       background: #ece4d0;
-      font:
-        600 15px 'Segoe UI',
-        Arial,
-        sans-serif;
+      font: 600 15px var(--font-sans);
     }
     .controls {
       display: flex;
@@ -140,13 +154,13 @@ const desks = [
       align-items: center;
       padding: 4px 4%;
       gap: 8px;
-      border-bottom: 1px solid #ffffff26;
+      border-bottom: 1px solid var(--home-inverse-rule);
     }
     .controls button {
       cursor: pointer;
       min-height: 44px;
       font-size: 14px;
-      color: #ffab88;
+      color: var(--home-inverse-action);
       padding: 10px 0;
       white-space: nowrap;
     }
@@ -228,7 +242,7 @@ const desks = [
       stroke-width: 3;
     }
     .station:focus-visible {
-      outline: 3px solid #a83413;
+      outline: 3px solid var(--ring);
     }
     :scope.still * {
       animation-play-state: paused !important;
@@ -241,21 +255,17 @@ const desks = [
       user-select: none;
     }
     :scope .badge {
-      color: white;
+      color: var(--primary-foreground);
     }
     :scope .badge svg {
       width: 24px;
       height: 24px;
     }
     :scope .deskname {
-      font:
-        600 14px 'Segoe UI',
-        Arial;
+      font: 600 14px var(--font-sans);
     }
     :scope .speech {
-      font:
-        700 16px 'Segoe UI',
-        Arial;
+      font: 700 16px var(--font-sans);
     }
 
     @keyframes blink {

@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Home SentenceLength exceeds 21 words (design/GUIDELINES.md §6)."
+level: error
+scope: sentence
+max: 21
+token: '[^\s]+'
