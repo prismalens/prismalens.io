@@ -20,7 +20,7 @@
     "astro-og-canvas": "^0.13.3",
     "canvaskit-wasm": "^0.42.0",
     "culori": "^4.0.2",
-    "hast-util-select": "^6.0.5",
+    "hast-util-select": "^7.0.0",
     "posthog-js": "^1.458.9",
     "rehype-parse": "^9.0.1",
     "rehype-remark": "^10.0.1",
