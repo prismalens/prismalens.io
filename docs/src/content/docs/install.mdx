@@ -10,8 +10,9 @@ import { networkHosts } from '../../../../site/src/lib/network-hosts';
 export const desktop = release ? Object.values(release.desktop).filter(Boolean) : [];
 
 PrismaLens is one command under two names, `pl` and `prismalens`. Install it
-one way and stick to it: every copy on a machine shares the workspace
-`~/.prismalens`.
+one way and stick to it: every copy on a machine shares one PrismaLens home,
+`~/.prismalens`. To keep it elsewhere, set `PRISMALENS_HOME` to an absolute
+path, or pass `--home <folder>` to a command.
 
 ## Install
 
@@ -24,6 +25,9 @@ curl -fsSL https://prismalens.io/install.sh | sh
 
 It brings its own Node and, on a machine with a display, adds the desktop app.
 `--no-desktop` installs the CLI only.
+It installs into `~/.local/share/prismalens`; set `PRISMALENS_INSTALL_DIR` to
+choose another folder. The install folder and your home must be separate, with
+neither inside the other.
 
 </TabItem>
 <TabItem label="Windows">
@@ -34,7 +38,9 @@ In PowerShell (preview):
 irm https://prismalens.io/install.ps1 | iex
 ```
 
-It adds the desktop app too; `-NoDesktop` installs the CLI only. WSL2 with the
+It adds the desktop app too; `-NoDesktop` installs the CLI only. It installs
+into `%LOCALAPPDATA%\prismalens`; `PRISMALENS_INSTALL_DIR` chooses another
+folder, separate from your home. WSL2 with the
 macOS and Linux installer also works.
 
 </TabItem>
@@ -143,7 +149,7 @@ an npm install to them and `pl upgrade --channel stable` switches back.
 
 ## Uninstall
 
-Uninstalling keeps your workspace. To delete it too, stop PrismaLens and run
+Uninstalling keeps your home. To delete it too, stop PrismaLens and run
 `pl reset` first. If you installed the background service, run
 `pl service uninstall`.
 
