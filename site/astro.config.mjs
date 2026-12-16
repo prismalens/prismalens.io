@@ -13,7 +13,6 @@ export default defineConfig({
   integrations: [react(), sitemap()],
   redirects: {
     '/features': '/',
-    '/use-cases/alertmanager': '/use-cases/incident-investigation/',
   },
 
   vite: {

@@ -78,45 +78,6 @@ export const useCases: UseCase[] = [
       },
     ],
   },
-  {
-    slug: 'incident-investigation',
-    label: 'Incident investigation',
-    title: 'AI incident investigation with your own coding agent | PrismaLens',
-    description:
-      'Open-source AI incident investigation on your machine: an Alertmanager alert goes to your coding agent, which ranks hypotheses with evidence for and against.',
-    h1: 'AI incident investigation on your machine',
-    line: 'Your coding agent reads the code. You check the evidence.',
-    docsPath: '/incidents/',
-    docsLabel: 'Incidents docs',
-    question: 'What is AI incident investigation?',
-    answer:
-      "AI incident investigation hands something that broke to an AI agent that reads the service's code and works out what went wrong. With PrismaLens, the coding agent you already use does that on your machine, in its own worktree. Its report ranks the hypotheses, each with the evidence for and against it.",
-    stepsHeading: 'How an investigation goes',
-    steps: [
-      { title: 'An alert arrives', line: 'From Alertmanager, or an incident you write yourself.' },
-      { title: 'Your agent digs in', line: "It works in a worktree of the service's code." },
-      { title: 'Follow the run', line: 'Watch each command it runs, as it runs.' },
-      { title: 'Read ranked findings', line: 'Hypotheses in order, with evidence for and against.' },
-    ],
-    faq: [
-      {
-        q: 'How do Alertmanager alerts reach my agent?',
-        a: "A webhook receiver posts to /api/webhooks/prometheus with the token the first pl up writes. The alert's service label picks the service. By default, critical and high alerts start an investigation.",
-      },
-      {
-        q: 'Which coding agents can investigate?',
-        a: 'Claude Code, Codex, OpenCode, Gemini CLI and the other agents the docs list run out of the box. Another ACP agent can be added as a local command.',
-      },
-      {
-        q: 'Why is there no confidence score?',
-        a: 'A model has no calibrated way to produce one. The report ranks hypotheses instead, each confirmed, supported, speculative or refuted, with the evidence for and against it.',
-      },
-      {
-        q: 'What does it cost?',
-        a: 'PrismaLens is free and Apache-2.0 licensed, with no account. Your agent uses its own plan or API key.',
-      },
-    ],
-  },
 ]
 
 export const useCaseUrl = (slug: string) => `/use-cases/${slug}/`
