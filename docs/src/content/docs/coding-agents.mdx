@@ -25,8 +25,7 @@ signs in with its own account or key, as it does in your terminal.
 | deepagents | `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` |
 
 A sign-in whose terms allow only a person's use, such as a Qwen account, runs
-only what you start: PrismaLens refuses a run an alert or a schedule starts on
-it.
+only what you start. You cannot use it for scheduled runs.
 
 **Settings → Agents** shows which agents can run, and **Add agent** sets one
 up, including any other ACP agent as a local command. Each new thread picks its
@@ -36,6 +35,5 @@ agent.
 
 Each agent runs at one of four permission levels: **Ask always** (the default),
 **Auto-accept edits**, **Auto** or **Full access**. At Ask always, reads and
-searches run and every other request waits for you to allow or deny it. A run
-an alert starts refuses every request the agent would ask about. PrismaLens
+searches run and every other request waits for you to allow or deny it. PrismaLens
 adds no sandbox of its own; see [What PrismaLens reads](/trust/).

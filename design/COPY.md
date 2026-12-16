@@ -3,7 +3,7 @@
 Facts come from prismalens/prismalens main; the PR that changes a line cites its source.
 
 ## Nouns
-Say: agents, threads, worktrees, pull requests, your checkout, alerts, incidents, evidence,
+Say: agents, threads, worktrees, pull requests, your checkout,
 your machine. Never: settings, flags, permission level names, report internals (hypotheses),
 version numbers, "self-hosted", numeric confidence. Use-case pages may name settings and flags.
 Prefer claims that hold for many releases: no counts of agents or features.
@@ -59,7 +59,6 @@ Which terminal had that fix? The patch is in one session. The review is in a bro
 01 / Worktrees One repo. Room to branch out. Fix checkout with Codex while OpenCode works on search. Give each thread its own Git worktree and keep your checkout free.
 02 / Pull requests Bring the review back to the agent. When a reviewer asks for a change or a check fails, the update reaches the thread that opened the pull request.
 03 / Schedules Make it a morning routine. Schedule a weekday check for flaky tests. Open the run over coffee to see which failures keep coming back.
-04 / Incidents Follow an alert to the evidence. When checkout slows down, have an agent investigate. See what supports each possible cause and what rules it out.
 Your agents. Your accounts. Your machine. Sign in with the accounts you already use. PrismaLens runs locally on your machine. You can turn off usage telemetry.
 Before you install
 What does it cost? PrismaLens is free and open source under Apache 2.0. Your agent or model provider may charge for usage.
@@ -93,7 +92,5 @@ logo · Docs · Quick start · Use cases · About · Privacy (→ docs/trust) ·
 Strings live in site/src/lib/use-cases.ts, the single source; scripts/use-cases.test.ts holds
 their budgets. Hub: H1 "Use cases", line "What people run PrismaLens for."
 - /use-cases/claude-code/ (Agents in threads; docs /quickstart/)
-- /use-cases/incident-investigation/ (docs /incidents/)
-/use-cases/alertmanager/ redirects to /use-cases/incident-investigation/.
 
 OG image (1200×630): mark + wordmark, the hero H1, the hero line.

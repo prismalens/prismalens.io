@@ -6,14 +6,13 @@ description: What a coding agent can reach when PrismaLens runs it, what leaves 
 ## What the agent can reach
 
 - A thread works in a new git worktree of its project unless you choose to
-  work in your checkout of a local repository. An investigation works in a
-  worktree or a clone of the service's code.
+  work in your checkout of a local repository.
 - The agent runs **as your user**. PrismaLens adds no sandbox of its own; the
   permission level decides which requests wait for you. For a real boundary,
   run PrismaLens as a user or in a VM that can read only what it should.
 - The agent gets your terminal's environment minus every `PRISMALENS_*`
   variable and the `PROMETHEUS_TOKEN`, `ALERTMANAGER_TOKEN` and `LOKI_TOKEN`
-  that PrismaLens reads. **Settings → Agents → Only pass named variables**
+  environment variables. **Settings → Agents → Only pass named variables**
   limits it further.
 
 ## What leaves your machine
@@ -21,7 +20,7 @@ description: What a coding agent can reach when PrismaLens runs it, what leaves 
 - **From your agent:** what it reads goes to its own model provider, as it would
   if you ran the agent yourself. PrismaLens never calls a model.
 - **Usage counts:** feature use under a random install id, sent to PostHog
-  Cloud EU, never your code, a repository, an alert or a report. The start that
+  Cloud EU, without sending your code or repository. The start that
   shows the notice sends nothing. `PRISMALENS_TELEMETRY=off`, `DO_NOT_TRACK=1`
   or a set `CI` turns it off.
 - **Update check:** once a day, a request to GitHub Releases with no

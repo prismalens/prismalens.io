@@ -2,7 +2,7 @@
 
 > An open-source app on your machine that runs the coding agents you already use in threads, each in its own git worktree, and follows their pull requests.
 
-PrismaLens runs coding agents such as Claude Code, Codex, OpenCode and Gemini CLI on your machine, each on its own sign-in. Each task is a thread; a new thread on a project works in its own git worktree, or in your checkout when you choose. A thread can follow its pull request. An alert from Prometheus Alertmanager can start an investigation by your agent, whose report ranks hypotheses with evidence and never scores them. PrismaLens never calls a model, needs no account and is licensed Apache-2.0.
+PrismaLens runs coding agents such as Claude Code, Codex, OpenCode and Gemini CLI on your machine, each on its own sign-in. Each task is a thread; a new thread on a project works in its own git worktree, or in your checkout when you choose. A thread can follow its pull request. PrismaLens never calls a model, needs no account and is licensed Apache-2.0.
 
 ## Docs
 
@@ -12,14 +12,12 @@ PrismaLens runs coding agents such as Claude Code, Codex, OpenCode and Gemini CL
 - [Quick start](https://docs.prismalens.io/quickstart.md): install, an agent, a project, a first thread
 - [Install, upgrade and uninstall](https://docs.prismalens.io/install.md)
 - [Coding agents](https://docs.prismalens.io/coding-agents.md): which agents run and how each signs in
-- [Incidents](https://docs.prismalens.io/incidents.md): the Alertmanager webhook and the report
 - [What PrismaLens reads](https://docs.prismalens.io/trust.md): what the agent can reach and where data lives
 
 ## Site
 
 - [Home](https://prismalens.io/)
 - [Claude Code in parallel worktrees](https://prismalens.io/use-cases/claude-code/)
-- [AI incident investigation](https://prismalens.io/use-cases/incident-investigation/)
 - [About](https://prismalens.io/about/)
 
 ## Optional
