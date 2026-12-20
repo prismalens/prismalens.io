@@ -32,6 +32,12 @@ it.
 up, including any other ACP agent as a local command. Each new thread picks its
 agent.
 
+PrismaLens can keep its own copy of an agent. When a newer version of that copy
+is out, the agent's row says **Update available**, and its page has **Update**
+and, afterwards, **Roll back**. An update waits until no run uses the agent.
+Set **Settings → About** to **Never check** and PrismaLens looks for none. An
+agent you installed yourself is yours to update.
+
 ## What the agent may do
 
 Each agent runs at one of four permission levels: **Ask always** (the default),
