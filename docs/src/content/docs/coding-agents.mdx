@@ -34,8 +34,10 @@ agent.
 
 ## What the agent may do
 
-Each agent runs at one of four permission levels: **Ask always** (the default),
-**Auto-accept edits**, **Auto** or **Full access**. At Ask always, reads and
+Each agent runs at one of four permission levels: **Ask always**, **Auto-accept
+edits**, **Auto** or **Full access** (the PrismaLens default). New threads start
+at that default unless Settings or the agent's own settings file names another
+level. At Ask always, reads and
 searches run and every other request waits for you to allow or deny it. A run
 an alert starts refuses every request the agent would ask about. PrismaLens
 adds no sandbox of its own; see [What PrismaLens reads](/trust/).
